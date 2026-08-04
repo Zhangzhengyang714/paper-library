@@ -35,5 +35,15 @@ window.Lib = (function () {
     store.set("paperFolders", pf);
   }
 
-  return { folders, createFolder, deleteFolder, renameFolder, folderOf, setPaperFolder };
+  // 内置论文"隐藏"（效果等同删除，可恢复）
+  function hiddenPapers() { return store.get("hiddenPapers", []); }
+  function isHidden(pid) { return hiddenPapers().indexOf(pid) >= 0; }
+  function toggleHidden(pid, hidden) {
+    let hp = hiddenPapers();
+    if (hidden) { if (hp.indexOf(pid) < 0) hp.push(pid); }
+    else { hp = hp.filter(x => x !== pid); }
+    store.set("hiddenPapers", hp);
+  }
+
+  return { folders, createFolder, deleteFolder, renameFolder, folderOf, setPaperFolder, hiddenPapers, isHidden, toggleHidden };
 })();

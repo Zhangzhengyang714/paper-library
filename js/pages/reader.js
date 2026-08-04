@@ -61,7 +61,7 @@ window.Reader = (function () {
       A.el("button", { class: "btn primary", id: "btn-chat", text: "🤖 AI 答疑" }),
       A.el("button", { class: "btn primary", id: "btn-print", text: "📄 导出 PDF" }),
       A.el("button", { class: "btn", id: "btn-cite", text: "📋 复制引用" }),
-      A.el("button", { class: "btn", id: "btn-del", text: "🗑 删除这篇", style: paper.uploaded ? "" : "display:none;" }),
+      A.el("button", { class: "btn", id: "btn-del", text: paper.uploaded ? "🗑 删除这篇" : "🗑 隐藏这篇" }),
       A.el("button", { class: "btn", id: "btn-top", text: "↑ 回到顶部" }),
     ]);
     head.appendChild(actions);
@@ -382,16 +382,23 @@ window.Reader = (function () {
     const citeBtn = document.getElementById("btn-cite");
     if (citeBtn) citeBtn.addEventListener("click", () => A.copyText(window.Cite.gbt7714(paper)).then(ok => A.toast(ok ? "GB/T 7714 引用已复制" : "复制失败")));
     const delBtn = document.getElementById("btn-del");
-    if (delBtn && paper.uploaded) {
+    if (delBtn) {
       delBtn.addEventListener("click", async () => {
-        if (!confirm("确定删除这篇上传的论文吗？删除后不可恢复。")) return;
-        try {
-          await window.UpStore.removeByReaderId(paper.id);
-          const idx = (window.PAPERS || []).findIndex(p => p.id === paper.id);
-          if (idx >= 0) window.PAPERS.splice(idx, 1);
-          A.toast("已删除");
+        if (paper.uploaded) {
+          if (!confirm("确定删除这篇上传的论文吗？删除后不可恢复。")) return;
+          try {
+            await window.UpStore.removeByReaderId(paper.id);
+            const idx = (window.PAPERS || []).findIndex(p => p.id === paper.id);
+            if (idx >= 0) window.PAPERS.splice(idx, 1);
+            A.toast("已删除");
+            location.hash = "#/papers";
+          } catch (e) { A.toast("删除失败：" + e.message); }
+        } else {
+          if (!confirm("确定隐藏这篇论文吗？可在论文库「显示已隐藏」中恢复。")) return;
+          window.App.hidePaper(paper.id);
+          A.toast("已隐藏");
           location.hash = "#/papers";
-        } catch (e) { A.toast("删除失败：" + e.message); }
+        }
       });
     }
     const topBtn = document.getElementById("btn-top");

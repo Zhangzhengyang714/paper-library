@@ -148,35 +148,53 @@
 
   window.App = {
     escapeHtml, el, copyText, toast, renderMathIn, mdToHtml, route, detectMode,
+    hidePaper, unhidePaper, applyHidden,
   };
 
   window.addEventListener("hashchange", route);
 
-  // 初始化：先渲染首屏，再异步合并本机上传的精读文献（不阻塞）
+  // 捕获全部论文（内置 + 上传），按"隐藏"过滤
+  function applyHidden() {
+    if (window.__allPapers) {
+      window.PAPERS = window.__allPapers.filter(p => !(window.Lib && window.Lib.isHidden(p.id)));
+    }
+  }
+  // 隐藏 / 恢复 内置论文
+  function hidePaper(pid) {
+    if (window.Lib) window.Lib.toggleHidden(pid, true);
+    applyHidden(); route();
+  }
+  function unhidePaper(pid) {
+    if (window.Lib) window.Lib.toggleHidden(pid, false);
+    applyHidden(); route();
+  }
+
+  // 初始化：先渲染首屏，再异步合并上传文献 + 应用隐藏（不阻塞）
   async function bootstrap() {
     route(); detectMode(); syncAdvisorNav();
     try {
-      if (window.UpStore) {
-        const ups = await window.UpStore.all();
-        const readers = (ups || []).filter(u => u.reader).map(u => u.reader);
-        if (readers.length && Array.isArray(window.PAPERS)) {
-          window.PAPERS = window.PAPERS.concat(readers);
-          // 把上传论文的术语合并进统一术语库（跨论文分析：搜索/翻译锁定等）
+      if (!window.__allPapers) {
+        window.__allPapers = (window.PAPERS || []).slice();   // 内置（来自 data.js）
+        if (window.UpStore) {
+          const ups = await window.UpStore.all();
+          const readers = (ups || []).filter(u => u.reader).map(u => u.reader);
+          for (const r of readers) {
+            if (!window.__allPapers.find(p => p.id === r.id)) window.__allPapers.push(r);
+          }
+          // 上传论文术语合并进统一术语库
           if (Array.isArray(window.TERMS)) {
             const known = new Set(window.TERMS.map(t => t.term.toLowerCase()));
             for (const r of readers) {
               for (const g of (r.glossary || [])) {
                 const k = String(g.term || "").toLowerCase();
-                if (k && !known.has(k)) {
-                  known.add(k);
-                  window.TERMS.push({ term: g.term, zh: g.zh, papers: [r.id], notes: {}, conflict: false });
-                }
+                if (k && !known.has(k)) { known.add(k); window.TERMS.push({ term: g.term, zh: g.zh, papers: [r.id], notes: {}, conflict: false }); }
               }
             }
           }
-          route();   // 重新渲染以纳入上传文献
         }
       }
+      applyHidden();
+      route();   // 重新渲染以纳入上传文献 / 应用隐藏
     } catch (e) { /* 忽略 IndexedDB 不可用 */ }
   }
   document.addEventListener("DOMContentLoaded", bootstrap);

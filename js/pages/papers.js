@@ -69,6 +69,9 @@ window.Papers = {
     selYear.addEventListener("change", () => applyFilter(selSrc.value, selDir.value, selYear.value, selFolder.value));
     selFolder.addEventListener("change", () => applyFilter(selSrc.value, selDir.value, selYear.value, selFolder.value));
 
+    // 显示已隐藏的内置论文（恢复入口）
+    renderHidden(view);
+
     // 新建文件夹
     btnNew.addEventListener("click", () => {
       const name = prompt("文件夹名称：", "");
@@ -156,10 +159,10 @@ function paperCard(p) {
     foot.appendChild(fSel);
   }
 
-  if (p.uploaded) {
-    const delBtn = A.el("button", { class: "btn sm", text: "🗑 删除" });
-    delBtn.addEventListener("click", async (e) => {
-      e.stopPropagation();
+  const delBtn = A.el("button", { class: "btn sm", text: p.uploaded ? "🗑 删除" : "🗑 隐藏" });
+  delBtn.addEventListener("click", async (e) => {
+    e.stopPropagation();
+    if (p.uploaded) {
       if (!confirm("确定删除这篇上传的论文吗？删除后不可恢复。")) return;
       try {
         await window.UpStore.removeByReaderId(p.id);
@@ -168,10 +171,38 @@ function paperCard(p) {
         A.toast("已删除");
         location.hash = "#/papers";
       } catch (err) { A.toast("删除失败：" + err.message); }
-    });
-    foot.appendChild(delBtn);
-  }
+    } else {
+      if (!confirm("确定隐藏这篇论文吗？可在「显示已隐藏」中恢复。")) return;
+      window.App.hidePaper(p.id);
+      A.toast("已隐藏");
+    }
+  });
+  foot.appendChild(delBtn);
 
   card.appendChild(foot);
   return card;
+}
+
+// 显示已隐藏的内置论文（可恢复）
+function renderHidden(view) {
+  if (!window.App || !window.App.hidePaper) return;
+  const all = window.__allPapers || [];
+  const hidden = all.filter(p => window.Lib && window.Lib.isHidden(p.id));
+  const btn = window.App.el("button", { class: "btn sm", text: "♻ 显示已隐藏（" + hidden.length + "）" });
+  const box = window.App.el("div", { id: "hidden-box", style: "margin-top:16px;" });
+  view.appendChild(btn);
+  view.appendChild(box);
+  btn.addEventListener("click", () => {
+    box.innerHTML = "";
+    if (!hidden.length) { box.appendChild(window.App.el("p", { class: "sub", text: "没有隐藏的论文。" })); return; }
+    for (const p of hidden) {
+      const row = window.App.el("div", { class: "search-hit" });
+      row.appendChild(window.App.el("span", { class: "search-loc", text: (p.venue || "") + " " + (p.year || "") }));
+      row.appendChild(window.App.el("span", { style: "font-size:13px;", text: p.title.slice(0, 60) + "…" }));
+      const rest = window.App.el("button", { class: "btn sm", style: "margin-left:auto;", text: "↩ 恢复" });
+      rest.addEventListener("click", () => { window.App.unhidePaper(p.id); });
+      row.appendChild(rest);
+      box.appendChild(row);
+    }
+  });
 }
