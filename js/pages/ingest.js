@@ -72,7 +72,7 @@ window.Ingest = (function () {
     progress("提取全文（" + doc.numPages + " 页）…", 10);
     const paras = await extractParagraphs(doc);
     checkCancel(job);
-    const firstText = paras.slice(0, 8).map(p => p.text).join("\n").slice(0, 4500);
+    const firstText = paras.slice(0, 14).map(p => p.text).join("\n").slice(0, 6500);
 
     progress("识别元信息（标题/作者/期刊/DOI/摘要）…", 20);
     let meta = {};
@@ -136,7 +136,7 @@ window.Ingest = (function () {
 
   /* ================= 元信息提取（LLM） ================= */
   async function extractMeta(firstText, fallbackName, api) {
-    const system = "你是一位文献元数据提取器。从论文首页文本中提取信息，只输出一个合法 JSON 对象，不要任何前后缀。字段：{\"title\":\"论文完整标题\",\"authors\":[\"作者全名1\",\"作者全名2\"],\"journal\":\"期刊规范英文名\",\"doi\":\"DOI或空字符串\",\"year\":2020,\"abstract\":\"英文摘要原文（没有则为空字符串）\",\"keywords\":[\"关键词\"]}。无法确定的字段填空或空数组。";
+    const system = "你是一位文献元数据提取器。从论文首页文本中提取信息，只输出一个合法 JSON 对象，不要任何前后缀。字段：{\"title\":\"论文完整标题\",\"authors\":[\"作者全名1\",\"作者全名2\"],\"journal\":\"期刊规范英文名\",\"doi\":\"DOI或空字符串\",\"year\":2020,\"abstract\":\"英文摘要原文（没有则为空字符串）\",\"keywords\":[\"关键词\"]}。要求：authors 是**完整的作者姓名列表**（尽量提取全部作者，只留姓名、去掉上标数字和单位标注）；title 用原文完整标题。无法确定的字段填空或空数组。";
     const d = await apiJSON(api, [{ role: "system", content: system }, { role: "user", content: firstText }], { json: true, max_tokens: 900, temperature: 0.1 });
     const yearM = (itemYear => itemYear || (d.year && parseInt(d.year, 10)) || null)((firstText.match(/20\d\d/) || [null])[0]);
     return {
@@ -193,9 +193,32 @@ window.Ingest = (function () {
         if (buf.length) pushPara(paras, buf, p);
       }
     }
+    // 遇到 References/Bibliography 标题后截断，不再翻译参考文献
+    for (let i = 0; i < paras.length; i++) {
+      if (/^(references|bibliography|references and notes)$/i.test(paras[i].text.trim())) {
+        paras.length = i;
+        break;
+      }
+    }
     if (!paras.length) throw new Error("未能从 PDF 提取到文本（可能是扫描件，暂不支持 OCR）");
     return paras;
   }
+  // 过滤页码/页眉/页脚/版权等噪音行
+  function isNoise(text) {
+    const t = text.trim();
+    if (!t) return true;
+    if (t.length < 2) return true;
+    if (/^\d+$/.test(t)) return true;                              // 纯页码
+    if (/^\d+\s*[\/·]\s*\d+$/.test(t)) return true;               // 1/7
+    if (/^\d+\s+of\s+\d+$/i.test(t)) return true;                  // 1 of 7
+    if (/^page\s*\d+$/i.test(t)) return true;
+    if (/©|all rights reserved|rights reserved/i.test(t)) return true;
+    if (/^(received|accepted|revised|available online|doi[: ]|http[s]?:\/\/)/i.test(t)) return true;
+    if (/^www\./i.test(t)) return true;
+    if (/^((journal|the journal|polymer|biomaterials|nanoscale)\s+of\s+.+)$/i && t.length < 60) return true;
+    return false;
+  }
+
   function toLines(items) {
     const lines = [];
     let cur = null, curY = null;
@@ -210,7 +233,7 @@ window.Ingest = (function () {
     }
     if (cur) lines.push(cur);
     return lines.map(l => ({ y: l.y, x: l.x, text: l.items.sort((a, b) => a.x - b.x).map(i => i.s).join(" ") }))
-      .filter(l => l.text.trim().length > 0);
+      .filter(l => l.text.trim().length > 0 && !isNoise(l.text));
   }
   function pushPara(paras, buf, page) {
     const text = buf.join(" ").replace(/\s+/g, " ").trim();

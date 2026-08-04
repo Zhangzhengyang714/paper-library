@@ -62,7 +62,7 @@ window.Ideas = (function () {
       (i + 1) + ".《" + p.title + "》方向：" + (p.direction || "") + "；标签：" + (p.tags || []).join(", ") +
       "；摘要：" + (p.abstract || "").slice(0, 220) +
       "；创新点：" + (((p.insight || {}).innovation || [])[0] || "").slice(0, 150)).join("\n");
-    const system = "你是一位生物医用高分子材料领域的研究导师。基于选中的论文，给出 2-3 个具体的跨论文研究思路。要求：每条含 title（一句话可执行命题）、rationale（为什么值得做，必须引用选中论文的具体方法/结果）、approach（第一步怎么做，落到具体方法/材料）、connects（对应哪个研究方向）。只输出 JSON：{\"ideas\":[{\"title\":\"\",\"rationale\":\"\",\"approach\":\"\",\"connects\":\"\"}]}";
+    const system = "你是一位生物医用高分子材料领域的研究导师。基于选中的论文，给出 2-3 个具体的跨论文研究思路。要求：**所有内容一律用中文输出**（英文术语可保留原文）；每条含 title（一句话中文可执行命题）、rationale（中文理由，必须引用选中论文的具体方法/结果）、approach（中文做法，落到具体方法/材料）、connects（中文对应研究方向）。只输出 JSON：{\"ideas\":[{\"title\":\"\",\"rationale\":\"\",\"approach\":\"\",\"connects\":\"\"}]}";
     const content = await window.LLM.chat([{ role: "system", content: system }, { role: "user", content: detail }], { json: true, max_tokens: 1500, temperature: 0.5 });
     try { return JSON.parse(content).ideas || []; } catch (e) { return [{ title: content.slice(0, 120), rationale: "", approach: "" }]; }
   }

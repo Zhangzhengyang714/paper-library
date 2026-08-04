@@ -38,6 +38,7 @@ window.Reader = (function () {
     // 恢复视图模式
     const savedView = store.get("readerview", "stack");
     if (savedView === "side") readerEl.classList.add("side");
+    if (store.get("readerviewraw")) readerEl.classList.add("raw");
 
     // ---- 头部 ----
     const head = A.el("div", { class: "reader-head no-print" });
@@ -71,6 +72,14 @@ window.Reader = (function () {
     const bar = A.el("div", { class: "reader-toolbar" }, [
       A.el("span", { text: "视图：" }),
       viewToggle(),
+      A.el("label", { class: "t-lock", style: "margin-left:8px;", title: "只看原文，选中文字可实时翻译" }, [
+        (function(){ const c = A.el("input", { type: "checkbox", id: "btn-raw" }); c.addEventListener("change", () => {
+          readerEl.classList.toggle("raw", c.checked);
+          store.set("readerviewraw", c.checked ? "1" : "");
+          A.toast(c.checked ? "已切换为仅原文（选中文字可实时翻译）" : "已恢复双语对照");
+        }); return c; })(),
+        A.el("span", { text: "仅原文" }),
+      ]),
       A.el("span", { style: "margin-left:10px;", text: "阅读进度：" }),
       A.el("b", { id: "prog-pct", text: "0%" }),
       A.el("span", { style: "margin-left:10px;", text: "已读：" }),
@@ -197,7 +206,8 @@ window.Reader = (function () {
 
     const zh = A.el("div", { class: "block-zh bp-zh" });
     zh.appendChild(A.el("span", { class: "bp-label", text: "中文" }));
-    zh.appendChild(document.createTextNode(b.zh));
+    if (b.zh) zh.appendChild(document.createTextNode(b.zh));
+    else zh.appendChild(A.el("span", { class: "note-hint", text: "（未翻译，选中上方原文文字即可实时翻译）" }));
     div.appendChild(zh);
 
     const noteZone = A.el("div", { class: "block-note", hidden: true });
