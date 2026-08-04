@@ -57,6 +57,7 @@ window.Uploads = (function () {
 
     renderList(list);
     _listCb = () => renderList(list);
+    if (window.Ingest) window.Ingest.onDone = () => renderList(list);
   }
 
   async function handleFile(file, preview, list) {
@@ -133,7 +134,11 @@ window.Uploads = (function () {
       if (it.thumb) row.appendChild(A.el("img", { class: "up-thumb", src: it.thumb, alt: it.name }));
       const info = A.el("div", { style: "flex:1;min-width:0;" });
       info.appendChild(A.el("div", { class: "up-fname", text: it.name }));
-      const statusText = it.reader ? "已精读" : (it.status === "精读中" ? "精读中…" : "待精读");
+      const job = window.Ingest ? window.Ingest.getStatus(it.id) : null;
+      let statusText = "待精读";
+      if (it.reader) statusText = "已精读";
+      else if (job && job.status === "running") statusText = "精读中 " + job.progress + "%";
+      else if (job && job.status === "failed") statusText = "精读失败";
       info.appendChild(A.el("div", { class: "up-meta", text: (it.size / 1024).toFixed(0) + " KB · " + it.pages + " 页 · " + fmt(it.ts) + " · 状态：" + statusText }));
       info.appendChild(A.el("div", { class: "up-meta", id: "up-prog-" + it.id, style: "color:var(--accent-2);" }));
       row.appendChild(info);
@@ -142,7 +147,7 @@ window.Uploads = (function () {
         const go = A.el("button", { class: "btn sm primary", text: "📖 阅读精读" });
         go.addEventListener("click", () => { location.hash = "#/paper/" + it.reader.id; });
         btns.appendChild(go);
-      } else if (it.status !== "精读中") {
+      } else if (!(job && job.status === "running")) {
         const ingest = A.el("button", { class: "btn sm", text: "✨ 开始精读" });
         ingest.addEventListener("click", async () => {
           if (!window.LLM || !window.LLM.hasConfig()) {
@@ -151,23 +156,22 @@ window.Uploads = (function () {
             return;
           }
           ingest.disabled = true;
-          const prog = document.getElementById("up-prog-" + it.id);
-          if (prog) prog.style.color = "";
           try {
-            const reader = await window.Ingest.run(it, msg => { if (prog) prog.textContent = msg; });
-            if (reader && Array.isArray(window.PAPERS)) window.PAPERS.push(reader);
+            await window.Ingest.start(it);
           } catch (e) {
-            if (prog) { prog.textContent = "精读失败：" + e.message; prog.style.color = "#b91c1c"; }
             A.toast("精读失败：" + e.message);
           } finally {
-            ingest.disabled = false;
             renderList(list);
           }
         });
         btns.appendChild(ingest);
       }
       const del = A.el("button", { class: "btn sm", text: "删除" });
-      del.addEventListener("click", async () => { await UpStore.del(it.id); renderList(list); });
+      del.addEventListener("click", async () => {
+        if (window.Ingest) window.Ingest.cancel(it.id);
+        await UpStore.del(it.id);
+        renderList(list);
+      });
       btns.appendChild(del);
       row.appendChild(btns);
       list.appendChild(row);

@@ -72,6 +72,7 @@ h1.page-title { font-size: 22px; margin: 4px 0 18px; }
 .jbadge.if { background: #ede9fe; color: #5b21b6; }
 .jbadge.cas { background: #fef3c7; color: #92400e; }
 .jbadge.jcr { background: #dbeafe; color: #1e40af; }
+.jbadge.up { background: #fce7f3; color: #9d174d; }
 .pc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pc-badges { display: flex; gap: 4px; }
 .pc-actions { display: flex; gap: 8px; margin-top: 4px; }
@@ -238,6 +239,16 @@ table.data th { background: #f8fafc; }
 .up-btns { display: flex; gap: 10px; margin-top: 12px; }
 .up-row { display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
 .up-thumb { width: 74px; height: 96px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); flex-shrink: 0; }
+
+/* ---- 精读悬浮进度条（全局，切页不消失） ---- */
+.ingest-bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 500; display: flex; align-items: center; gap: 10px; background: #1f2937; color: #fff; border-radius: 12px; padding: 10px 16px; box-shadow: 0 8px 30px rgba(0,0,0,.3); max-width: min(480px, calc(100vw - 24px)); }
+.ingest-bar .ib-icon { font-size: 18px; }
+.ingest-bar .ib-body { flex: 1; min-width: 180px; }
+.ingest-bar .ib-title { font-size: 12.5px; margin-bottom: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ingest-bar .ib-prog { height: 6px; background: #374151; border-radius: 3px; overflow: hidden; }
+.ingest-bar .ib-fill { height: 100%; background: #10b981; border-radius: 3px; transition: width .3s; }
+.ingest-bar .ib-pct { font-size: 12px; min-width: 36px; text-align: right; }
+@media (max-width: 640px) { .ingest-bar { bottom: 74px; left: 12px; right: 12px; transform: none; max-width: none; } }
 
 /* ---- AI 分析结果 ---- */
 .ai-block { background: linear-gradient(180deg, #f8fafc, #fff); border: 1px solid #e0e7ff; border-radius: 10px; padding: 14px 18px; margin-top: 12px; }

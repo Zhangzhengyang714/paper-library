@@ -1,39 +1,125 @@
-/* ===== 自动精读引擎：上传的 PDF → 双语精读 =====
-   流程：pdf.js 提取全文 → 按段落切分 → LLM 逐块双语翻译 → 组装成论文对象存入本机
-   依赖：需在「设置」配置大模型 API；上传时已存 PDF blob。
+/* ===== 自动精读引擎：上传的 PDF → 双语精读（全局后台任务） =====
+   流程：pdf.js 提取全文 → 段落切分 → LLM 逐块双语翻译 → 提取术语 → 组装论文对象
+   全局任务管理器：切换页面不中断，页面底部有悬浮进度条，完成后提醒。
 */
 window.Ingest = (function () {
   "use strict";
+  const A = window.App;
+  const jobs = {};          // id -> {status, progress, name, cancelled}
+  let indEl = null;
 
+  // ---------- 全局任务管理器 ----------
+  function start(item) {
+    const id = item.id;
+    if (jobs[id] && jobs[id].status === "running") return jobs[id].promise;
+    const job = { status: "running", progress: 0, name: item.name, cancelled: false };
+    jobs[id] = job;
+    updateIndicator();
+    job.promise = run(item, (msg, pct) => {
+      job.progress = pct != null ? pct : job.progress;
+      updateIndicator();
+    }).then(reader => {
+      job.status = "done"; job.reader = reader;
+      updateIndicator();
+      showDone(item, reader);
+      return reader;
+    }).catch(e => {
+      job.status = "failed"; job.error = e.message;
+      updateIndicator();
+      throw e;
+    });
+    return job.promise;
+  }
+
+  function cancel(id) {
+    if (jobs[id]) jobs[id].cancelled = true;
+  }
+
+  function getStatus(id) {
+    return jobs[id] || null;
+  }
+
+  // 悬浮进度条（挂在 body，切换页面不消失）
+  function ensureIndicator() {
+    if (indEl) return indEl;
+    indEl = A.el("div", { class: "ingest-bar", style: "display:none;" });
+    document.body.appendChild(indEl);
+    return indEl;
+  }
+  function updateIndicator() {
+    const el = ensureIndicator();
+    const running = Object.values(jobs).filter(j => j.status === "running");
+    if (!running.length) {
+      el.style.display = "none";
+      return;
+    }
+    el.style.display = "flex";
+    const j = running[0];
+    el.innerHTML = "";
+    el.appendChild(A.el("span", { class: "ib-icon", text: "⚙️" }));
+    el.appendChild(A.el("div", { class: "ib-body" }, [
+      A.el("div", { class: "ib-title", text: "自动精读中：" + (j.name || "").slice(0, 40) }),
+      A.el("div", { class: "ib-prog" }, [A.el("div", { class: "ib-fill", style: "width:" + Math.max(3, j.progress) + "%;" })]),
+    ]));
+    el.appendChild(A.el("span", { class: "ib-pct", text: j.progress + "%" }));
+    const cancelBtn = A.el("button", { class: "btn sm ghost", text: "✕" });
+    cancelBtn.addEventListener("click", () => { cancel(running[0].id); A.toast("已请求取消"); });
+    el.appendChild(cancelBtn);
+  }
+
+  function showDone(item, reader) {
+    A.toast("✓ 精读完成：" + (item.name || "").slice(0, 30));
+    if (Array.isArray(window.PAPERS) && reader) {
+      window.PAPERS.push(reader);
+    }
+    if (window.Ingest.onDone) { try { window.Ingest.onDone(reader); } catch (e) { } }
+    const t = setTimeout(() => {
+      if (location.hash.indexOf("papers") >= 0 || location.hash.indexOf("home") >= 0) {
+        location.hash = "#/papers";   // 触发重渲染，让新论文可见
+      }
+      clearTimeout(t);
+    }, 400);
+  }
+
+  // ---------- 主流程 ----------
   async function run(item, progress) {
     if (!window.LLM || !window.LLM.hasConfig()) {
       throw new Error("请先在「设置」配置大模型 API 后再精读");
     }
-    progress("准备解析 PDF…");
+    const job = jobs[item.id];
+    progress("准备解析 PDF…", 3);
     const buf = await item.blob.arrayBuffer();
     const doc = await pdfjsLib.getDocument({ data: buf }).promise;
 
-    progress("提取全文（" + doc.numPages + " 页）…");
+    progress("提取全文（" + doc.numPages + " 页）…", 12);
     const paras = await extractParagraphs(doc);
+    checkCancel(job);
 
-    progress("生成论文元信息…");
+    progress("识别标题与元信息…", 18);
     const meta = await extractMeta(paras, item);
 
-    progress("逐段翻译中（可能需 1-3 分钟）…");
-    const blocks = await translateAll(paras, progress);
+    progress("逐段双语翻译中…", 25);
+    const blocks = await translateAll(paras, progress, job);
 
-    const reader = buildPaper(meta, blocks, doc.numPages);
-    // 覆盖更新：保留 blob 等原字段
+    progress("提取关键术语…", 92);
+    let glossary = [];
+    try { glossary = await extractGlossary(blocks); } catch (e) { glossary = []; }
+
+    const reader = buildPaper(meta, blocks, glossary, doc.numPages);
     await UpStore.add({
       id: item.id, name: item.name, size: item.size, pages: item.pages,
       thumb: item.thumb, blob: item.blob, ts: item.ts,
       status: "已精读", reader: reader,
     });
-    progress("✓ 精读完成，共 " + blocks.length + " 段双语。");
+    progress("✓ 精读完成，共 " + blocks.length + " 段。", 100);
     return reader;
   }
 
-  // ---------- 文本提取（按 y 排序 + 双栏识别） ----------
+  function checkCancel(job) {
+    if (job && job.cancelled) throw new Error("已取消");
+  }
+
+  // ---------- 文本提取 ----------
   async function extractParagraphs(doc) {
     const paras = [];
     for (let p = 1; p <= doc.numPages; p++) {
@@ -42,14 +128,11 @@ window.Ingest = (function () {
       const tc = await page.getTextContent();
       const lines = toLines(tc.items);
       if (!lines.length) continue;
-
-      // 双栏识别：左栏/右栏 各占一列
       const left = lines.filter(l => l.x < w * 0.55);
       const right = lines.filter(l => l.x >= w * 0.55);
       const cols = (left.length >= 3 && right.length >= 3) ? [left, right] : [lines];
-
       for (const col of cols) {
-        col.sort((a, b) => a.y - b.y);   // 阅读顺序：y 小在上
+        col.sort((a, b) => a.y - b.y);
         const gaps = [];
         for (let i = 1; i < col.length; i++) gaps.push(col[i].y - col[i - 1].y);
         gaps.sort((a, b) => a - b);
@@ -83,10 +166,8 @@ window.Ingest = (function () {
       }
     }
     if (cur) lines.push(cur);
-    return lines.map(l => ({
-      y: l.y, x: l.x,
-      text: l.items.sort((a, b) => a.x - b.x).map(i => i.s).join(" "),
-    })).filter(l => l.text.trim().length > 0);
+    return lines.map(l => ({ y: l.y, x: l.x, text: l.items.sort((a, b) => a.x - b.x).map(i => i.s).join(" ") }))
+      .filter(l => l.text.trim().length > 0);
   }
 
   function pushPara(paras, buf, page) {
@@ -94,10 +175,9 @@ window.Ingest = (function () {
     if (text.length > 15) paras.push({ page, text });
   }
 
-  // ---------- 元信息（标题等） ----------
+  // ---------- 元信息 ----------
   async function extractMeta(paras, item) {
     let title = "";
-    // 标题通常是前几段里最短、且不像摘要/版权行
     const cands = paras.slice(0, 6).filter(pa => {
       const t = pa.text;
       return t.length >= 6 && t.length < 200 && !/doi|abstract|©|http|received|journal|manuscript/i.test(t);
@@ -111,12 +191,14 @@ window.Ingest = (function () {
   }
 
   // ---------- LLM 逐块翻译 ----------
-  async function translateAll(paras, progress) {
+  async function translateAll(paras, progress, job) {
     const blocks = [];
-    const chunkSize = Math.min(6, Math.max(2, Math.floor(2800 / 80))); // ~2800 字符一批
+    const chunkSize = Math.min(6, Math.max(2, Math.floor(2800 / 80)));
     for (let i = 0; i < paras.length; i += chunkSize) {
+      checkCancel(job);
       const chunk = paras.slice(i, i + chunkSize);
-      progress("翻译进度 " + Math.round((i / paras.length) * 100) + "%（" + i + "/" + paras.length + " 段）…");
+      const pct = 25 + Math.round((i / paras.length) * 62);
+      progress("翻译进度 " + Math.round((i / paras.length) * 100) + "%（" + i + "/" + paras.length + " 段）…", pct);
       const itemBlocks = await translateChunk(chunk);
       for (const b of itemBlocks) blocks.push(b);
     }
@@ -149,20 +231,33 @@ window.Ingest = (function () {
   }
   let blocksSeq = 1;
 
-  // ---------- 组装论文对象 ----------
-  function buildPaper(meta, blocks, pages) {
-    const first = (blocks[0] && (blocks[0].original + " " + blocks[0].zh)) || "";
+  // ---------- 术语提取 ----------
+  async function extractGlossary(blocks) {
+    const text = blocks.slice(0, 18).map(b => b.original).join("\n").slice(0, 3200);
+    if (!text) return [];
+    const system = "从下面的学术文本中提取 8-18 个关键技术术语，只输出 JSON：{\"glossary\":[{\"term\":\"英文术语\",\"zh\":\"标准中文译名\"}]}";
+    const content = await window.LLM.chat(
+      [{ role: "system", content: system }, { role: "user", content: text }],
+      { json: true, temperature: 0.2, max_tokens: 1000 }
+    );
+    let data;
+    try { data = JSON.parse(content); } catch (e) { return []; }
+    return (data.glossary || []).map(g => ({ term: g.term || "", zh: g.zh || "", note: "" })).filter(g => g.term);
+  }
+
+  // ---------- 组装 ----------
+  function buildPaper(meta, blocks, glossary, pages) {
     return {
       id: "upload-" + Date.now(),
       title: meta.title || "（未命名上传文献）",
       venue: "本地上传", year: meta.year ? parseInt(meta.year, 10) : null,
-      authors: "", corresponding: "", direction: "本地上传", tags: [],
+      authors: "", corresponding: "", direction: "我的上传", tags: ["本地上传"],
       pages: pages, abstract: (blocks[0] && blocks[0].original) || "",
-      blocks: blocks, figures: [], glossary: [], reading_notes: [],
+      blocks: blocks, figures: [], glossary: glossary || [], reading_notes: [],
       insight: { innovation: [], directions: [], critical: [] },
-      journal_meta: {}, markdown: "", uploaded: true, abstract_en: first.slice(0, 200),
+      journal_meta: {}, markdown: "", uploaded: true,
     };
   }
 
-  return { run };
+  return { run, start, cancel, getStatus, jobs, onDone: null };
 })();

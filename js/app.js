@@ -161,6 +161,19 @@
         const readers = (ups || []).filter(u => u.reader).map(u => u.reader);
         if (readers.length && Array.isArray(window.PAPERS)) {
           window.PAPERS = window.PAPERS.concat(readers);
+          // 把上传论文的术语合并进统一术语库（跨论文分析：搜索/翻译锁定等）
+          if (Array.isArray(window.TERMS)) {
+            const known = new Set(window.TERMS.map(t => t.term.toLowerCase()));
+            for (const r of readers) {
+              for (const g of (r.glossary || [])) {
+                const k = String(g.term || "").toLowerCase();
+                if (k && !known.has(k)) {
+                  known.add(k);
+                  window.TERMS.push({ term: g.term, zh: g.zh, papers: [r.id], notes: {}, conflict: false });
+                }
+              }
+            }
+          }
           route();   // 重新渲染以纳入上传文献
         }
       }

@@ -15,6 +15,10 @@ window.Papers = {
     const years = [...new Set(papers.map(p => p.year).filter(Boolean))].sort((a, b) => b - a);
 
     const bar = window.App.el("div", { class: "filterbar" });
+    const selSrc = window.App.el("select");
+    selSrc.appendChild(window.App.el("option", { value: "", text: "全部文献" }));
+    selSrc.appendChild(window.App.el("option", { value: "pre", text: "内置文献" }));
+    selSrc.appendChild(window.App.el("option", { value: "mine", text: "我的上传" }));
     const selDir = window.App.el("select");
     selDir.appendChild(window.App.el("option", { value: "", text: "全部方向" }));
     for (const d of dirs) selDir.appendChild(window.App.el("option", { value: d.name, text: d.name }));
@@ -23,6 +27,7 @@ window.Papers = {
     selYear.appendChild(window.App.el("option", { value: "", text: "全部年份" }));
     for (const y of years) selYear.appendChild(window.App.el("option", { value: String(y), text: String(y) }));
     selYear.value = curYear;
+    bar.appendChild(selSrc);
     bar.appendChild(selDir);
     bar.appendChild(selYear);
     view.appendChild(bar);
@@ -30,6 +35,10 @@ window.Papers = {
     let filtered = papers;
     if (curDir) filtered = filtered.filter(p => p.direction === curDir);
     if (curYear) filtered = filtered.filter(p => String(p.year) === curYear);
+    const src = params.get("src");
+    if (src === "mine") filtered = filtered.filter(p => p.uploaded);
+    else if (src === "pre") filtered = filtered.filter(p => !p.uploaded);
+    else if (src) selSrc.value = src;
 
     const grid = window.App.el("div", { class: "paper-grid" });
     for (const p of filtered) {
@@ -41,13 +50,15 @@ window.Papers = {
     view.appendChild(grid);
 
     // 筛选联动：更新 hash
-    selDir.addEventListener("change", () => applyFilter(selDir.value, selYear.value));
-    selYear.addEventListener("change", () => applyFilter(selDir.value, selYear.value));
+    selSrc.addEventListener("change", () => applyFilter(selSrc.value, selDir.value, selYear.value));
+    selDir.addEventListener("change", () => applyFilter(selSrc.value, selDir.value, selYear.value));
+    selYear.addEventListener("change", () => applyFilter(selSrc.value, selDir.value, selYear.value));
   },
 };
 
-function applyFilter(dir, year) {
+function applyFilter(src, dir, year) {
   const parts = [];
+  if (src) parts.push("src=" + encodeURIComponent(src));
   if (dir) parts.push("dir=" + encodeURIComponent(dir));
   if (year) parts.push("year=" + year);
   location.hash = "#/papers" + (parts.length ? "?" + parts.join("&") : "");
@@ -57,16 +68,17 @@ function paperCard(p) {
   const A = window.App;
   const card = A.el("div", { class: "card paper-card", "data-id": p.id });
 
-  // 首行：方向·年份 + 期刊徽章
+  // 首行：方向·年份 + 来源徽章 + 期刊徽章
   const top = A.el("div", { class: "pc-top" });
   top.appendChild(A.el("span", { class: "dir", text: p.direction + " · " + (p.year || "") }));
+  const jb = A.el("span", { class: "pc-badges" });
+  if (p.uploaded) jb.appendChild(A.el("span", { class: "jbadge up", text: "📤 我的上传" }));
   const jm = p.journal_meta || {};
   if (jm.if) {
-    const jb = A.el("span", { class: "pc-badges" });
     jb.appendChild(A.el("span", { class: "jbadge if", text: "IF " + jm.if }));
     jb.appendChild(A.el("span", { class: "jbadge cas", text: "中科院" + (jm.cas || "") }));
-    top.appendChild(jb);
   }
+  if (jb.childNodes.length) top.appendChild(jb);
   card.appendChild(top);
 
   const title = A.el("h3", { text: p.title });
