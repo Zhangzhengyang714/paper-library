@@ -35,9 +35,10 @@ window.Reader = (function () {
     totalBlocks = blocks.filter(b => b.type === "paragraph").length;
 
     readerEl = A.el("div", { class: "reader" });
-    // 恢复视图模式
-    const savedView = store.get("readerview", "stack");
-    if (savedView === "side") readerEl.classList.add("side");
+    // 视图模式：上传论文默认"连续原文"；内置默认保存过的视图
+    const defaultView = paper.uploaded ? "rawdoc" : store.get("readerview", "stack");
+    if (defaultView === "side") readerEl.classList.add("side");
+    if (defaultView === "rawdoc") readerEl.classList.add("rawdoc");
     if (store.get("readerviewraw")) readerEl.classList.add("raw");
 
     // ---- 头部 ----
@@ -72,7 +73,7 @@ window.Reader = (function () {
     // ---- 工具栏 ----
     const bar = A.el("div", { class: "reader-toolbar" }, [
       A.el("span", { text: "视图：" }),
-      viewToggle(),
+      viewToggle(defaultView),
       A.el("label", { class: "t-lock", style: "margin-left:8px;", title: "只看原文，选中文字可实时翻译" }, [
         (function(){ const c = A.el("input", { type: "checkbox", id: "btn-raw" }); c.addEventListener("change", () => {
           readerEl.classList.toggle("raw", c.checked);
@@ -95,6 +96,16 @@ window.Reader = (function () {
     // ---- 正文 ----
     const body = A.el("div", { id: "blocks" });
     readerEl.appendChild(body);
+
+    // ---- 连续原文视图（全文连续显示，选中即翻译）----
+    const rawDoc = A.el("div", { class: "raw-doc", id: "raw-doc" });
+    rawDoc.appendChild(A.el("div", { class: "raw-doc-hint no-print", text: "📖 全文原文 · 选中任意文字即可实时翻译" }));
+    for (const b of (paper.blocks || [])) {
+      if (!b.original) continue;
+      if (b.type === "heading") rawDoc.appendChild(A.el("h3", { class: "raw-h", text: b.original }));
+      else rawDoc.appendChild(A.el("p", { class: "raw-p", text: b.original }));
+    }
+    readerEl.appendChild(rawDoc);
 
     const figByAfter = {};
     for (const f of (paper.figures || [])) figByAfter[f.placed_after] = (figByAfter[f.placed_after] || []).concat(f);
@@ -159,17 +170,19 @@ window.Reader = (function () {
   function th(t) { return A.el("th", { text: t }); }
   function td(t) { return A.el("td", { text: t }); }
 
-  // 视图切换（上下 / 左右对照）
-  function viewToggle() {
+  // 视图切换（连续原文 / 上下对照 / 左右对照）
+  function viewToggle(defaultView) {
     const sel = A.el("select", { style: "margin-right:6px;" });
+    sel.appendChild(A.el("option", { value: "rawdoc", text: "连续原文(选中即翻译)" }));
     sel.appendChild(A.el("option", { value: "stack", text: "上下对照" }));
-    sel.appendChild(A.el("option", { value: "side", text: "左右对照(知云式)" }));
-    sel.value = store.get("readerview", "stack");
+    sel.appendChild(A.el("option", { value: "side", text: "左右对照" }));
+    sel.value = defaultView || store.get("readerview", "stack");
     sel.addEventListener("change", () => {
       const v = sel.value;
       store.set("readerview", v);
       readerEl.classList.toggle("side", v === "side");
-      A.toast(v === "side" ? "已切换为左右对照" : "已切换为上下对照");
+      readerEl.classList.toggle("rawdoc", v === "rawdoc");
+      A.toast(v === "rawdoc" ? "已切换为连续原文（选中文字即可实时翻译）" : v === "side" ? "已切换为左右对照" : "已切换为上下对照");
     });
     return sel;
   }
@@ -297,7 +310,7 @@ window.Reader = (function () {
       const sel = window.getSelection();
       const txt = sel ? sel.toString().trim() : "";
       if (!txt || txt.length > 500) return;
-      if (!e.target.closest(".bp-orig, .block-orig")) return;   // 只在原文区触发
+      if (!e.target.closest(".bp-orig, .block-orig, .raw-doc, .raw-p")) return;   // 只在原文区触发
       if (txt === lastTxt) return;
       lastTxt = txt;
       // 等 60ms 让鼠标松开的 selection 稳定，避免与按钮点击冲突

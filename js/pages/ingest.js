@@ -74,8 +74,6 @@ window.Ingest = (function () {
     checkCancel(job);
     const firstText = paras.slice(0, 14).map(p => p.text).join("\n").slice(0, 6500);
 
-    const isCN = detectChinese(paras);
-
     progress("识别元信息（标题/作者/期刊/DOI/摘要）…", 20);
     let meta = {};
     try { meta = await extractMeta(firstText, item.name, api); } catch (e) { meta = { title: item.name.replace(/\.pdf$/i, "") }; }
@@ -85,15 +83,9 @@ window.Ingest = (function () {
     let jm = {};
     try { jm = await extractJournalMeta(meta.journal || "", api); } catch (e) { jm = {}; }
 
-    let blocks;
-    if (isCN) {
-      // 中文论文：不翻译，中文原文即对照（节省调用、避免翻译中文出错）
-      progress("整理中文原文段落…", 32);
-      blocks = buildCNBlocks(paras);
-    } else {
-      progress("逐段双语翻译（可能需几分钟）…", 32);
-      blocks = await translateAll(paras, progress, job, api);
-    }
+    // 不做整篇翻译、不做精细分段：直接保留原文段落，阅读时选中即翻译
+    progress("整理全文…", 32);
+    const blocks = buildRawBlocks(paras);
 
     progress("提取关键术语…", 90);
     let glossary = [];
@@ -249,13 +241,6 @@ window.Ingest = (function () {
     if (text.length > 15) paras.push({ page, text });
   }
 
-  // 中文论文检测
-  function detectChinese(paras) {
-    const sample = paras.slice(0, 10).map(p => p.text).join("").slice(0, 2000);
-    const cjk = (sample.match(/[一-鿿]/g) || []).length;
-    return cjk / Math.max(1, sample.length) > 0.2;
-  }
-
   // 章节/标题启发式（中英文）
   function isHeading(text) {
     const t = text.trim();
@@ -268,8 +253,8 @@ window.Ingest = (function () {
     return false;
   }
 
-  // 中文论文：直接按段落生成块（zh = 原文，即对照）
-  function buildCNBlocks(paras) {
+  // 保留原文段落为块（zh 留空，阅读时选中即翻译）；标题行标为 heading
+  function buildRawBlocks(paras) {
     const blocks = [];
     let curSection = "";
     for (const p of paras) {
@@ -278,57 +263,10 @@ window.Ingest = (function () {
       blocks.push({
         id: "S" + String(blocksSeq++).padStart(3, "0"),
         type: isHead ? "heading" : "paragraph",
-        page: p.page, original: p.text, zh: p.text, section: curSection,
+        page: p.page, original: p.text, zh: "", section: curSection,
       });
     }
     return blocks;
-  }
-
-  /* ================= 编号对齐逐段翻译 ================= */
-  async function translateAll(paras, progress, job, api) {
-    const blocks = [];
-    let curSection = "";
-    // 按字符数分块，避免单次翻译输出过长被截断（→ JSON 不完整）
-    const chunks = [];
-    let cur = [], curLen = 0;
-    for (const p of paras) {
-      if (cur.length && curLen + p.text.length > 1600) { chunks.push(cur); cur = []; curLen = 0; }
-      cur.push(p); curLen += p.text.length;
-    }
-    if (cur.length) chunks.push(cur);
-
-    let done = 0;
-    for (let i = 0; i < chunks.length; i++) {
-      checkCancel(job);
-      const chunk = chunks[i];
-      done += chunk.length;
-      const pct = 32 + Math.round((done / paras.length) * 55);
-      progress("翻译进度 " + Math.round((done / paras.length) * 100) + "%（" + done + "/" + paras.length + " 段）…", pct);
-      let translations = [];
-      try { translations = await translateChunk(chunk, api); }
-      catch (e) { translations = chunk.map(() => ""); }   // 单块失败不中断整个任务
-      for (let k = 0; k < chunk.length; k++) {
-        const p = chunk[k];
-        const isHead = !!p.heading;
-        if (isHead) curSection = p.text.slice(0, 60);
-        blocks.push({
-          id: "S" + String(blocksSeq++).padStart(3, "0"),
-          type: isHead ? "heading" : "paragraph",
-          page: p.page,
-          original: p.text, zh: translations[k] || "",
-          section: curSection,
-        });
-      }
-    }
-    return blocks;
-  }
-  async function translateChunk(chunk, api) {
-    const numbered = chunk.map((p, i) => "【段" + (i + 1) + "】" + p.text).join("\n\n");
-    const system = "你是一位学术翻译专家。将下面编号的段落逐段翻译成中文。要求：输出 JSON {\"translations\":[\"第1段译文\",\"第2段译文\",...]}，数量与输入段数完全一致，不得合并、省略或颠倒顺序；保留数字、单位、化学式、引文编号；只输出 JSON。译文要完整、不缩写。";
-    const d = await apiJSON(api, [{ role: "system", content: system }, { role: "user", content: numbered }],
-      { json: true, temperature: 0.2, max_tokens: Math.min(8000, Math.max(3000, Math.ceil(numbered.length * 4))) });
-    const arr = (d && d.translations) || [];
-    return chunk.map((p, i) => (arr[i] != null ? String(arr[i]) : ""));
   }
 
   /* ================= 术语 / 阅读提示 / 创新点 ================= */
