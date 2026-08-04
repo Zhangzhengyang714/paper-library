@@ -97,7 +97,10 @@ h1.page-title { font-size: 22px; margin: 4px 0 18px; }
 
 /* ---- 翻译页 ---- */
 .t-dir { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.t-lang { font-size: 13px; color: var(--accent); background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 20px; padding: 3px 12px; }
 .t-lock { display: inline-flex; gap: 5px; align-items: center; font-size: 13px; color: var(--ink-soft); cursor: pointer; }
+.t-apihint { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-bottom: 10px; }
+.t-apihint a { color: #b45309; font-weight: 600; }
 .t-input { width: 100%; min-height: 120px; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; font-size: 15px; font-family: inherit; box-sizing: border-box; }
 .t-btns { display: flex; gap: 10px; align-items: center; margin: 12px 0; }
 .t-status { font-size: 13px; color: var(--ink-soft); }

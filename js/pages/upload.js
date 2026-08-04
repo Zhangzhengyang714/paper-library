@@ -145,13 +145,20 @@ window.Uploads = (function () {
       } else if (it.status !== "精读中") {
         const ingest = A.el("button", { class: "btn sm", text: "✨ 开始精读" });
         ingest.addEventListener("click", async () => {
+          if (!window.LLM || !window.LLM.hasConfig()) {
+            A.toast("请先到「设置」配置大模型 API 再精读");
+            alert("请先到「设置」页配置大模型 API（如 DeepSeek 的 base_url 和 Key），然后再点「开始精读」。");
+            return;
+          }
           ingest.disabled = true;
           const prog = document.getElementById("up-prog-" + it.id);
+          if (prog) prog.style.color = "";
           try {
             const reader = await window.Ingest.run(it, msg => { if (prog) prog.textContent = msg; });
             if (reader && Array.isArray(window.PAPERS)) window.PAPERS.push(reader);
           } catch (e) {
-            if (prog) prog.textContent = "精读失败：" + e.message;
+            if (prog) { prog.textContent = "精读失败：" + e.message; prog.style.color = "#b91c1c"; }
+            A.toast("精读失败：" + e.message);
           } finally {
             ingest.disabled = false;
             renderList(list);

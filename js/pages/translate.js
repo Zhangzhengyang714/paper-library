@@ -65,6 +65,10 @@ window.Translator = (function () {
       const m = map[Number(idx)];
       return m ? ((useZh && m.zh) ? m.zh : m.term) : "";
     });
+    // 语言一致性校验：目标为英文却输出中文（或反之）→ 判定为垃圾结果，丢弃
+    const targetEn = langpair.endsWith("|en");
+    const bad = targetEn ? isChinese(out) : (!isChinese(out) && /[A-Za-z]{3,}/.test(out));
+    if (bad) return { text: "", source: "failed" };
     return { text: out, source: "mymemory" };
   }
 
@@ -109,29 +113,32 @@ window.Translate = (function () {
   "use strict";
   const A = window.App;
 
-  function form(langpair, container) {
-    // 语言方向
+  function form(container) {
+    // 顶部：语言自动检测 + 术语选项 + API 提示
     const dirRow = A.el("div", { class: "t-dir" });
-    const sel = A.el("select");
-    sel.appendChild(A.el("option", { value: "en|zh-CN", text: "英 → 中" }));
-    sel.appendChild(A.el("option", { value: "zh-CN|en", text: "中 → 英" }));
-    sel.value = langpair || "en|zh-CN";
-    dirRow.appendChild(sel);
-
+    const langBadge = A.el("span", { class: "t-lang", text: "🔄 自动检测语言" });
+    dirRow.appendChild(langBadge);
     const lockWrap = A.el("label", { class: "t-lock" });
     const lockCb = A.el("input", { type: "checkbox", checked: "checked" });
     lockWrap.appendChild(lockCb);
-    lockWrap.appendChild(A.el("span", { text: "锁定术语（统一译名）" }));
+    lockWrap.appendChild(A.el("span", { text: "锁定术语" }));
     const zhWrap = A.el("label", { class: "t-lock" });
     const zhCb = A.el("input", { type: "checkbox", checked: "checked" });
     zhWrap.appendChild(zhCb);
-    zhWrap.appendChild(A.el("span", { text: "术语替换为译名" }));
+    zhWrap.appendChild(A.el("span", { text: "术语用统一译名" }));
     dirRow.appendChild(lockWrap);
     dirRow.appendChild(zhWrap);
     container.appendChild(dirRow);
 
+    // 未配置大模型 API 的醒目提示
+    const apiHint = A.el("div", { class: "t-apihint", hidden: true });
+    apiHint.innerHTML = "⚠️ 未配置大模型 API，当前使用免费接口（翻译质量有限）。建议<a href='#/settings'>去「设置」</a>填写 API Key（如 DeepSeek）以获得高质量翻译。";
+    container.appendChild(apiHint);
+    function refreshApiHint() { apiHint.hidden = !!(window.LLM && window.LLM.hasConfig()); }
+    refreshApiHint();
+
     // 输入
-    const ta = A.el("textarea", { class: "t-input", placeholder: "粘贴英文或中文段落，点击「翻译」…" });
+    const ta = A.el("textarea", { class: "t-input", placeholder: "输入或粘贴英文 / 中文段落，自动识别语言并实时翻译…" });
     container.appendChild(ta);
 
     const btnRow = A.el("div", { class: "t-btns" });
@@ -147,60 +154,66 @@ window.Translate = (function () {
 
     async function run() {
       const text = ta.value.trim();
-      if (!text) { A.toast("请输入要翻译的内容"); return; }
+      if (!text) { out.innerHTML = ""; status.textContent = ""; return; }
+      // 自动识别方向
+      langBadge.textContent = Translator.isChinese(text) ? "中 → 英" : "英 → 中";
       status.textContent = "翻译中…";
-      const r = await Translator.translate(text, {
-        langpair: sel.value,
-        lockTerms: lockCb.checked,
-        useZh: zhCb.checked,
-      });
-      status.textContent = "";
-      out.innerHTML = "";
-
-      if (!r.text) {
-        out.appendChild(A.el("p", { class: "t-err", text: r.source === "quota"
-          ? "今日免费额度已用完，请稍后再试，或先阅读库内已精读的双语对照。"
-          : r.source === "network-error" ? "网络错误：无法连接翻译服务。" : "翻译失败，请检查网络。" }));
-        return;
+      try {
+        const r = await Translator.translate(text, { lockTerms: lockCb.checked, useZh: zhCb.checked });
+        status.textContent = r.source === "llm" ? "（大模型）" : r.source === "mymemory" ? "（免费接口）" : "";
+        renderResult(out, text, r);
+      } catch (e) {
+        status.textContent = "";
+        out.innerHTML = "";
+        out.appendChild(A.el("p", { class: "t-err", text: "翻译失败：" + e.message }));
       }
-
-      if (r.locked.length) {
-        const chips = A.el("div", { class: "t-locked" });
-        chips.appendChild(A.el("span", { class: "note-hint", text: "🔒 已锁定 " + r.locked.length + " 个术语：" }));
-        for (const m of r.locked) chips.appendChild(A.el("span", { class: "tag", text: m.term + " → " + (m.zh || m.term) }));
-        out.appendChild(chips);
-      }
-
-      const en = A.el("div", { class: "t-result" });
-      en.appendChild(A.el("b", { text: "原文： " }));
-      en.appendChild(document.createTextNode(text));
-      const zh = A.el("div", { class: "t-result" });
-      zh.appendChild(A.el("b", { text: "译文： " }));
-      zh.appendChild(document.createTextNode(r.text));
-      out.appendChild(en);
-      out.appendChild(zh);
-
-      const copy = A.el("button", { class: "btn sm", text: "复制译文" });
-      copy.addEventListener("click", () => A.copyText(r.text).then(ok => A.toast(ok ? "已复制" : "复制失败")));
-      out.appendChild(copy);
     }
+
+    // 实时翻译（输入防抖）
+    let timer = null;
+    ta.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(run, 600); });
     go.addEventListener("click", run);
     ta.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") run(); });
-    clear.addEventListener("click", () => { ta.value = ""; out.innerHTML = ""; status.textContent = ""; });
+    clear.addEventListener("click", () => { ta.value = ""; out.innerHTML = ""; status.textContent = ""; langBadge.textContent = "🔄 自动检测语言"; });
     return { run };
+  }
+
+  function renderResult(out, text, r) {
+    out.innerHTML = "";
+    if (!r.text) {
+      out.appendChild(A.el("p", { class: "t-err", text: "翻译无结果，请检查网络或重试。" }));
+      return;
+    }
+    if (r.locked && r.locked.length) {
+      const chips = A.el("div", { class: "t-locked" });
+      chips.appendChild(A.el("span", { class: "note-hint", text: "🔒 已锁定 " + r.locked.length + " 个术语：" }));
+      for (const m of r.locked) chips.appendChild(A.el("span", { class: "tag", text: m.term + " → " + (m.zh || m.term) }));
+      out.appendChild(chips);
+    }
+    const en = A.el("div", { class: "t-result" });
+    en.appendChild(A.el("b", { text: "原文： " }));
+    en.appendChild(document.createTextNode(text));
+    const zh = A.el("div", { class: "t-result" });
+    zh.appendChild(A.el("b", { text: "译文： " }));
+    zh.appendChild(document.createTextNode(r.text));
+    out.appendChild(en);
+    out.appendChild(zh);
+    const copy = A.el("button", { class: "btn sm", text: "复制译文" });
+    copy.addEventListener("click", () => A.copyText(r.text).then(ok => A.toast(ok ? "已复制" : "复制失败")));
+    out.appendChild(copy);
   }
 
   function render(view) {
     view.innerHTML = "";
-    view.appendChild(A.el("h1", { class: "page-title", text: "文献翻译 · 术语锁定" }));
-    view.appendChild(A.el("p", { class: "sub", text: "在线翻译任意段落。若段落含有库内术语，会自动锁定并替换为统一译名，保证术语一致。翻译结果有缓存，无需联网也能查看历史。" }));
-    form("en|zh-CN", view);
+    view.appendChild(A.el("h1", { class: "page-title", text: "文献翻译" }));
+    view.appendChild(A.el("p", { class: "sub", text: "自动识别中英文并实时互译；含库内术语时自动统一译名。翻译结果本地缓存。" }));
+    form(view);
   }
 
   // 供首页嵌入的精简翻译框
   function mount(container) {
     container.innerHTML = "";
-    form("en|zh-CN", container);
+    form(container);
   }
 
   return { render, mount };
