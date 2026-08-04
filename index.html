@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文献翻译 · 精读 · 知识库</title>
+<link rel="stylesheet" href="vendor/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="topnav" class="no-print">
+  <div class="nav-inner">
+    <a class="brand" href="#/home">📚 文献翻译 · 精读</a>
+    <nav>
+      <a href="#/home" data-nav="home">主页</a>
+      <a href="#/translate" data-nav="translate">翻译</a>
+      <a href="#/search" data-nav="search">搜索</a>
+      <a href="#/papers" data-nav="papers">论文库</a>
+      <a href="#/terms" data-nav="terms">术语库</a>
+      <a href="#/insights" data-nav="insights">创新点</a>
+      <a href="#/notes" data-nav="notes">我的笔记</a>
+      <a href="#/home" data-nav="advisor" id="nav-advisor" style="display:none;">导师</a>
+    </nav>
+    <span id="mode-badge" class="badge">本地版</span>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<footer class="no-print">
+  <p>文献翻译 · 精读 · 知识库 &nbsp;|&nbsp; 论文由 nature-reader 双语精读生成</p>
+</footer>
+
+<!-- vendor：本地优先，CDN 兜底 -->
+<script src="vendor/marked.min.js"></script>
+<script>
+  if (!window.marked) {
+    document.write('<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"><\/script>');
+  }
+</script>
+<script src="vendor/katex.min.js"></script>
+<script src="vendor/katex-auto-render.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf.worker.min.js"></script>
+<script>
+  // pdf.worker 作为普通脚本加载 → 使用主线程 fake worker，兼容 file:// 双击打开
+  if (window.pdfjsLib && !window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
+  }
+</script>
+
+<!-- 编译后的数据（file:// 兼容：window.PAPERS 等注入） -->
+<script src="data/data.js"></script>
+
+<!-- 应用 -->
+<script src="js/app.js"></script>
+<script src="js/pages/cite.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/papers.js"></script>
+<script src="js/pages/reader.js"></script>
+<script src="js/pages/notes.js"></script>
+<script src="js/pages/translate.js"></script>
+<script src="js/pages/search.js"></script>
+<script src="js/pages/llm.js"></script>
+<script src="js/pages/settings.js"></script>
+<script src="js/pages/insights.js"></script>
+<script src="js/pages/chat.js"></script>
+<script src="js/pages/upload.js"></script>
+<script src="js/pages/ingest.js"></script>
+</body>
+</html>

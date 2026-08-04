@@ -1,0 +1,46 @@
+{
+  "1": {
+    "file": "fig1.png",
+    "page": 3,
+    "bbox": [
+      45,
+      366,
+      555,
+      695
+    ],
+    "method": "images"
+  },
+  "2": {
+    "file": "fig2.png",
+    "page": 4,
+    "bbox": [
+      42,
+      65,
+      550,
+      392
+    ],
+    "method": "images"
+  },
+  "3": {
+    "file": "fig3.png",
+    "page": 5,
+    "bbox": [
+      45,
+      65,
+      555,
+      313
+    ],
+    "method": "images"
+  },
+  "4": {
+    "file": "fig4.png",
+    "page": 5,
+    "bbox": [
+      45,
+      364,
+      555,
+      695
+    ],
+    "method": "images"
+  }
+}

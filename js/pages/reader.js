@@ -1,0 +1,404 @@
+/* ===== 精读阅读器 =====
+   功能：双语逐段对照 · 左右对照(知云式) · 选中原文即翻译
+         PDF导出 · 段落交互(复制/高亮/笔记) · 阅读进度 · 引用辅助
+*/
+window.Reader = (function () {
+  "use strict";
+  const A = window.App;
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } },
+  };
+  const keyHl = pid => "hl:" + pid;
+  const keyNote = pid => "notes:" + pid;
+  const keyProg = pid => "prog:" + pid;
+
+  let curPaper = null;
+  let readSet = null;
+  let totalBlocks = 0;
+  let readerEl = null;
+
+  function render(view, id) {
+    const paper = (window.PAPERS || []).find(p => p.id === id);
+    view.innerHTML = "";
+    if (!paper) {
+      view.appendChild(A.el("div", { class: "placeholder" }, [
+        A.el("h2", { text: "未找到论文：" + id }),
+        A.el("p", {}, [A.el("a", { href: "#/papers", text: "返回论文库" })]),
+      ]));
+      return;
+    }
+    curPaper = paper;
+    readSet = new Set(store.get(keyProg(paper.id), {}).read || []);
+    try { localStorage.setItem("lastview:" + paper.id, String(Date.now())); } catch (e) { }
+    const blocks = paper.blocks || [];
+    totalBlocks = blocks.filter(b => b.type === "paragraph").length;
+
+    readerEl = A.el("div", { class: "reader" });
+    // 恢复视图模式
+    const savedView = store.get("readerview", "stack");
+    if (savedView === "side") readerEl.classList.add("side");
+
+    // ---- 头部 ----
+    const head = A.el("div", { class: "reader-head no-print" });
+    head.appendChild(A.el("h1", { text: paper.title }));
+    const meta = A.el("div", { class: "reader-meta" }, [
+      A.el("span", { text: "期刊：" + (paper.venue || "") + " · " + (paper.year || "") }),
+      A.el("span", { text: "DOI：" + (paper.doi || "—") }),
+      A.el("span", { text: "作者：" + (paper.authors || "") }),
+      A.el("span", { text: "方向：" + (paper.direction || "") + " ｜ " + (paper.tags || []).join(" / ") }),
+    ]);
+    const jm = paper.journal_meta || {};
+    if (jm.if) {
+      const jb = A.el("div", { class: "jmeta" });
+      jb.appendChild(A.el("span", { class: "jbadge if", text: "IF " + jm.if + "（" + (jm.if_year || "") + "）" }));
+      jb.appendChild(A.el("span", { class: "jbadge cas", text: "中科院" + (jm.cas || "") }));
+      if (jm.jcr) jb.appendChild(A.el("span", { class: "jbadge jcr", text: "JCR " + jm.jcr }));
+      meta.appendChild(jb);
+    }
+    head.appendChild(meta);
+    const actions = A.el("div", { class: "reader-actions" }, [
+      A.el("button", { class: "btn primary", id: "btn-chat", text: "🤖 AI 答疑" }),
+      A.el("button", { class: "btn primary", id: "btn-print", text: "📄 导出 PDF" }),
+      A.el("button", { class: "btn", id: "btn-cite", text: "📋 复制引用" }),
+      A.el("button", { class: "btn", id: "btn-bibtex", text: "⬇ BibTeX" }),
+      A.el("button", { class: "btn", id: "btn-ris", text: "⬇ RIS" }),
+      A.el("button", { class: "btn", id: "btn-top", text: "↑ 回到顶部" }),
+    ]);
+    head.appendChild(actions);
+    readerEl.appendChild(head);
+
+    // ---- 工具栏 ----
+    const bar = A.el("div", { class: "reader-toolbar" }, [
+      A.el("span", { text: "视图：" }),
+      viewToggle(),
+      A.el("span", { style: "margin-left:10px;", text: "阅读进度：" }),
+      A.el("b", { id: "prog-pct", text: "0%" }),
+      A.el("span", { style: "margin-left:10px;", text: "已读：" }),
+      A.el("b", { id: "read-count", text: String(readSet.size) }),
+      A.el("span", { text: "/" + totalBlocks }),
+      A.el("button", { class: "btn sm", id: "btn-reset-prog", text: "重置进度" }),
+    ]);
+    readerEl.appendChild(bar);
+    // 选词翻译提示
+    readerEl.appendChild(A.el("div", { class: "sel-hint no-print", text: "💡 在左侧原文上按住鼠标选中一段文字，即可即时翻译（知云式）。" }));
+
+    // ---- 正文 ----
+    const body = A.el("div", { id: "blocks" });
+    readerEl.appendChild(body);
+
+    const figByAfter = {};
+    for (const f of (paper.figures || [])) figByAfter[f.placed_after] = (figByAfter[f.placed_after] || []).concat(f);
+    const renderedFigs = new Set();
+    for (const b of blocks) {
+      if (b.type === "heading") body.appendChild(renderHeading(b));
+      else body.appendChild(renderBlock(b));
+      for (const f of (figByAfter[b.id] || [])) {
+        if (renderedFigs.has(f.id)) continue;
+        body.appendChild(renderFigure(f));
+        renderedFigs.add(f.id);
+      }
+    }
+    for (const f of (paper.figures || [])) {
+      if (!renderedFigs.has(f.id)) body.appendChild(renderFigure(f));
+    }
+
+    // 术语表 / 阅读提示
+    if (paper.glossary && paper.glossary.length) {
+      const zone = A.el("div", { class: "zone" });
+      zone.appendChild(A.el("h2", { text: "术语表 · Terminology（" + paper.glossary.length + " 条）" }));
+      const table = A.el("table", { class: "data" });
+      table.appendChild(A.el("thead", {}, [A.el("tr", {}, [th("术语"), th("中文译名"), th("备注")])]));
+      const tbody = A.el("tbody");
+      for (const g of paper.glossary) tbody.appendChild(A.el("tr", {}, [td(g.term), td(g.zh), td(g.note || "")]));
+      table.appendChild(tbody);
+      zone.appendChild(table);
+      readerEl.appendChild(zone);
+    }
+    if (paper.reading_notes && paper.reading_notes.length) {
+      const zone = A.el("div", { class: "zone" });
+      zone.appendChild(A.el("h2", { text: "阅读提示 · Critical Reading Notes" }));
+      for (const n of paper.reading_notes) {
+        const item = A.el("div", { class: "note-item" });
+        item.appendChild(A.el("span", { class: "note-label", text: (n.label || ("批注 " + n.num)) + "： " }));
+        item.appendChild(document.createTextNode(n.content));
+        zone.appendChild(item);
+      }
+      readerEl.appendChild(zone);
+    }
+
+    view.appendChild(readerEl);
+
+    bindHead(paper);
+    bindProgress(paper);
+    bindSelectTranslate();
+    A.renderMathIn(readerEl);
+
+    // 定位跳转 / 恢复位置
+    const gm = location.hash.match(/goto=([A-Za-z]\d+)/);
+    if (gm) {
+      setTimeout(() => {
+        const t = document.getElementById("b-" + gm[1]);
+        if (t) { t.scrollIntoView({ behavior: "smooth", block: "start" }); t.classList.add("hl"); setTimeout(() => t.classList.remove("hl"), 2500); }
+      }, 120);
+    } else {
+      const prog = store.get(keyProg(paper.id), {});
+      if (prog.y) setTimeout(() => window.scrollTo(0, prog.y), 60);
+    }
+  }
+
+  function th(t) { return A.el("th", { text: t }); }
+  function td(t) { return A.el("td", { text: t }); }
+
+  // 视图切换（上下 / 左右对照）
+  function viewToggle() {
+    const sel = A.el("select", { style: "margin-right:6px;" });
+    sel.appendChild(A.el("option", { value: "stack", text: "上下对照" }));
+    sel.appendChild(A.el("option", { value: "side", text: "左右对照(知云式)" }));
+    sel.value = store.get("readerview", "stack");
+    sel.addEventListener("change", () => {
+      const v = sel.value;
+      store.set("readerview", v);
+      readerEl.classList.toggle("side", v === "side");
+      A.toast(v === "side" ? "已切换为左右对照" : "已切换为上下对照");
+    });
+    return sel;
+  }
+
+  function renderHeading(b) {
+    const cls = b.original && /^\d+(\.|　)/.test(b.original) ? "sec-heading" : "sub-heading";
+    const h = A.el("h3", { class: cls, id: "s-" + b.id, "data-bid": b.id });
+    h.appendChild(A.el("span", { text: b.original }));
+    if (b.zh) h.appendChild(A.el("span", { style: "color:var(--ink-soft);font-weight:400;", text: "　/" + b.zh }));
+    return h;
+  }
+
+  function renderBlock(b) {
+    const div = A.el("div", { class: "block block-pair", id: "b-" + b.id, "data-bid": b.id });
+    if (readSet.has(b.id)) div.classList.add("read-dot");
+    if (b.heading_en) {
+      div.appendChild(A.el("div", { class: "sub-heading", style: "margin:0 0 6px;", text: b.heading_en + (b.heading_zh ? " / " + b.heading_zh : "") }));
+    }
+    const bar = A.el("div", { class: "block-bar" });
+    const src = A.el("span", { class: "block-src", text: b.id + (b.page ? " · p." + b.page : "") + (b.section ? " · " + b.section : "") });
+    const acts = A.el("div", { class: "block-actions" }, [
+      A.el("button", { class: "btn sm", "data-act": "copy-en", text: "复制原文" }),
+      A.el("button", { class: "btn sm", "data-act": "copy-zh", text: "复制译文" }),
+      A.el("button", { class: "btn sm", "data-act": "hl", text: "高亮" }),
+      A.el("button", { class: "btn sm", "data-act": "note", text: "笔记" }),
+    ]);
+    bar.appendChild(src);
+    bar.appendChild(acts);
+    div.appendChild(bar);
+
+    const orig = A.el("div", { class: "block-orig bp-orig" });
+    orig.appendChild(A.el("span", { class: "bp-label", text: "原文" }));
+    orig.appendChild(document.createTextNode(b.original));
+    div.appendChild(orig);
+
+    const zh = A.el("div", { class: "block-zh bp-zh" });
+    zh.appendChild(A.el("span", { class: "bp-label", text: "中文" }));
+    zh.appendChild(document.createTextNode(b.zh));
+    div.appendChild(zh);
+
+    const noteZone = A.el("div", { class: "block-note", hidden: true });
+    div.appendChild(noteZone);
+    bindBlockActions(div, b, noteZone);
+    return div;
+  }
+
+  function renderFigure(f) {
+    const fig = A.el("figure", { class: "fig-card", id: "f-" + f.id, "data-fid": f.id });
+    const img = A.el("img", { src: f.image, alt: f.caption_en || f.label, loading: "lazy" });
+    img.onerror = () => { img.style.border = "1px dashed #f59e0b"; img.alt = "(图片缺失)"; };
+    fig.appendChild(img);
+    const cap = A.el("figcaption");
+    cap.appendChild(A.el("div", { class: "fig-title", text: (f.label ? f.label + "　" : "") + "图片" }));
+    if (f.caption_en) cap.appendChild(A.el("div", { class: "cap-en", text: "英文图注：" + f.caption_en }));
+    if (f.caption_zh) cap.appendChild(A.el("div", { class: "cap-zh", text: "中文图注：" + f.caption_zh }));
+    if (f.reading_note) cap.appendChild(A.el("div", { class: "cap-note", text: "阅读提示：" + f.reading_note }));
+    fig.appendChild(cap);
+    return fig;
+  }
+
+  /* ---------- 段落交互 ---------- */
+  function bindBlockActions(div, b, noteZone) {
+    const hlKey = keyHl(curPaper.id);
+    const noteKey = keyNote(curPaper.id);
+    div.querySelectorAll("[data-act]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const act = btn.dataset.act;
+        if (act === "copy-en") copyWithTip(b.original);
+        else if (act === "copy-zh") copyWithTip(b.zh);
+        else if (act === "hl") toggleHl(div, b.id, btn, hlKey);
+        else if (act === "note") toggleNote(div, b.id, btn, noteZone, noteKey);
+      });
+    });
+  }
+
+  function copyWithTip(text) { A.copyText(text).then(ok => A.toast(ok ? "已复制到剪贴板" : "复制失败")); }
+
+  function toggleHl(div, bid, btn, hlKey) {
+    const set = new Set(store.get(hlKey, []));
+    if (set.has(bid)) { set.delete(bid); div.classList.remove("hl"); btn.textContent = "高亮"; }
+    else { set.add(bid); div.classList.add("hl"); btn.textContent = "取消高亮"; }
+    store.set(hlKey, [...set]);
+  }
+
+  function toggleNote(div, bid, btn, noteZone, noteKey) {
+    const notes = store.get(noteKey, {});
+    if (!noteZone.hidden) { noteZone.hidden = true; return; }
+    noteZone.innerHTML = "";
+    const saved = notes[bid];
+    const savedText = typeof saved === "string" ? saved : (saved && saved.text) || "";
+    const savedTs = (saved && saved.ts) || 0;
+    if (savedText) {
+      const box = A.el("div", { class: "saved-note" });
+      box.innerHTML = "<div class='note-hint'>📝 已保存笔记（Markdown）" + (savedTs ? " · " + fmtTs(savedTs) : "") + "：</div>" + A.mdToHtml(savedText);
+      noteZone.appendChild(box);
+    }
+    const ta = A.el("textarea", { placeholder: "写下你的笔记（支持 Markdown，可加 #标签）…" });
+    ta.value = savedText;
+    const saveBtn = A.el("button", { class: "btn sm primary", text: "保存" });
+    const delBtn = A.el("button", { class: "btn sm", text: "删除" });
+    const row = A.el("div", { style: "display:flex;gap:8px;margin-top:8px;" }, [saveBtn, delBtn]);
+    noteZone.appendChild(ta);
+    noteZone.appendChild(row);
+    saveBtn.addEventListener("click", () => {
+      const v = ta.value.trim();
+      if (v) notes[bid] = { text: v, ts: Date.now() }; else delete notes[bid];
+      store.set(noteKey, notes);
+      btn.innerHTML = notes[bid] ? "📝 笔记" : "笔记";
+      noteZone.hidden = true; A.toast("笔记已保存");
+    });
+    delBtn.addEventListener("click", () => {
+      delete notes[bid]; store.set(noteKey, notes);
+      btn.textContent = "笔记"; noteZone.hidden = true; A.toast("笔记已删除");
+    });
+    noteZone.hidden = false;
+  }
+
+  /* ---------- 知云式：选中原文即翻译 ---------- */
+  function bindSelectTranslate() {
+    if (!window.Translator || !readerEl) return;
+    let lastTxt = "";
+    readerEl.addEventListener("mouseup", (e) => {
+      const sel = window.getSelection();
+      const txt = sel ? sel.toString().trim() : "";
+      if (!txt || txt.length > 500) return;
+      if (!e.target.closest(".bp-orig, .block-orig")) return;   // 只在原文区触发
+      if (txt === lastTxt) return;
+      lastTxt = txt;
+      // 等 60ms 让鼠标松开的 selection 稳定，避免与按钮点击冲突
+      setTimeout(() => { if (window.getSelection().toString().trim() === txt) doSelTranslate(e, txt); }, 60);
+    });
+    document.addEventListener("mousedown", () => { lastTxt = ""; hideTooltip(); });
+  }
+
+  function doSelTranslate(e, txt) {
+    window.Translator.translate(txt, { langpair: "en|zh-CN", lockTerms: true, useZh: true })
+      .then(r => {
+        const tip = A.el("div", { class: "sel-tip" });
+        tip.appendChild(A.el("div", { class: "st-en", text: txt }));
+        tip.appendChild(A.el("div", { class: "st-zh", text: r.text || "（无结果）" }));
+        const copy = A.el("button", { class: "btn sm", text: "复制译文" });
+        copy.addEventListener("click", () => A.copyText(r.text).then(ok => A.toast(ok ? "已复制" : "复制失败")));
+        tip.appendChild(copy);
+        const close = A.el("button", { class: "btn sm ghost", text: "✕" });
+        close.addEventListener("click", hideTooltip);
+        tip.appendChild(close);
+        positionTip(e, tip);
+      })
+      .catch(() => hideTooltip());
+  }
+
+  let tipEl = null;
+  function positionTip(e, tip) {
+    hideTooltip();
+    tipEl = tip;
+    tip.style.position = "fixed";
+    document.body.appendChild(tip);
+    const r = e.target.getBoundingClientRect();
+    let x = e.clientX + 12, y = e.clientY + 12;
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    if (x + tw > window.innerWidth - 8) x = e.clientX - tw - 12;
+    if (y + th > window.innerHeight - 8) y = e.clientY - th - 12;
+    tip.style.left = Math.max(4, x) + "px";
+    tip.style.top = Math.max(4, y) + "px";
+  }
+  function hideTooltip() { if (tipEl) { tipEl.remove(); tipEl = null; } }
+
+  /* ---------- 阅读进度 ---------- */
+  function bindProgress(paper) {
+    const progKey = keyProg(paper.id);
+    const blocks = document.querySelectorAll("#blocks .block[data-bid]");
+    const pctEl = document.getElementById("prog-pct");
+    const countEl = document.getElementById("read-count");
+    const resetBtn = document.getElementById("btn-reset-prog");
+    function persist() {
+      store.set(progKey, { y: window.scrollY, read: [...readSet] });
+      const pct = totalBlocks ? Math.round((readSet.size / totalBlocks) * 100) : 0;
+      if (pctEl) pctEl.textContent = pct + "%";
+      if (countEl) countEl.textContent = String(readSet.size);
+    }
+    const persistDebounced = debounce(persist, 400);
+    function onVisible(bid) {
+      if (!readSet.has(bid)) {
+        readSet.add(bid);
+        const el2 = document.getElementById("b-" + bid);
+        if (el2) el2.classList.add("read-dot");
+        persistDebounced();
+      }
+    }
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) onVisible(en.target.dataset.bid); });
+      }, { rootMargin: "0px 0px -10% 0px" });
+      blocks.forEach(b => obs.observe(b));
+    } else {
+      blocks.forEach(b => readSet.add(b.dataset.bid));
+      persistDebounced();
+    }
+    window.addEventListener("scroll", persistDebounced, { passive: true });
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        readSet = new Set();
+        blocks.forEach(b => b.classList.remove("read-dot"));
+        store.set(progKey, { y: 0, read: [] });
+        persist(); A.toast("进度已重置");
+      });
+    }
+    persist();
+  }
+
+  /* ---------- 头部操作 ---------- */
+  function bindHead(paper) {
+    const chatBtn = document.getElementById("btn-chat");
+    if (chatBtn && window.ChatPanel) {
+      chatBtn.addEventListener("click", () => window.ChatPanel.open(paper));
+    }
+    const printBtn = document.getElementById("btn-print");
+    if (printBtn) printBtn.addEventListener("click", () => { A.toast("在打印对话框中选择“另存为 PDF”"); setTimeout(() => window.print(), 300); });
+    const citeBtn = document.getElementById("btn-cite");
+    if (citeBtn) citeBtn.addEventListener("click", () => A.copyText(window.Cite.gbt7714(paper)).then(ok => A.toast(ok ? "GB/T 7714 引用已复制" : "复制失败")));
+    const bibBtn = document.getElementById("btn-bibtex");
+    if (bibBtn) bibBtn.addEventListener("click", () => { window.Cite.download(paper.id + ".bib", window.Cite.bibtex(paper), "application/x-bibtex"); A.toast("BibTeX 已下载"); });
+    const risBtn = document.getElementById("btn-ris");
+    if (risBtn) risBtn.addEventListener("click", () => { window.Cite.download(paper.id + ".ris", window.Cite.ris(paper), "application/x-research-info-systems"); A.toast("RIS 已下载"); });
+    const topBtn = document.getElementById("btn-top");
+    if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+
+  function debounce(fn, ms) {
+    let t;
+    return function (...args) { clearTimeout(t); t = setTimeout(() => fn.apply(this, args), ms); };
+  }
+  function fmtTs(ts) {
+    const d = new Date(ts);
+    const p = n => (n < 10 ? "0" + n : n);
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  return { render };
+})();

@@ -1,0 +1,624 @@
+
+===== PAGE 1 =====
+Full Terms & Conditions of access and use can be found at
+https://www.tandfonline.com/action/journalInformation?journalCode=tbsp20
+Journal of Biomaterials Science, Polymer Edition
+ISSN: 0920-5063 (Print) 1568-5624 (Online) Journal homepage: https://www.tandfonline.com/loi/tbsp20
+Reduction of thrombotic and inflammatory
+complications of polystyrene-block-polyisoprene-
+block-polystyrene (SIS) with one-step
+electrospinning
+Haozheng Wang, Zhifang Ma, Jingchuan Liu, Qiang Shi & Jinghua Yin
+To cite this article: Haozheng Wang, Zhifang Ma, Jingchuan Liu, Qiang Shi & Jinghua Yin (2019):
+Reduction of thrombotic and inflammatory complications of polystyrene-block-polyisoprene-block-
+polystyrene (SIS) with one-step electrospinning, Journal of Biomaterials Science, Polymer Edition,
+DOI: 10.1080/09205063.2019.1707943
+To link to this article:  https://doi.org/10.1080/09205063.2019.1707943
+Accepted author version posted online: 20
+Dec 2019.
+Submit your article to this journal 
+View related articles 
+View Crossmark data
+
+===== PAGE 2 =====
+1 
+ 
+ 
+Article 
+Reduction of thrombotic and inflammatory complications of 
+polystyrene-block-polyisoprene-block-polystyrene (SIS) with one-
+step electrospinning 
+Haozheng Wanga, Zhifang Mab, Jingchuan Liub, Qiang Shib*, Jinghua Yinb 
+aKey Laboratory of Functional Polymer Materials and State Key Laboratory of Medicinal Chemical 
+Biology, Institute of Polymer Chemistry, College of Chemistry, Nankai University, Tianjin 300071, 
+China 
+bState Key Laboratory of Polymer Physics and Chemistry, Changchun Institute of Applied 
+Chemistry, Chinese Academy of Sciences, Changchun 130022, P. R. China 
+∗Corresponding author: Q. Shi E-mail addresse: shiqiang@ciac.ac.cn 
+Abstract 
+Polystyrene-block-polyisoprene-block-polystyrene (SIS) has been used as biomaterials due to its soft and stable 
+properties under physiological conditions. However, the thrombotic and inflammatory complications caused by SIS 
+restrain its application as blood-contacting implant. To overcome this problem, the hydrophilic core-shell structured SIS-
+based microfiber with antioxidant encapsulation is fabricated with one-step reactive electrospinning. We demonstrate 
+that the phase separation of SIS and acylated Pluronic F127 (F127-DA) components and crosslinking during 
+electrospinning renders the microfiber blood compatible and stable under physiological condition; the encapsulation of 2-
+O-D-Glucopyranosyl- L-ascorbic Acid (AA-2G) in microfiber and subsequent release of AA-2G detoxifies the excess 
+reactive oxygen species (ROS); The microfibers are nontoxic to cells and promote the fast growth and proliferation of 
+human umbilical vein endothelial cells (HUVECs) in the presence of ROS; the thrombotic and inflammatory 
+complications are effectively reduced with implant evaluation in vivo. Therefore, our work paves a new way to improve 
+the biocompatibility of SIS, making it a promising candidate for blood contact materials. 
+Keywords: polystyrene-block-polyisoprene-block-polystyrene (SIS); thrombotic and inflammatory 
+complications; hemocompatible; reactive oxygen species; reactive electrospinning; 
+Introduction 
+Triblock copolymer, polystyrene-block-polyisoprene-block-polystyrene (SIS) is a thermoplastic 
+elastomer that has drawn great attention recently. SIS possesses rich morphological textures, 
+excellent biological inertness and elasticity properties under physiological conditions [1-4]. And 
+various blood-contact medical devices, such as heart valves and artificial blood vessels are 
+developed with SIS [5, 6]. However, SIS suffers from hydrophobic surface and heterogeneity with 
+human tissue, which causes the thrombotic and inflammatory complications after implantation [7, 8]. 
+Therefore, improvement of hemocompatibility, histocompatibility and anti-inflammation of SIS with 
+facile methods is highly desired. 
+Conventional strategies to construct hemocompatible surfaces of implant with physical and 
+chemical surface modification have slight effects on inflammation and long-term blood compatibility 
+[9-12]. In fact, the late thrombosis and severe inflammatory response complications are main reasons 
+Accepted Manuscript
+
+===== PAGE 3 =====
+1 
+ 
+for implantation failure [13, 14]. The implantation of blood-contact medical devices, generally elicits 
+oxidative stress and a cascade of biological responses, which induce oxidative damage to biological 
+tissues cells [15-17]. The oxidative cells can contribute to thrombosis and inflammation when 
+undergoing apoptosis with phosphatidylserine exposure [18-19]. Therefore, reduction of the 
+extracellular ROS level to protect cells from oxidative damage may be a promising approach to 
+improve the biocompatibility and anti-inflammation of biomaterials. Electrospinning is versatile and 
+superior in construction three-dimensional fibrous macrostructures [20]. The structure of electrospun 
+fibers is similar to the extracellular matrix (ECM) with large surface-area-to-volume ratio and high 
+porosity, which creates a suitable biophysical environment for cells adherence, growth and 
+proliferation [21, 22]. 
+In the present study, we construct hemocompatible microfibers with long-term stability from 
+homogenous solution of SIS/F127-DA/AA-2G to reduce the thrombotic and inflammatory 
+complications of SIS. We combined effect of the phase-separation between SIS/F127-DA and the 
+thiol-ene crosslinking reaction to render the microfiber surface blood compatible and stable. AA-2G, 
+encapsulated in the microfiber and acts as the anti-oxidant to reduce cellular damage and 
+inflammatory response. We demonstrate the surface of AA-2G-loaded microfibers is 
+hemocompatible and stable under physiological condition for at least two weeks in vitro. Cell culture 
+exhibits that the ECM-mimicking SIS-based microfibers promote the fast growth and proliferation of 
+HUVECs. In vivo implant evaluation confirms that the graft possesses excellent biocompatibility 
+with the slight inflammatory response. Hence, our work paves a new way to reduce the thrombotic 
+and inflammatory complications of SIS, making it a promising candidate for blood contact material. 
+2. Experimental Section 
+2.1 Materials 
+The triblock copolymer polystyrene-polyisoprene-polystyrene (SIS, Kraton D1107) was 
+purchased from Sigma-Aldrich. Pluronic F127 was purchased from Sigma-Aldrich. Acylated 
+Pluronic F127 (F127-DA) was synthesized in a reaction by covalent binding with acryloyl chloride 
+and Pluronic F127 [23]. The pure and synthesized polymers were characterized by 1H-NMR 
+spectrometer and FT-IR measurements. (Figure S1). Benzophenone (BP) was provided by Peking 
+Ruichen Chemical (China). Pentaerythritoltetrakis (3-mercaptopropionate) (PETM) was obtained 
+from Sigma-Aldrich. 2-O-D-Glucopyranosyl-L-ascorbic Acid (AA-2G) was purchased by Tokyo 
+Chemical Industry. Chloroform, trimethylamine, acrylamide, acetone and xylene were reagent grade 
+products. Other reagents were AR grade and used without further purification. 
+2.2 Preparation of the Microfibers 
+For the preparation of the hydrophilic microfiber, SIS and F127-DA was dissolved in a mixture 
+of chloroform and toluene (80/20 wt %) solvent at a constant total concentration polymer/solution of 
+15 wt %. Then, 2 wt% PETM and 1 wt% BP was dropped in mixed polymer solution before 
+electrospinning. Finally, the mixed solutions were transferred to a syringe for electrospinning at 
+room temperature with 50% relative humidity (RH) under UV irradiation. The applied voltage and 
+solution flow were 12 kV and 2.0 mL/h, and the distance between collector and needles was 15 cm. 
+Three compositions were studied: SIS, SIS/F127-DA (w/w, 8:2) and SIS/F127-DA/AA-2G (w/w, 
+8:2:1). For comparison, the non-cross-linked fibers of SIS/F127-DA (w/w, 8:2) and SIS/F127-
+DA/AA-2G (w/w, 8:2:1) were prepared without BP and UV irradiation. Because SIS, F127-DA and 
+AA-2G were dissolved in a mixture of chloroform and toluene (80/20 wt %) solvent, and SIS/F127-
+DA/AA-2G microfibers were fabricated with electrospinning of mixed solution, the encapsulation 
+Accepted Manuscript
+
+===== PAGE 4 =====
+1 
+ 
+efficiency of loading AA-2G was expected to be nearly100%. These samples were dried under 
+vacuum for 48 h at room temperature. 
+2.3 Scaffolds Characterization 
+The morphology of electrospun microfibers was characterized by a field-emission scanning 
+electron microscopy (SEM, JEOL, JSM-7500F, JP) and a transmission electron microscopy (TEM, 
+JEM1011, Japan). Surface wettability was evaluated by a contact angle goniometer (DSA, KRUSS 
+GMBH, Germany). The carbon and oxygen elements in electrospun fibers was characterized by an 
+energy dispersive X-ray spectroscopy (EDS, Oxford Instruments X-MAX). 
+To check the stability of electrospun fibers, the cross-linked electrospun meshes were immerged 
+in the PBS for 14 days. After rinsed by gentle shaking in the distilled water and dried, the meshes 
+were characterized by SEM, EDS, ATR-FTIR, and the surface wettability was evaluated by DSA. 
+For comparison, non-cross-linked electrospun meshes were characterized under the same conditions. 
+2.4 In Vitro Drug Release 
+For the AA-2G release experiment, 0.1 g electrospun meshes were immersed in 5 mL of PBS 
+solution at 37°C. For analysis, 5 mL of medium was removed, and 5 mL of fresh PBS was added for 
+subsequent incubation at the prescheduled time. The absorbance of release media was measured by a 
+microplate reader (TECAN GENIOS, Austria) at 285 nm. The amount of AA-2G was calculated 
+from a standard calibration curve (Figure S4, Supplementary Material). The release percentage was 
+calculated by the amount of AA-2G to the amount of AA-2G initially loaded in microfibers. 
+2.5 Blood Compatibility 
+2.5.1 Platelet Adhesion 
+The fresh blood extracted from a healthy adult New Zealand rabbit was immediately mixed with 
+3.8 wt % sodium citrate solutions at a dilution ratio of 9:1, and then centrifuged at 1500 rpm for 10 
+min to obtain platelet rich plasma (PRP) by extracting the supernatant. (The experiments were 
+carried out in accordance with the guidelines issued by the Ethical Committee of the Chinese 
+Academy of Sciences and the Committee approved the experiments). SIS film and SIS/F127-DA 
+microfiber were incubated with 300 μL of PRP at 37°C for 1 h, followed by rinsing with PBS, 
+fixation with 2.5 wt% glutaraldehyde solution and dehydration. Platelet adhesion on the samples was 
+characterized by SEM after gold sputtering treated. 
+2.5.2 Hemolysis Assay 
+The red blood cells were resuspended in PBS to obtain erythrocytes suspension at 50% 
+hematocrit (v/v). Subsequently, 100 μL of erythrocytes suspension was dropped onto the surface of 
+the electrospun meshes and incubated for 12 h at 37°C. Then, 50 μL of RBCs suspension were 
+collected and resuspended into 1mL of PBS, followed by centrifugation (3000 rpm, 3 min) to get the 
+supernatant, and the optical density (OD) at 541 nm of the supernatant was measured with TECAN 
+absorbance reader. The red blood cells in PBS and water group were set as negative and positive 
+control, respectively. The hemolysis ratio (HR) was calculated according to the following formula: 
+Accepted Manuscript
+
+===== PAGE 5 =====
+1 
+ 
+test
+neg
+pos
+neg
+HR(%)
+OD
+OD
+OD
+OD
+
+
+
+ 
+(1) 
+where ODtest is test sample absorbance value, ODpos, and ODneg are the positive (water) and negative 
+(saline) control, respectively. Results were given as the mean of triplicate experiments and standard 
+deviation. 
+2.5.3 Plasma Recalcification 
+Plasma recalcification time was determined by the method described by Motlagh [24]. In brief, 
+the fresh blood was centrifuged at 3000 rpm for 10 min to obtain platelet poor plasma (PPP). The 
+electrospun samples were placed in a 48-well plate, covering the entire bottom surface of the dish, 
+and 200 μL of PPP was added to each well. After incubating for 1 h at 37°C, 100 μL of PPP was 
+transferred to another 96-well plate, followed by the rapid addition of 100 μL of 0.025 M CaCl2 in 
+each well. The plate was then immediately placed in a TECAN absorbance reader, and the 
+absorbance was measured every 30 s for 40 min at 405 nm. Controls consisted of tissue culture-
+treated plastic (TCP) were exposed to PPP with CaCl2 (positive control) and without CaCl2 (negative 
+control). 
+2.5.4 Whole Blood Clotting Tests 
+We carried out the modified blood-clotting test based on the method developed by Hu et al and 
+Shih et al [25, 26]. Briefly, the samples were cut to 2 cm diameter rounds and placed in glass dishes. 
+The samples were pre-warmed at 37°C for 10 min in a thermostatic oscillator, then 500 μL of the 
+citrated whole blood was slowly dropped onto the surface of the electrospun meshes, followed by the 
+addition of 50 μL 0.2 M CaCl2 solution. The electrospun meshes were then incubated at 37°C for 
+given time (5, 10, and 15 min). After that, samples with whole blood were gently rinsed with PBS 
+buffer and photographed. 
+To check the stability of blood compatible performance, the cross-linked and non-cross-linked 
+SIS/F127-DA microfibers after immersion carried out the same procedure as above. The electrospun 
+meshes with whole blood incubated at 37°C for 5 min in the glass dishes. After that, the 25 ml of 
+distilled water was carefully added to the glass dishes and the glass dishes incubated at 37°C with 
+shaking at 50 rpm for 20 min. The optical density of the resultant hemoglobin solution was measured 
+with TECAN absorbance reader at 541 nm. The absorbance of citrated whole blood in deionized 
+water was used as the reference (OD of blank). Finally, the blood-clotting index (BCI) of the 
+biomaterial was calculated according to the following formula 
+sample
+blank
+00
+OD
+BCIindex=
+OD
+
+
+ 
+(2) 
+where OD sample is test sample absorbance value, OD blank is the deionized water control, respectively. 
+Results were given as the mean of triplicate experiments and standard deviation. 
+2.6 Cell Culture in Vitro 
+2.6.1 Cytotoxicity Assay 
+Accepted Manuscript
+
+===== PAGE 6 =====
+1 
+ 
+L929 cells were cultured in Roswell Park Memorial Institute (RPMI) 1640 with 10% fetal 
+bovine serum (FBS), 300 mg/mL L-glutamine and 2% antibiotics at 37 C, 5% CO2. All sterilized 
+samples were individually placed in 24-well plates, and the 500 μL of cell suspensions (1×104 cells 
+mL−1) was added to each well of a 48-well plate containing the electrospun fibers. After 24 h or 48 h, 
+the culture medium was removed, followed by the addition 500 μL of CCK-8 solution into the wells 
+with 3 h incubation and the absorbance was measured on a microplate reader (TECAN GENIOS, 
+Austria) at 450 nm. The control experiment without the samples was conducted as the same 
+procedure above. 
+2.6.2 HUVECs Culture 
+HUVECs were cultured in Dulbecco's Modified Eagle Medium: Nutrient Mixture F-12 
+(DMEM/F-12) medium containing 300 μM H2O2 with 2% antibiotics in a 37°C atmosphere 
+containing 5% CO2. All samples after sterilized were individually placed in 24-well plates. HUVECs 
+were cultured on SIS film and SIS fiber membranes with the cell density of 3 × 104 cells cm−2. After 
+2, 4 and 6 days, HUVECs were washed with PBS and then evaluated by CCK-8 assay, and the 
+absorbance was measured on a microplate reader (TECAN GENIOS, Austria) at 450 nm. 
+Additionally, the viability and morphology of the cells were observed by fluorescence microscopy 
+after using calcein reagent staining. The oxidation damage of HUVECs was evaluated by the 
+commercial FTIC Annexin V (A5) Apoptosis Detection Kit I. 
+2.7 Biocompatibility in Vivo 
+The biocompatibility of the material was evaluated by a subcutaneously implantation model on 
+Kunming mice aged 6–8 weeks and weighing 20–25 g. Grafts of SIS film and electrospun fiber were 
+cut with a 5 mm length and sterilized with ethylene oxide and then subcutaneously implanted into 
+rats. The inflammatory cytokine, IL-6 and TNF-α, were measured at 3 d, 7d and 14 d after 
+implantation. Finally, the grafts were removed after 14 days and the tissues subsequently stained 
+with hematoxylin and eosin (H&E) for evaluation (The experiments were carried out in accordance 
+with the guidelines issued by the Ethical Committee of the Chinese Academy of Science and the 
+Committee approves the experiments). 
+2.8 Statistical Analysis 
+The experimental data were given as means ± SD. Statistical analysis was performed using 
+Origin Software, with post hoc analysis by Bonferroni’s multiple comparison tests when appropriate. 
+Differences were considered statistically significant at P ≤ 0.05. 
+3. Results and Discussion 
+To improve the blood compatibility and histocompatibility of SIS, the hydrophilic ECM-
+mimicking structure fibers are constructed via reactive electrospinning of SIS/F127-DA/AA-2G 
+(Figure 1). Our strategy is based on the hydrophilic surface constructed by phase separation of 
+SIS/F127-DA components and the generation of stable fibrous structure through thiol-ene reactions 
+between PETM and SIS/F127-DA. The hydrophilic surface is stable and nontoxic to cells, but resists 
+the protein adsorption, platelet adhesion and clot formation. The crosslinking structure controls the 
+sustained release of AA-2G, reducing the excessive ROS in extracellular to protect cells from 
+oxidative damage, which not only creates a suitable biophysical environment for HUVECs 
+adherence and proliferation, but also reduces thrombotic and inflammatory complications. 
+Accepted Manuscript
+
+===== PAGE 7 =====
+1 
+ 
+3.1 Biointerface Properties 
+The hydrophilic ECM-mimicking structures composed of SIS/F127-DA microfibers are 
+constructed via the reactive electrospinning at 50% relative humidity (RH) under UV irradiation. The 
+SIS microfibers exhibit varied diameter and the average diameter was 3.0 ± 2.3 μm (Figure 2a). In 
+the presence of F127-DA, the microfibers become uniform and no beads are observed, the average 
+diameter was 6.4 ± 2.1 μm (Figure 2b). The different flow viscosity and phase separation between 
+SIS and F127-DA during electrospinning may be the main reasons for the diameter change [27]. 
+Because of the encapsulation of AA-2G in the fiber, the diameter of the SIS/F127-DA/AA-2G fiber 
+is increase to 8.6 ± 3.3 μm (Figure 2c). The contact angle of SIS microfibers is 101° (Figure 2a). The 
+SIS/F127-DA microfiber contact angle decreased to 35° (Figure 2b), which may be caused by the 
+presence of F127-DA. Due to the hydrophilic molecule, AA-2G tends to be encapsulated mainly in 
+the phase of F127-DA, and the presence of AA-2G makes the surface more hydrophilic with WCA 
+of 30° (Figure 2c). The morphology of electrospun fibers is further observed with TEM (Figure 2d), 
+and the SIS/F127-DA fibers exhibit obvious core-shell structure. These results indicate the phase 
+separation between SIS and F127-DA occurred during the electrospinning process. Electrospinning 
+of blend of F127 and hydrophobic copolymers has been reported to generate the richness of F127 on 
+the out layer of hydrophilic microfibers due to the amphiphilic nature of F127 [27-30]. The analysis 
+of energy dispersive X-ray spectroscopy (EDS) further verifies the phase separation (Figure 2e and 
+Figure S2, Supplementary Material). EDS data show the oxygen content of electrospun SIS is nearly 
+zero and the oxygen content of F127-DA is nearly 18%. Based on the ratio of oxygen content to 
+carbon and oxygen content {[O]/([C]+[O])} in the electrospun fibers [31], the content of F127-DA 
+on the fiber sheath is calculated to be 66.7%. 
+3.2 The Stability of Biointerfaces 
+Crosslinking between SIS and F127-DA is essential to prevent F127-DA from abstracting by 
+the water from the SIS/F127-DA microfibers. With UV irradiation, the thiol groups of PETM react 
+readily with double bonds of F127-DA and SIS, respectively. To check the crosslinking reaction and 
+stability of biointerfaces, the electrospun fibers of SIS/F127-DA with and without UV/BP during 
+electrospinning process are immersed in PBS for 14 days, respectively. The surface of cross-linked 
+fibers becomes rough due to the swelling and dehydration process, but the ECM-mimicking structure 
+does not collapse (Figure 3a). In contrast, non-cross-linked fibers become collapse and lose the 
+fibrous structure (Figure 3b). The immersed fibers are dried again and characterized by ATR-FTIR 
+spectra. The stretching vibration of C=O groups in F127-DA or PETM (1730 cm−1) and stretching 
+vibration of C–O–C groups in F127-DA (1111 cm−1) are clearly detected. The intensity of 
+characteristic peaks remains almost unchanged after immersion in PBS buffer for cross-linked fibers 
+(Figure 3c). In contrast, the gradual disappearance of these peaks in non-cross-linked fibers is 
+detectable (Figure 3d). 
+The oxygen content on non-cross-linked fibers decrease rapidly after immersion, but that on 
+cross-linked fibers changes slightly (Figure S3a, Supplementary Material). Due to the loss of F127-
+DA, the non-cross-linked fibers surface becomes hydrophobic with the increase of water contact 
+angle. In contrast, the cross-linked fibers remain hydrophilic after immersion in PBS for 14 days 
+(Figure S3b, Supplementary Material). The oxygen content, variation of water contact angle and 
+ATR-FTIR spectra demonstrate that the F127-DA loses slightly from the microfibers due to the 
+crosslinking. Compared with post crosslinking, reactive electrospinning does not cause cytotoxicity 
+or need additional processing step [32, 33]. 
+3.3 Drug Release in Vitro 
+Accepted Manuscript
+
+===== PAGE 8 =====
+1 
+ 
+The release of antioxidants from the cross-linked and non-cross-linked SIS/F127-DA/AA-2G 
+microfibers in PBS is shown in Figure 4. Non-cross-inked microfibers release fast and completed in 
+7 days. The release of AA-2G is sustained for almost 10 days and without an initial burst release. 
+3.4 The Blood Compatibility of Electrospun Fibers 
+Platelet adhesion, protein adsorption, hemolysis Assay, plasma recalcification times and whole 
+blood clotting tests are performed to evaluate the blood compatibility of electrospun fibers. Platelet 
+adhesion and aggregation is identified as an indication for thrombogenic potential [34]. A large 
+amount of platelets adhered on SIS film (Figure 5a). In contrast, no adhered platelets are observed on 
+electrospun SIS/F127-DA fibers (Figure 5b). Similarly, SIS/F127-DA and SIS/F127-DA/AA-2G 
+elctrospun fibers reduce protein adsorption substantially (Figure S5, Supplementary Material). These 
+results indicate that the presence of F127 enhances the anti-adhesion property of SIS, mainly due to 
+the long PEO chains of F127 [35]. The hemolysis assay is conducted after the samples are incubated 
+with the RBCs for 12 h. The SIS/F127-DA elctrospun fibers have no toxic effect to red blood cells. 
+Importantly, the SIS/F127-DA/AA-2G group presents the lowest hemolysis ratio (Figure 5c) due to 
+the reduction of oxidative damage of RBCs during incubation in the presence of AA-2G [31, 36]. In 
+plasma recalcification assay, the SIS/F127-DA group exhibits stronger anticoagulation than the 
+positive control group due to the hydrophilic surface. The SIS/F127-DA/AA-2G group exhibits the 
+strongest anticoagulation (Figure 5d). 
+Tests of whole blood clotting are performed to analyze resistance of surface to blood 
+coagulation. The SIS/F127-DA and SIS/F127-DA/AA-2G groups lead to much less blood 
+coagulation compared with the control SIS film, which confirms the improvement of anticoagulant 
+and antithrombotic performance by the electrospun fibers with hydrophilic surface (Figure 6a) [37]. 
+Since the late thrombosis complications may result in implantation failure, long-term blood 
+compatibility is very significant for the surface of blood contact materials [14]. The blood-clotting 
+index (BCI) study mainly evaluates the possibility of biomaterials in inducing thrombosis in blood. 
+The smaller the BCI, the higher risk of thrombosis occurs on the biomaterials surface. The BCI of 
+SIS/F127-DA electrospun fiber is higher than that of SIS film, indicating lower thrombus risk of 
+electrospun fibers (Figure 6b). However, the BCI of non-cross-linked fibers becomes smaller with 
+the longer time immersion due to the loss of hydrophilic F127-DA. In contrast, the cross-linked 
+fibers remain the good blood compatibility for 14 days under physiological condition. 
+3.5 Cell Culture in Vitro 
+In cytotoxicity assay, the cell viability after treatments with electrospun fibers is higher than 90% 
+after 24 h culture (Figure 7a). These results indicate the high cytocompatibility of the electrospun 
+fibers. It is worth noting that the cell viability of electrospun fibers exceeds 100% after 48 h culture. 
+The diffusion of oxygen and nutrients in electrospun fibers with high porosity is easier than SIS film. 
+In addition, the unique ECM structure favors the cells adherence, growth and proliferation [38, 39]. 
+To evaluate the ability of HAECs to proliferate on scaffolds, we seed cells at a low density on 
+different membranes for 6 days, and the proliferation of the HAECs is investigated by CCK-8 kit 
+(Figure 7b). After culturing for 2 days, there is no obvious difference among these groups. However, 
+the cell growth of SIS/F127-DA group exhibits a greater increase than that in the SIS group for 6 
+days, which is likely attributed to the hydrophilicity of the materials and the ECM-mimicking 
+structures. The greatest HUVEC proliferation on the SIS/F127-DA/AA-2G is observed, indicating 
+AA-2G has a positive effect on the growth of HUVECs. This may be due to anti-oxidative effect of 
+AA-2G. The AA-2G can reduce the excessive ROS in extracellular environment to protect cells from 
+oxidative damage, creating a suitable biophysical environment for HUVECs adherence, growth and 
+Accepted Manuscript
+
+===== PAGE 9 =====
+1 
+ 
+proliferation [40]. The electrospun scaffold is able to support HAECs proliferation without 
+producing toxic effects for at least 6 days. HUVECs are observed by fluorescence microscopy after 
+culturing for 6 days (Figure 7c-e). A more uniform coverage of the HAECs on the surface the 
+SIS/F127-DA/AA-2G microfibers is detected than that on the surface of SIS film and SIS/F127-DA 
+microfibers. 
+The oxidative damage cells can contribute to thrombosis and inflammation when undergoing 
+apoptosis with phosphatidylserine exposure [41, 42]. Therefore, to reduce the apoptosis of cells 
+caused by oxidative damage is critical. The oxidation damage to HUVECs is evaluated by 
+phosphatidylerine (PS) concentration on the cell surface with fluorescein isothiocyanate (FITC)-
+labeled Annexin V (FITC-A5). Bright fluorescence on the cell surface is observed for HUVECs in 
+the SIS and SIS/F127-DA group (Figure S6a, 6b, Supplementary Material), indicating the serious 
+cell oxidation. In contrast, the fluorescence almost cannot be detected for the cells in the SIS/F127-
+DA/AA-2G surface (Figure S6e, 6f, Supplementary Material), illustrating the surface of SIS/F127-
+DA/AA-2G microfiber has the extra anti-oxidative ability. 
+3.6 Biocompatibility in Vivo 
+To assess the biocompatibility of the material, the grafts are subcutaneously implanted into 
+Kunming rats. The inflammatory cytokines, IL-6 and TNF-α, are measured at 3 d, 7 d and 14 d after 
+implantation. The concentrations of IL-6 and TNF-α in SIS/F127-DA/AA-2G group are close to 
+normal, and they continue to decline with elongated implantation time (Figure 8a and b). The grafts 
+are removed after 14 days and the tissues are analyzed with hematoxylin and eosin (H&E) stain. The 
+nuclei are a major part of the cells in the SIS group, with a small amount of cytoplasm and the 
+extracellular matrix, which suggests that these cells are inflammatory cells (eosinophils, neutrophils, 
+lymphocytes, monocyte macrophages, and plasma cells) [43, 44]. Moreover, there were significantly 
+less inflammatory cells in the SIS/F127-DA/AA-2G group as compared to other groups (Figure 8c). 
+The results suggested the SIS/F127-DA/AA-2G graft performed excellent biocompatibility with a 
+slight immune response. 
+4. Conclusions 
+We have presented a facile method to prepare the hydrophilic core-shell structured SIS-based 
+microfiber via one-step reactive electrospinning to reduce the thrombotic and inflammatory 
+complications of SIS. We demonstrated that the hydrophilic and core-shell structured microfibers 
+were formed by phase separation of SIS/F127-DA components. The stable microfibers performed 
+excellent blood compatibility and maintained for at least two weeks under physiological condition. 
+The sustained release of AA-2G was obtained for almost 10 days, not only detoxified the excess 
+ROS to protect the HUVECs from cellular damage, but also resisted inflammatory response. In vivo 
+implant evaluation suggested the SIS/F127-DA/AA-2G graft performed excellent biocompatibility 
+with a slight immune response. This work provided a new way to improve the biocompatibility of 
+SIS, making it a promising candidate for blood contact material. 
+Acknowledgements 
+This work was supported by the financial support of the National Key Research and 
+Development Program of China (2016YFC1100402), the National Natural Science Foundation of 
+China (51573186, 21807097, 51973222), and National Natural Science Foundation of Jilin Province 
+of China (20180101178JC, 20190701030GH). 
+Accepted Manuscript
+
+===== PAGE 10 =====
+1 
+ 
+Appendix A. Supplementary data 
+Supplementary data associated with this article can be found, in the online version 
+Conﬂict of Interest 
+The authors declare no conﬂict of interest 
+ORCID 
+Haozheng Wang: https://orcid.org/0000-0001-6373-8967 
+Qiang Shi: http://orcid.org/0000-0003-4431-4434 
+References 
+[1] Stasiak J, Brubert J, Serrani M, Nair S, Gaetano F, Costantino ML, Moggridge  G.D. A bio-
+inspired microstructure induced by slow injection moulding of cylindrical block copolymers. 
+Soft Matter. 2014;10:6077-6086. 
+[2] Mareau VH, Akasaka S, Osaka T, Hasegawa H. Direct visualization of the perforated 
+layer/gyroid grain boundary in a polystyrene-block-polyisoprene/poly-styrene blend by electron 
+tomography. Macromolecules. 2007;40:9032-9039. 
+[3] Luo XW, Feng YJ, Su X. Swelling behaviours of styrene–isoprene–styrene triblock copolymers 
+in supercritical methane. Plast. Rubber Compos. 2018;47:365–372. 
+[4] Zhao YS, Ning NY, Hu X, Li YH, Chen F, Fu Q. Processing temperature dependent mechanical 
+response of a thermoplastic elastomer with low hard segment. Polymer. 2012;53:4310-4317. 
+[5] Stasiak J, Moggridge GD. Engineering orientation in block copolymers for application to 
+prosthetic heart valves. Funct. Mater. Lett. 2010;3:249–252. 
+[6] Brubert J, Krajewski S, Wendel HP, Nair S, Stasiak J, Moggridge GD. Hemocompatibility of 
+styrenic block copolymers for use in prosthetic heart valves. J. Mater. Sci-Mater. M. 2016;27:32. 
+[7] Bruycker KD, Delahaye M, Cools P, Winne J, Prez FED. Covalent Fluorination strategies for the 
+surface modification of polydienes. Macromol. Rapid Comm. 2017;38:1700122. 
+[8] Swartzlander MD, Barnes CA, Blakney AK, Kaar JL, Kyriakides TR, Bryant SJ. Linking the 
+Accepted Manuscript
+
+===== PAGE 11 =====
+1 
+ 
+foreign body response and protein adsorption to PEG-based hydrogels using proteomics. 
+Biomaterials. 2015;41:26-36. 
+[9] Chen H, Yuan L, Song W, Wu Z, Li D. Biocompatible polymer materials: role of protein-surface 
+interactions. Prog. Polym. Sci. 2008;33:1059-1087. 
+[10] Zhan WJ, Shi XJ, Yu Q, Lyu Zl, Cao LM, Du H, Liu Q, Wang X, Chen GJ, Li D, Brash JL, 
+Chen H. Bioinspired blood compatible surface having combined fibrinolytic and vascular 
+endothelium-like properties via a sequential coimmobilization strategy. Adv. Funct. Mater. 
+2015;25:5206–5213. 
+[11] Liu XL, Yuan L, Li D, Tang ZC, Wang YW, Chen GJ, Chen H, Brash JL. Blood compatible 
+materials: state of the art. J. Mater. Chem. B. 2014;2:5718–5738. 
+[12] Wu YB, Li K, Xiang D, Zhang M, Yang D, Zhang JH, Mao J, Wang H, Guo WL. Surface 
+immobilization of heparin on functional polyisobutylene-based thermoplastic elastomer as a 
+potential artificial vascular graft. Appl. Surf. Sci. 2018;445:8–15.  
+[13] Stansby G, Cleanthis M, Bhattacharya V. Preventing vascular graft failure: endothelial cell 
+seeding and tissue engineering. Vasc. Dis. Prev. 2005;2:21-27. 
+[14] McFadden EP, Stabile E, Regar E, Cheneau E, A. Ong TL, Kinnaird T, Suddath WO, Weissman 
+NJ. Late thrombosis in drug-eluting coronary stents after discontinuation of antiplatelet therapy. 
+Lancet. 2004;364:1519−1521. 
+[15] Zhang J, Li H, Wang W, Huang H, Pei J, Du HY, Yuan GY, Li YD. The degradation and 
+transport mechanism of a Mg-Nd-Zn-Zr stent in rabbit common carotid artery: A 20-month 
+study. Acta Biomater. 2018;69:372-384. 
+[16] Anderson JM. Biological responses to materials. Annu. Rev. Mater. Res. 2001;31:81-110. 
+[17] Swartzlander MD, Barnes CA, Blakney AK, Kaar JL, Kyriakides TR, Bryan SJ. Linking the 
+foreign body response and protein adsorption to PEG-based hydrogels using proteomics. 
+Biomaterials. 2015;41:26-36. 
+[18] Reutelingspergera, CPM, van Heerdea WL. Annexin V, the regulator of phosphatidylserine-
+Accepted Manuscript
+
+===== PAGE 12 =====
+1 
+ 
+catalyzed inflammation and coagulation during apoptosis. Cell. mol. life sci. CMLS. 
+1997;53:527–532. 
+[19] Semeraro F, Ammollo CT, Esmon NL, Esmon CT. Histones induce phosphatidylserine exposure 
+and a procoagulant phenotype in human red blood cells. J. Thromb. Haemost. 2014;12:1697-
+1702. 
+[20] Sun B, Long YZ, Zhang HD, Li MM, Duvail JL, Jiang XY, Yin HL. Advances in three-
+dimensional nanofibrous macrostructures via electrospinning. Prog. Polym. Sci. 2014;39:862–
+890. 
+[21] Zhang X, Thomas V, Xu YY, Bellis SL, Vohra YK. An in vitro regenerated functional human 
+endothelium on a nanofibrous electrospun scaffold. Biomaterials. 2010;31:4376-4381. 
+[22] Bertlein S, Hikimoto D, Hochleitner G, Hümmer J, Jungst T, Matsusaki M, Akashi M, Groll J. 
+Development of endothelial cell networks in 3D tissues by combination of melt electrospinning 
+writing with cell-accumulation technology. Small. 2018;14:1701521. 
+[23] Shachaf Y, Gonen-Wadmany M, Seliktar D. The biocompatibility of Pluronic F127 fibrinogen-
+based hydrogels. Biomaterials. 2010;31:2836-2847. 
+[24] Motlagh D, Allen J, Hoshi R, Yang J, Lui K, Ameer G. Hemocompatibility evaluation of poly 
+(diol citrate) in vitro for vascular tissue engineering. Biomaterials. 2006;27:4315–4324. 
+[25] Hu M, Chang H, Zhang H, Wang J, Lei W, Li B, Ren K, Ji J. Mechanical adaptability of the 
+MMP-responsive film improves the functionality of endothelial cell monolayer. Adv. Healthc. 
+Mater. 2006;6:1601410. 
+[26] Shih MF, Shau MD, Chang MY, Chiou SK, Chang JK, Cherng JY. Platelet adsorption and 
+hemolytic properties of liquid crystal/composite polymers. Int. J. Pharmaceut. 2006;327:117-
+125. 
+[27] Kurusu RS, Demarquette NR. Surface properties evolution in electrospun polymer blends by 
+segregation of hydrophilic or amphiphilic molecules. Eur. Polym. J. 2017;86:129−137. 
+[28] Kurusu RS, Demarquette NR. Blending and morphology control to turn hydrophobic SEBS 
+Accepted Manuscript
+
+===== PAGE 13 =====
+1 
+ 
+electrospun mats superhydrophilic. Langmuir. 2015;31:5495-5503. 
+[29] Kurusu RS, Demarquette NR. Wetting of hydrophilic electrospun mats produced by blending 
+SEBS with PEO–PPO–PEO copolymers of different molecular weight. Langmuir. 
+2016;32:1846-1853. 
+[30] Xu XD, Liu JC, Sheng GK, Chen RH, Zhao J, Liu XJ, Shi Q, Yin JH. Construction of anti-
+thrombotic and anti-oxidative surfaces with elastomer/Pluronic F127 assembled microfibers. 
+Appl. Surf. Sci. 2018;451:76-85. 
+[31] Wang HZ, Xu XD, Chen RH, Zhao JR, Cui LL, Sheng GK, Shi Q, Wong SC, Yin JH. 
+Bioinspired antioxidant defense system constructed by antioxidants-eluting electrospun F127-
+based fibers. ACS Appl. Mater. Interfaces. 2017;9:38313-38322. 
+[32] Xu F, Sheardown H, Hoare T. Reactive electrospinning of degradable poly (oligoethylene glycol 
+methacrylate)-based nanofibrous hydrogel networks. Chem. Commun. 2016;52:1451. 
+[33] Zhao X, Chen S, Lin Z, Du C. Reactive electrospinning of composite nanofibers of 
+carboxymethyl chitosan cross-linked by alginate dialdehyde with the aid of polyethylene oxide. 
+Carbohyd. Polym. 2016;148:98-106. 
+[34] Pan CJ, Hou YH, Ding HY, Dong YX. Enhancing anticoagulation and endothelial cell 
+proliferation of titanium surface by sequential immobilization of poly (ethylene glycol) and 
+collagen. Appl. Surf. Sci. 2013;287:443-450. 
+[35] Mao C, Liang CX, Mao YQ, Li L, Hou XM, Shen J. Modification of polyethylene with 
+Pluronics F127 for improvement of blood compatibility. Colloid. Surface B. 2009;74:362-365. 
+[36] Lin Z, Dong HZ, Su GW, Zhao QZ, Zhao MM. Radical scavenging activities of Tyr-, Trp-, Cys- 
+and Met-Gly and their protective effects against AAPH-induced oxidative damage in human 
+erythrocytes. Food Chem. 2016;197:807-813. 
+[37] Sun C, Niu YL, Yang XJ, Liu M, Yang XD, Huang XH, Zhao WB. Preparation of 
+hemocompatible poly (lactic-co-glycolic acid)-F127 nanospheres and their application to 
+biosensor for analysis of whole blood. J. Nanotechno. 2015;7:105-111. 
+Accepted Manuscript
+
+===== PAGE 14 =====
+1 
+ 
+[38] Pelipenko J, Kocbek P, Govedarica B, Rosic R, Baumgartner S, Kristl J. The topography of 
+electrospun nanofibers and its impact on the growth and mobility of keratinocytes. Eur. J. 
+Pharm. Biopharm. 2013;84:401-411. 
+[39] Zhou F, Jia XL, Yang Y, Yang QM, Zhao YH, Fan YB, Yuan XY. Peptide-modified PELCL 
+electrospun membranes for regulation of vascular endothelial cells. Mat. Sci. Eng. C-Mater. 
+2016;68:623-631. 
+[40] Kuang HZ, Wang Y, Hu JF, Wang CS, Lu SY, Mo XM. A method for preparation of an internal 
+layer of artificial vascular graft co-modified with salvianolic acid b and heparin. ACS Appl. 
+Mater. Interfaces. 2018;10:19365−19372. 
+[41] Li WJ, Yang XY, Peng MY, Li C, Mu GF, Chen FP. Inhibitory effects of ethyl pyruvate on 
+platelet aggregation and phosphatidylserine exposure. Biochem. Bioph. Res. Co. 2017:487:560-
+566. 
+[42] Whelihan M, Lim MY, Mooberry, MJ, Piegore MG, Ilich A, Wogu A, Cai J, Monroe, DM, Ataga 
+KI, Mann KG, Key NS. Thrombin generation and cell-dependent hypercoagulability in sickle 
+cell disease. J. Thromb. Haemost. 2016;14:1941–1952. 
+[43] Khorramirouz R, Go JL, Noble C, Jana S, Maxson E, Lerman A, Young MD. A novel surgical 
+technique for a rat subcutaneous implantation of a tissue engineered scaffold. Acta Histochem. 
+2018;120:282-291. 
+[44] Xiang ZH, Wang YM, Ma ZF, Xin ZR, Chen RH, Shi Q, Wong SC, Yin JH. Inhibition of 
+inflammation-associated thrombosis with ROS-responsive heparin-DOCA/PVAX nanoparticles. 
+Macromol. Biosci. 2019;19:1900122. 
+Accepted Manuscript
+
+===== PAGE 15 =====
+1 
+ 
+ 
+Figure 1. Schematic of ECM-mimicking structure formation. F127-DA provides the hydrophilic 
+surface to acquire the high biocompatibility. The released AA-2G from microfibers reduce excessive 
+ROS to protect cells from oxidative damage and reduce inflammatory risks. 
+ 
+Figure 2. Morphology and contact angle of electrospun fibers. SEM images of SIS (a), SIS/F127-
+DA (b), SIS/F127-DA/AA-2G (c) electrospun fibers. TEM image of SIS/F127-DA electrospun fibers 
+(d). EDS data, carbon and oxygen elements distribution analysis on electrospun fibers surface (e). 
+Accepted Manuscript
+
+===== PAGE 16 =====
+1 
+ 
+ 
+Figure 3. Evaluation of the stability of electrospun SIS/F127-DA fibers after 14-day immersion in 
+PBS. SEM images of cross-linked (a) and non-cross-linked (b) fibers; ATR-FTIR spectra of 
+SIS/F127-DA cross-linked (c) and non-cross-linked (d) fibers after immersion for 0 day, 7days and 
+14 days, respectively. 
+Accepted Manuscript
+
+===== PAGE 17 =====
+1 
+ 
+ 
+Figure 4. Release profiles of AA-2G from cross-linked and non-cross-linked electrospun fibers in 
+PBS. 
+Accepted Manuscript
+
+===== PAGE 18 =====
+1 
+ 
+ 
+Figure 5. SEM images of platelet adhesion on SIS film (a) and SIS/F127-DA fibers (b). The 
+hemolysis assay of samples (c). PBS (n) and water (p) are set as negative and positive control, 
+respectively. Plasma recalcification profiles (d). 
+ 
+ 
+Accepted Manuscript
+
+===== PAGE 19 =====
+1 
+ 
+ 
+Figure 6. (a) Whole blood clotting time test at different time points. (b) Blood clotting index of 
+SIS/F127-DA non-cross-linked and cross-linked fibers after immersion in PBS for 0 day, 7days and 
+14 days, respectively. 
+ 
+Figure 7. (a) Cell cytotoxicity assay on SIS films and electrospun fibers. (b) Proliferation after 
+culturing for 2, 4, and 6 days on SIS films, SIS/F127-DA and SIS/F127-DA/AA-2G fibers. 
+Fluorescence images of HUVECs on (c) SIS films, (d) SIS/F127-DA and (e) SIS/F127-DA/AA-2G 
+fibers after culturing for 6 days. 
+ 
+Accepted Manuscript
+
+===== PAGE 20 =====
+1 
+ 
+ 
+Figure 8. The concentration of IL-6 (a) and TNF-α (b) in the mice blood. (c) H&E staining images 
+of mouse tissues. 
+Accepted Manuscript

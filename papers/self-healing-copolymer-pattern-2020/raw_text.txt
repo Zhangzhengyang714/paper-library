@@ -1,0 +1,954 @@
+
+===== PAGE 1 =====
+ 
+https://doi.org/10.1007/s10118-020-2382-1
+Chinese J. Polym. Sci.
+Surface Patterning of Self-healing P(MMA/nBA) Copolymer for
+Dynamic Control Cell Behaviors
+Su-Su Liua,b, Ze-Hong Xiangb, Zhi-Fang Mab, Xue-Wen Wua*, Qiang Shib*, Shing-Chung Wongc,
+and Jing-Hua Yinb
+a School of Chemical Engineering, Xiangtan University, Xiangtan 411105, China
+b State Key Laboratory of Polymer Physics and Chemistry, Changchun Institute of Applied Chemistry, Chinese Academy of Sciences, Changchun 130022, China
+c Department of Mechanical Engineering, University of Akron, Ohio 44325-3903, USA
+ Electronic Supplementary Information
+Abstract   Cell behaviors are regulated by a dynamic and complex environment characterized by biophysical, mechanical and biochemical
+properties. However, most works regulate cell behaviors under static conditions or by external factors. To control cell adhesion and proliferation
+with a dynamic and mechanical environment, we pattern the surface on self-healing copolymer P(MMA/nBA). The copolymer P(MMA/nBA) with
+the composition of 48/52 (MMA/nBA) recovers nearly 100% of its original tensile strains after 86 h of recovery from deformation. The physical
+patterns on P(MMA/nBA) film are obtained over large areas and the size of the hole and the width of connecting bar are in line with the copper
+grid  specifications.  The  patterned  surface  tends  to  be  flat  after  12  h  with  almost  75%−80%  recovery.  Compared  with  cell  incubation  on
+polystyrene  flat  and  patterned  surface  of  P(MMA/nBA)  film  without  self-healing  capability,  the  number  and  morphology  of  cells  are  well
+manipulated on the patterned surface of self-healing P(MMA/nBA) film. This approach provides a convenient method for dynamically regulating
+the cell behaviors on the surface of self-healing materials without chemical or biological modifications.
+Keywords   Surface pattern; Self-healing; Cell behavior; Dynamic
+Citation: Liu, S. S.; Xiang, Z. H.; Ma, Z. F.; Wu, X. W.; Shi, Q.; Wong, S. C.; Yin, J. H. Surface patterning of self-healing P(MMA/nBA) copolymer for dynamic
+control cell behaviors. Chinese J. Polym. Sci. https://doi.org/10.1007/s10118-020-2382-1
+ 
+INTRODUCTION
+Cell  behavior  is  regulated  by  a  dynamic  and  complex
+environment  characterized  by  biophysical,  mechanical  and
+biochemical  properties.[1−4] Many  approaches  to  regulate  cell-
+matrix  interactions  have  been  developed  based  on  surface
+architecture.[2,3,5,6] The  surface  architecture  provides  spatially
+and  temporally  resolved  stimuli  to  cells.  Spatial  control  is
+commonly  obtained  by  surface  pattern  and  temporal  mani-
+pulation  is  accessed  through  the  application  of  responsive
+switchable surface chemistry.[3] Generally, responsive switchable
+surface regulates cell behavior in a short period. However, in the
+living system, cells sense and respond to the dynamic surface
+usually for a long time. In addition, the mechanical properties of
+substrate can itself modulate cell behavior.[5,6] For example, it is
+at least several weeks for endothelial cell to form pulse blood
+vessel  through  cell  migration,  proliferation,  polarity  and
+differentiation.[7,8] Recently, the progress on dynamic control of
+cell  behavior  with  patterned  surface  has  been  made  and  the
+strategy for tissue regeneration and vascularization has proven
+to  be  efficient.[9−12] Therefore,  construction  of  surface  archit-
+ecture to provide dynamic and mechanic environment for cell
+behavior modulation is highly desired.[13−16]
+The surface of self-healing polymer is an ideal matrix for dy-
+namic  regulation  of  cell  function  because  self-healing  poly-
+mers possess notable ability to recover from damage or de-
+form with external forces over a long period.[17−22] Self-heal-
+ing polymers can be prepared by embedding reactive encap-
+sulated fluids,[23,24] incorporating covalent or supramolecular
+dynamic bonds,[19,25−29] dispersing nanomaterials,[30] introdu-
+cing phase-separated morphologies and incorporating living
+organisms.[24,31,32] Recently,  the  commodity  copolymers,
+poly(methyl  methacrylate)/n-butyl  acrylate  [P(MMA/nBA)]
+and their derivatives, are reported to self-heal after physical
+or chemical damage.[33] Self-repair occurs in a narrow 45/55
+to  50/50  MMA/nBA  compositional  range  for  polymers  pro-
+duced  using  atom  transfer  radical  polymerization  (ATRP).
+P(MMA/nBA) synthesized with free radical polymerization ex-
+hibits similar behavior. And within this range, the copolymer
+topologies are preferentially alternating with a random com-
+ponent,  which  is  due  to  favorable  van  der  Waals  forces  to
+form  key-and-lock  interchain  junctions.  Compared  with  the
+strategy of supramolecular or covalent rebonding or encap-
+ 
+* Corresponding authors, E-mail: wxw@xtu.edu.cn (X.W.W.)
+E-mail: shiqiang@ciac.ac.cn (Q.S.)
+Received  October  22,  2019;  Accepted  December  19,  2019;  Published
+online February 25, 2020
+Chinese Journal of
+POLYMER SCIENCE
+ARTICLE 
+ 
+© Chinese Chemical Society
+ 
+     Institute of Chemistry, Chinese Academy of Sciences
+www.cjps.org
+     Springer-Verlag GmbH Germany, part of Springer Nature 2020
+link.springer.com
+ 
+
+===== PAGE 2 =====
+sulated reactants, the use of van der Waals forces eliminates
+chemical and physical alterations and is capable of multiple
+recovery on mechanical damage. In addition, the recovery in-
+duces  the  architecture  reconstruction  and  mechanic  vari-
+ation  on  the  copolymer  surface  dynamically,  which  offers
+defined control over the cell behavior at the interface.[34−37]
+Thus, self-healing copolymer P(MMA/nBA) is a good candid-
+ate  to  provide  dynamic  and  mechanic  environment  for  cell
+metabolism.
+Here, we present a novel strategy to control cell adhesion
+and proliferation with a dynamic and mechanic environment.
+Firstly, we synthesized copolymer P(MMA/nBA) with free rad-
+ical  polymerization.  The  copolymer  P(MMA/nBA)  with  the
+composition of 48/52 (MMA/nBA) can recover nearly 100% of
+its original tensile strains after 86 h of recovery from deforma-
+tion. Then, the physical patterns on P(MMA/nBA) film are ob-
+tained over large areas and the size of the hole and the width
+of connecting bar are in line with the copper grid specifica-
+tions. The patterned surface tends to be flat after 12 h with
+almost  75%−80%  recovery.  Finally,  cell  incubation  is  per-
+formed on the patterned surface. Compared with cell incuba-
+tion  on  polystyrene  flat  and  patterned  surface  of  P(MMA/
+nBA)  film  without  self-healing  capability,  the  number  and
+morphology of cells are well manipulated on the patterned
+surface of self-healing P(MMA/nBA) film. Therefore, this work
+demonstrates  a  facile  method  for  controlling  cell  behaviors
+spatially and temporally with patterned surface of self-heal-
+ing polymer.
+EXPERIMENTAL
+Materials
+Methyl  methacrylate  (MMA)  was  purchased  from  Tianjin
+Yongsheng  Fine  Chemical  Co.,  Ltd. n-Butyl  acrylate  (nBA)  was
+purchased  from  Xiqiao  Chemical  Co.,  Ltd.  2,2-Azobis(2-
+methylpropionitrile)  (AIBN)  (Sigma-Aldrich)  was  recrystallized
+before  use.  Toluene,  hexane,  tetrahydrofuran  (THF),  and  chlo-
+roform  were  purchased  from  Beijing  Chemical  Factory.  Fetal
+bovine  serum  (FBS),  0.25%  trypsin-EDTA,  penicillin,  strepto-
+mycin, and Dulbecco′s modified Eagle′s medium (DMEM) were
+purchased from GIBCO. 4′,6-Diamidino-2-phenylindole dihydro-
+chloride  (DAPI)  was  purchased  from  Beyotime.  Phosphate-
+buffered saline (PBS, 0.01 mol/L phosphate buffer, pH 7.4) was
+prepared  freshly.  The  other  solvents  and  reagents  were  of
+analytical grade and utilized without further purification. Milli-Q
+water (18.25 MΩ·cm) was used in all experiments.
+Synthesis of P(MMA/nBA) Copolymer
+The synthetic route to the copolymer refers to the literature.[33]
+Specifically, a total of 0.168 mol of MMA/nBA monomers with
+45/55  ratios  was  dissolved  in  20  mL  of  toluene.  After  5  min,
+10 mg of AIBN initiator was added to the reaction vessel. The
+reaction was carried out at 75 °C for 8 h to obtain a P(MMA/nBA)
+copolymer with 48/52 ratios. The 60/40 and 47/53 compositions
+of  MMA/nBA  were  employed  to  copolymerize  P(MMA/nBA)
+copolymers with 63/37 and 49/51 actual ratios, respectively. The
+obtained  copolymer  was  dissolved  in  40  mL  of  toluene  and
+precipitated  in  hexane,  and  the  precipitated  copolymer  was
+placed  in  a  vacuum  oven  to  be  dried  until  the  solvent  was
+evaporated. The actual monomer ratios (F) in these copolymers
+were determined using 1H-NMR.
+Self-healing of P(MMA/nBA) Films
+Dried P(MMA/nBA) copolymer (11 g) was dissolved in 70 mL of
+tetrahydrofuran  to  prepare  a  solution  with  a  concentration  of
+15%. Then, the solution was dropped into a clean and flat glass
+plate in the ventilated kitchen for 48 h. After the solvent was
+volatilized, the glass plate was immersed in deionized water for
+2 h, and a copolymer film having a thickness of about 250 μm
+was obtained. The P(MMA/nBA) membrane was cut to a size of 2
+cm × 2 cm, soaked in deionized water with ultrasonic treatment
+for  15  min  at  room  temperature,  and  the  cleaned  membrane
+was  placed  in  a  vacuum  oven  at  37  °C  for  24  h.  In  order  to
+determine
+ the
+ self-healing
+ properties
+ of
+ P(MMA/nBA)
+copolymers,  films  were  cut  into  1.0  cm  ×  3.0  cm  ×  0.03  cm
+splines,  and  the  stainless  steel  single-sided  blade  was  drawn
+from the middle along the length of the spline to create a crack
+about 0.8 cm wide. The cuts were spliced together and the films
+were  allowed  to  heal  for  12  or  86  h  at  37  °C.  Finally,  tensile
+stress-strain  measurements  were  performed  using  a  Instron
+1121  testing  machine.  The  same  stress-strain  measurements
+were  also  performed  before  damage.  All  measurements  were
+conducted at a strain rate of 1 cm/min using a 1 kN load cell.
+Physical Pattern and Surface Architecture
+Characterization
+200  Mesh  and  400  mesh  round-hole  copper  grinds  and  200
+mesh square-hole copper grinds were applied to cover on the
+surface  of  film,  and  a  small  amount  of  deionized  water  was
+added to make them together with the film. Then, they were
+sandwiched  between  the  two  layers  of  polyester  film,  and
+placed in the mold of Flat vulcanizing machine repeatedly by
+punching  3  times  with  an  impact  pressure  of  16  MPa.  After
+5 min, the copper grind was removed, and the patterned co-
+polymer  film  was  obtained.  The  probe  profiler  captures  the
+contours  of  the  physical  patterned  surface  and  the  surface
+morphologies  were  observed  with  field  emission  scanning
+electron microscopy (FESEM) and polarized optical microscopy
+(Zeiss Axio Imager A2m, Carl Zeiss, Germany) equipped with a
+video CCD camera.
+The  surface  topography  and  recovery  were  measured  by
+Surface Stylus Profiler (KLA Tencor P-7). The scanning length
+was about 600 μm, the scan speed was 100 μm/s, the samp-
+ling rate was 200 Hz, and the applied mass was 2 mg. The ver-
+tical measure range of profilometer was smaller than 1 mm.
+The depth of groove on patterned surface was in situ meas-
+ured based on the profile data of patterned surface for 12 h.
+Cytotoxicity of P(MMA/nBA) films
+The in  vitro cytotoxicity  of  P(MMA/nBA)  films  to  L929  Murine
+Fibroblast  cells  was  evaluated  by  using  a  resazurin  microtiter
+assay  (REMA).[38] All  P(MMA/nBA)  films  were  cut  into  1  cm  ×
+1.5  cm  pieces,  and  immersed  in  pH  7.4  phosphate  buffer
+solution  (PBS)  for  10  h  to  reach  swelling  equilibrium.[39] L929
+cells were cultured in high glucose Dulbecco′s modified Eagle′s
+medium  (DMEM)  with  10%  fetal  bovine  serum  (FBS)  and  1%
+antibiotics (100 mg/mL penicillin and 100 mg/mL streptomycin)
+for  24−48  h.  The  cells  were  removed  from  culture  dish  by
+addition of 0.25% trypsin-EDTA and centrifuged at 1500 r/min
+for  5  min  with  5  mL  of  culture  medium  solution.  The  super-
+natant was removed and the cell suspensions were diluted to
+2
+Liu, S. S. et al. / Chinese J. Polym. Sci.
+ 
+ 
+https://doi.org/10.1007/s10118-020-2382-1
+ 
+
+===== PAGE 3 =====
+1 × 105 cells/mL with culture fluid (containing 10% FBS and 1%
+antibiotics). Then, 1 mL of cell suspensions were added to each
+well of a 24-well plate containing the P(MMA/nBA) films and the
+plate was incubated at 37 °C, 5% CO2. The control experiment
+without the samples was conducted. After 24 or 48 h of culture,
+100 μL of 5 mg/mL resazurin solution was added into the wells
+and  with  another  4  h  of  incubation,  then  the  resazurin-
+containing medium (200 μL) was transferred into a 96-well plate
+and  the  fluorescence  intensity  value  at  530/590  nm  excit-
+ation/emission  wavelength  was  measured  on  a  microplate
+reader (TECAN GENIOS, Austria). The results were represented as
+means compared with the control experiment.
+Cell Culture and Counting
+L929  murine  fibroblast  cells  were  used  for  investigation  cell
+behavior  on  self-healing  copolymer.  Prior  to  cell  seeding,
+patterned  P(MMA/nBA)  films  were  placed  into  24-well  plates
+with a small amount of autoclaved deionized water and then
+sterilized under ultraviolet 30 min. L929 cells were digested with
+0.25% trypsin-EDTA, then centrifuged for 5 min at 1500 r/min in
+5 mL of medium, and the bottom cells were collected and re-
+suspended  in  cell  culture  medium,  and  seeded  on  the
+membrane at a cell density of 5 × 104 cells/mL. 1 mL of the cell
+suspension was added to each well and cultured in a standard
+cell  culture  environment.  For  comparison,  cell  culture  in  the
+polystyrene plate was performed at the same conditions.
+At  3,  6,  and  12  h  of  cell  culture,  the  cells  were  photo-
+graphed  with  an  inverted  microscope,  and  then  cell  counts
+were performed by DAPI staining.[40] The cells were washed
+twice with sterile PBS and fixed in 4% paraformaldehyde for
+30 min at 4 °C, followed by DAPI staining at room temperat-
+ure for 10 min in the dark, and then washed with PBS three
+times.  Finally,  each  sample  was  randomly  captured  with  5
+fluorescence micrographs by using a confocal laser scanning
+microscope  (CLSM)  (LSM700-Zeiss,  Germany).  All  samples
+were  visualized  using  the  same  acquisition  settings  with  a
+10 × objective and the number of cells on five photographs
+was counted by Image J software, and the average value was
+taken as the cell number value of the sample of this group.
+Actin Cytoskeleton Staining
+After culturing for 12 h, cells were fixed with 4% paraformalde-
+hyde for 20 min at 4 °C and gently rinsed with PBS twice. Later,
+the cells were permeated with 0.1 % Triton X-100 for 5 min. The
+cells were again washed twice with PBS and stained with FITC-
+phalloidin,  incubated  for  30  min  at  room  temperature  in  the
+dark  and  washed  three  times  with  PBS.  Finally,  DAPI  staining
+solution was added at room temperature for 10 min in the dark,
+and the cells were washed with PBS twice to stain cell nuclei.
+The  fluorescence  micrographs  were  obtained  with  a  confocal
+laser scanning microscope (CLSM) (LSM700-Zeiss, Germany).
+RESULTS AND DISCUSSION
+Cell behavior is modulated by a dynamic and complex environ-
+ment characterized by biophysical, mechanical and biochemical
+properties.[1−3] To control cell adhesion and proliferation with a
+dynamic and mechanic environment, we physically pattern the
+surface  on  self-healing  P(MMA/nBA)  copolymer  (Fig.  1).  The
+patterned  surface  becomes  flat  due  to  the  chain  recovery  of
+P(MMA/nBA) copolymer (Figs. 1A and 1B). The surface recons-
+truction  on  the  patterned  surface  provides  dynamic  and
+mechanic  environment  for  regulation  of  cell  number  and
+morphologies (Fig. 1C).
+Synthesis of P(MMA/nBA) Copolymer and
+Self-healing Properties
+P(MMA/nBA)  copolymer  is  synthesized  through  free  radical
+polymerization with the molar feed ratios of 45/55 and 60/40,
+respectively. The 1H-NMR spectra of P(MMA/nBA) copolymer are
+shown  in Fig.  2.  The  typical  signals  at  3.5−3.6  ppm  (O―CH3),
+1.4−1.6  ppm  (―CH2―),  3.7−4.2  ppm  (O―CH2―CH2―),  and
+0.7−1.0 ppm (―CH2―CH3) confirm the successful synthesis.[41]
+The monomer ratios (F) of copolymers are determined by the
+ratio of signal area at 3.5−3.6 ppm to that at 4.0−4.1 ppm in 1H-
+NMR spectra.[33] The monomer ratio of MMA to nBA is 48/52 at
+feeding ratio of 45/55, while 63/37 at feeding ratio of 60/40.
+The  self-healing  properties  of  two  copolymers  are  evalu-
+ated.  The  film  of  copolymers  is  cut  into  1.0  cm  ×  3.0  cm  ×
+A
+B
+C
+a
+b
+c
+d
+Reconstruction
+Chain recovery
+Surface pattern
+Self-healing
+Cell incubation
+ 
+Fig. 1    Surface reconstruction of self-healing P(MMA/nBA) copolymer for cell behavior control. (A) Patterned surface (a)
+and surface after reconstruction (b); (B) Schematic illustration of surface pattern and chain recovery during self-healing;
+(C) Cell adhesion on patterned surface (c) and the surface after reconstruction (d).
+ 
+Liu, S. S. et al. / Chinese J. Polym. Sci.
+3
+ 
+https://doi.org/10.1007/s10118-020-2382-1
+ 
+
+===== PAGE 4 =====
+0.03 cm strips, and the ~0.8 cm wide crack in the middle of
+strips  along  the  length  direction  is  created  with  a  stainless
+steel single-sided blade. Then the cracks are spliced together
+for 12 or 86 h at 37 °C. Finally, tensile stress-strain measure-
+ments are performed on a universal testing machine (Instron
+1121,  UK)  with  a  crosshead  speed  of  1  cm/min.  The  stress-
+strain curves before damage and 12 or 86 h after repair for
+P(MMA/nBA)  copolymer  (48/52)  are  shown  in Fig.  3.  At  the
+conditions  of  37  °C  and  relative  humidity  of  50%,  the
+P(MMA/nBA) copolymer (48/52) recovers 78% to nearly 100%
+of  its  original  tensile  strains,  respectively  (Figs.  3A and 3B).
+The  insets  of  damaged  and  repaired  P(MMA/nBA)  copoly-
+mers confirm self-healing properties of the film. In contrast,
+self-repair  does  not  take  place  for  P(MMA/nBA)  copolymer
+(63/37) even days after damage (Fig. S1, in the electronic sup-
+plementary information, ESI). It seems that irreversible chain
+dislocations and insufficient interchain van der Waals (vdW)
+forces suppress chain recovery and self-healing behavior. This
+results  agree  with  the  works  by  Urban et  al.,  who  reported
+that  self-repair  occurs  without  external  intervention  only
+within narrow MMA/nBA compositional ranges from 45/55 to
+50/50.[33]
+Surface Pattern and Reconstruction on Patterned
+P(MMA/nBA) Films
+Self-healing  properties  render  the  surface  reconstruction
+available.  Patterned  P(MMA/nBA)  film  is  generated  with  TEM
+copper  grid  as  the  mold.  The  copper  grid  is  adhered  to  the
+P(MMA/nBA)  film,  and  sandwiched  between  two  layers  of
+polyester film. Then, the sandwiched film is placed in the mold
+of  flat  vulcanizing  machine  and  punched  with  an  impact
+pressure of 16 MPa. After 5 min, the copper grid is removed, and
+the  patterned  surface  with  different  sizes  and  shapes  is
+obtained. The patterned surface is observed with field emission
+scanning  electron  microscopy  (FESEM)  and  polarized  optical
+microscopy (POM). Both the SEM and POM images reveal that
+the physical patterns are uniform over large areas (Fig. 4). The
+size of the hole and the width of connecting bar are in good
+agreement with the copper grid specifications, demonstrating
+excellent replication of the shape of the mold.[42]
+Surface  reconstruction  on  patterned  surface  is  measured
+by  Surface  Stylus  Profilers  (KLA  Tencor  P-7)  with  scanning
+length of 600 μm and speed of 100 μm/s. The vertical meas-
+ure range of profilometer is smaller than 1 mm. Fig. 5(A) ex-
+hibits  the  optical  image  of  patterned  P(MMA/nBA)  (48/52)
+film (Fig. 5Aa), and height-length curves before and after self-
+repair (Fig. 5Ab versus Fig. 5Ac). At ambient conditions, 9 μm-
+deep  groove  in  the  patterned  P(MMA/nBA)  (48/52)  film  can
+be recovered to flat after 12 h. In contrast, the height of peaks
+at  the  patterned  P(MMA/nBA)  (63/37)  film  changes  slightly
+(~5%) after 12 h at the ambient conditions (Fig. 5B). Thus, sur-
+face  reconstruction  depends  on  self-healing  properties  of
+P(MMA/nBA)  film  resulted  from  chain  configuration.  It  is  re-
+ported  the  chain  flexibility  is  the  smallest  for  self-healing
+compositions  when  chains  are  in  the  equilibrium  state.  The
+helix-like  conformations  are  formed  for  self-healing  copoly-
+mer  with  the  strong  vdW  inter-chain  forces  to  create  a  vis-
+coelastic  response  that  energetically  favors  self-recovery
+upon  chain  separation  due  to  key-and-lock  associations  of
+neighboring chains. When chains are separated as a result of
+an external force being removed, copolymer chains readily re-
+turn to their initial conformations by restoring helix-like chain
+0
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+3.5
+4.0
+4.5
+5.0
+5.5
+6.0
+6.5
+7.0
+7.5
+O
+O
+O
+O
+m
+n
+(1) m/n = 48/52
+(2) m/n = 63/37
+b
+b
+a
+a
+e
+e
+d
+d
+c
+c
+Chemical shift (ppm)
+ 
+Fig.  2    1H-NMR  spectra  of  P(MMA/nBA)  copolymer.  (1)  MMA/nBA
+(48/52) with self-healing properties, and (2) MMA/nBA (63/37) with-
+out self-healing properties.
+0
+200
+400
+600
+800
+1000
+1200
+0
+1
+2
+3
+4
+5
+After 12 h
+Stress (MPa)
+Strain (%)
+Undamaged
+a
+b
+A
+0
+200
+400
+600
+800
+1000
+1200
+0
+1
+2
+3
+4
+5
+After 86 h
+Stress (MPa)
+Strain (%)
+Undamaged
+a
+c
+B
+ 
+Fig.  3    Self-healing  properties  of  48/52  P(MMA/nBA)  copolymer
+films.  (A)  The  stress-strain  curves  before  damage  and  after  12  h  of
+repair; (B) The stress-strain curves before damage and after 86 h of
+repair. Insets are photographs of 48/52 P(MMA/nBA) copolymer films:
+(a) after damage; (b) self-healing recovery after 12 h; (c) self-healing
+recovery after 86 h.
+4
+Liu, S. S. et al. / Chinese J. Polym. Sci.
+ 
+ 
+https://doi.org/10.1007/s10118-020-2382-1
+ 
+
+===== PAGE 5 =====
+conformations in a spring-like manner and reforming key-and
+lock junctions.[33]
+The recovery rate can be controlled by copolymer compos-
+ition  and  patterning  scale  (Table  S1,  in  ESI).  The  copolymer
+composition  and  patterning  scale  create  the  patterned  sur-
+face with varied depth of groove. Thus, the spatial and tem-
+poral cell performance can be dynamically controlled on the
+patterned surface.
+Cell Incubation on Patterned Surface of P(MMA/nBA)
+The cytotoxicity of P(MMA/nBA) films to L929 murine fibroblast
+cells  is  evaluated  by  using  a  resazurin  microtiter  assay.
+P(MMA/nBA)  films  are  put  in  24-well  plate  for  cell  incubation,
+and the polystyrene plate without P(MMA/nBA) films is used for
+control  experiment.  As  shown  in Fig.  6(a),  both  P(MMA/nBA)
+films  with  self-healing  capability  [P(MMA/nBA)  films  (+)]  and
+without  [P(MMA/nBA)  films  (−)]  have  negligible  cytotoxicity
+100 μm
+a
+100 μm
+b
+100 μm
+c
+100 μm
+d
+100 μm
+e
+100 μm
+f
+ 
+Fig. 4    (a−c) SEM and (d−f) POM images of patterned P(MMA/nBA) copolymer films with different sizes and varied geometries.
+a
+d
+9.54 μm
+15
+10
+5
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+Height (μm)
+Length (mm)
+10.1 μm
+15
+10
+5
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+Height (μm)
+Length (mm)
+4
+3
+2
+1
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+Height (μm)
+Length (mm)
+9.59 μm
+15
+10
+5
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+Height (μm)
+Length (mm)
+b
+e
+c
+f
+0
+1
+0
+1
+0
+1
+0
+1
+A
+B
+ 
+Fig.  5    Surface  reconstruction  of  patterned  surface  with  self-healing  and  without  self-healing  properties.  (A).  The  optical  image  of
+patterned P(MMA/nBA) (48/52) film (a), and height versus length curves before (b) and after 12 h self-repair (c); (B) The optical image of
+patterned P(MMA/nBA) (63/37) film (d), and height versus length curves before (e) and after 12 h self-repair (f).
+ 
+Liu, S. S. et al. / Chinese J. Polym. Sci.
+5
+ 
+https://doi.org/10.1007/s10118-020-2382-1
+ 
+
+===== PAGE 6 =====
+after  incubation  with  L929  cells  for  48  h  (>  90%  viability),
+demonstrating  high  biocompatibility  of  P(MMA/nBA)  films  for
+cell manipulation.[43]
+L929  murine  fibroblast  cells  are  selected  to  examine  the
+cell growth behavior on polystyrene plate, P(MMA/nBA) films
+with  self-healing  [(P(MMA/nBA)  film  (+)]  and  without  self-
+healing  properties  [(P(MMA/nBA)  film  (−)],  respectively.  Due
+to the tendency of cells to adhere on the groove of the pat-
+terned surface, the number of L929 cells on polystyrene flat
+surface  is  larger  than  that  on  patterned  surfaces  of
+P(MMA/nBA) film. Moreover, cells on polystyrene flat surface
+proliferate continuously from 3 h to 12 h, while the number of
+cells  remains  steady  on  patterned  [P(MMA/nBA)  film  (−)].  In
+contrast, cells on patterned [P(MMA/nBA) film (+)] spread and
+proliferate continuously from 3 h to 12 h with a slightly slower
+speed  within  a  smaller  space.  This  result  indicates  that  pat-
+terned surface with self-healing properties can tune the cell
+spreading  and  proliferation.  DAPI  staining  images  were  ob-
+tained  by  confocal  laser  scanning  microscopy  to  record  the
+number variety of cells on the three substrates over time (Fig.
+S3,  in  ESI).  The  cells  after  12  h  incubation  are  stained  with
+FITC-phalloidin  and  DAPI  successively,  and  then  observed
+with  a  confocal  laser  scanning  microscope  (Fig.  7).  Cells
+seeded  on  polystyrene  plate  adopt  a  well-spread,  lamellar
+morphology  with  large  cell  area  (Fig.  7a).  For  patterned
+[P(MMA/nBA)  film  (+)]  with  self-healing  properties,  the
+grooves become flat after 12 h. Thus, the surface nano-archi-
+tecture  provides  spatially  and  temporally  resolved  response
+of the material, and offers defined control over the behavior
+of cells at solid-liquid interface. The groove-flat transition in-
+duces cell adhesion and proliferation and cells adopt spindly
+morphology with thin, elongated processes that are termin-
+ated in branched protrusions (Fig. 7b). It seems that vinculin-
+rich focal adhesions are sequestered to the tips of these pro-
+trusions.  In  contrast,  because  nano-architecture  remains
+stable on the patterned [P(MMA/nBA) film (−)] without self-
+0
+20
+40
+60
+80
+100
+120
+Cell viability (%)
+24 h
+48 h
+Control
+P(MMA/nBA) ﬁlms (+)
+P(MMA/nBA) ﬁlms (−)
+a
+b
+0
+100
+200
+300
+400
+500
+600
+6
+Incubation time (h)
+ 
+Number of adhering cell (cells/mm2)
+Control
+Patterned
+P(MMA/nBA) ﬁlms (+)
+Patterned
+P(MMA/nBA) ﬁlms (−)
+3
+12
+ 
+Fig.  6    Cell  viability  and  proliferation  of  P(MMA/nBA)  copolymer
+films. (a) REMA of viability of L929 cells cultured on polystyrene plate,
+P(MMA/nBA)  films  with  self-healing  [P(MMA/nBA)  films  (+)],  and
+P(MMA/nBA) films without self-healing [P(MMA/nBA) films (−)] for 24
+and 48 h; (b) The proliferation behavior of L929 cells on polystyrene
+plate, P(MMA/nBA) films with self-healing [(P(MMA/nBA) film (+)] and
+without  self-healing  properties  [(P(MMA/nBA)  film  (−)]  for  3,  6  and
+12 h.
+a
+b
+c
+ 
+Fig. 7    Confocal images of L929 murine fibroblast cells adhesion on
+(a) polystyrene substrate, (b) patterned P(MMA/nBA) films with self-
+healing,  and  (c)  patterned  P(MMA/nBA)  films  without  self-healing.
+Scale bar: 50 μm.
+6
+Liu, S. S. et al. / Chinese J. Polym. Sci.
+ 
+ 
+https://doi.org/10.1007/s10118-020-2382-1
+ 
+
+===== PAGE 7 =====
+healing properties, cell adhesion is limited in the groove area
+(Fig. 7c). Thus, the groove structure induces focal adhesion of
+cells with low cell adhesion area.[15]
+CONCLUSIONS
+We synthesized copolymers P(MMA/nBA) with free radical poly-
+merization. The copolymer P(MMA/nBA) with the composition
+of  48/52  (MMA/nBA)  exhibited  self-healing  properties  and
+recovered nearly 100% of its original tensile strains after 86 h of
+recovery from damage. Then, the P(MMA/nBA) film was used as
+a  substrate  for  physical  pattern  with  TEM  copper  grid  as  the
+mold. The physical patterns were uniform over large areas and
+the size of the hole and the width of connecting bar were in
+good  agreement  with  the  copper  grid  specifications.  The
+patterned  surface  tended  to  be  flat  naturally  after  12  h  with
+almost 75%−80% recovery. Compared with cell incubation on
+polystyrene  flat  and  patterned  surface  of  P(MMA/nBA)  film
+without self-healing capability, the number and morphology of
+cells could be well manipulated on the patterned surface of self-
+healing  P(MMA/nBA)  film.  Therefore,  this  work  paved  a  facile
+way  to  designing  surface  micro/nano-architecture  of  self-
+healing polymer with physical pattern for well-defined control
+over  the  cell  behavior  with  spatial  and  temporal  responses,
+which cannot be obtained with static systems or conventional
+stimuli ones.
+ Electronic Supplementary Information
+Electronic  supplementary  information  (ESI)  is  available  free  of
+charge in the online version of this article at http://dx.doi.org/
+10.1007/s10118-020-2382-1.
+ACKNOWLEDGMENTS
+This  work  was  financially  supported  by  the  National  Key
+Research
+ and
+ Development
+ Program
+ of
+ China
+ (No.
+2016YFC1100402), the National Natural Science Foundation of
+China  (Nos.  51973222  and  51573186),  the  National  Natural
+Science  Foundation  of  Jilin  Province  of  China  (Nos.
+20180101178JC  and  20190701030GH),  and  Open  Research
+Fund of State Key Laboratory of Polymer Physics and Chemistry,
+CIAC, CAS (Nos. 201826 and 201715).
+REFERENCES
+Rosales, A. M.; Vega, S. L.; DelRio, F. W.; Burdick, J. A.; Anseth, K. S.
+Hydrogels  with  reversible  mechanics  to  probe  dynamic  cell
+microenvironments. 
+Angew.
+ Chem.
+ Int.
+ Ed. 
+2017, 
+56,
+12132−12136.
+1
+Horner, M.; Raute, K.; Hummel, B.; Madl, J.; Creusen, G.; Thomas,
+O. S.; Christen, E. H.; Hotz, N.; Gubeli, R. J.; Engesser, R.; Rebmann,
+B.; Lauer, J.; Rolauffs, B.; Timmer, J.; Schamel, W. W. A.; Pruszak, J.;
+Romer, W.; Zurbriggen, M. D.; Friedrich, C.; Walther, A.; Minguet,
+S.;  Sawarkar,  R.;  Weber,  W. Phytochrome-based  extracellular
+matrix with reversibly tunable mechanical properties. Adv. Mater.
+2019, 31, e1806727.
+2
+Skorb,  E.  V.;  Andreeva,  D.  V. Surface  nanoarchitecture  for  bio-
+applications:  self-regulating  intelligent  interfaces. Adv.  Funct.
+Mater. 2013, 23, 4483−4506.
+3
+Rianna, C.; Rossano, L.; Kollarigowda, R. H.; Formiggini, F.; Cavalli,
+S.;  Ventre,  M.;  Netti,  P.  A. Spatio-temporal  control  of  dynamic
+topographic
+ patterns
+ on
+ azopolymers
+ for
+ cell
+ culture
+applications. Adv. Funct. Mater. 2016, 26, 7572−7580.
+4
+Zhang, L.; Wang, Z.; Das, J.; Labib, M.; Ahmed, S.; Sargent, E. H.;
+Kelley, S. O. Potential-responsive surfaces for manipulation of cell
+adhesion, release, and differentiation. Angew. Chem. Int. Ed. 2019,
+58, 14519−14523.
+5
+Madl, C. M.; Heilshorn, S. C.; Blau, H. M. Bioengineering strategies
+to accelerate stem cell therapeutics. Nature 2018, 557, 335−342.
+6
+Au,  P.;  Daheron,  L.  M.;  Duda,  D.  G.;  Cohen,  K.  S.;  Tyrrell,  J.  A.;
+Lanning, R. M.; Fukumura, D.; Scadden, D. T.; Jain, R. K. Differential
+in  vivo potential  of  endothelial  progenitor  cells  from  human
+umbilical  cord  blood  and  adult  peripheral  blood  to  form
+functional long-lasting vessels. Blood 2008, 111, 1302−1305.
+7
+Herbert, S. P.; Stainier, D. Y. Molecular control of endothelial cell
+behaviour during blood vessel morphogenesis. Nat. Rev. Mol. Cell.
+Biol. 2011, 12, 551−564.
+8
+Gong,  T.;  Lu,  L.;  Liu,  D.;  Liu,  X.;  Zhao,  K.;  Chen,  Y.;  Zhou,  S.
+Dynamically
+ tunable
+ polymer
+ microwells
+ for
+ directing
+mesenchymal  stem  cell  differentiation  into  osteogenesis. J.
+Mater. Chem. B 2015, 3, 9011−9022.
+9
+Liu, D.; Xiang, T.; Gong, T.; Tian, T.; Liu, X.; Zhou, S. Bioinspired 3D
+multilayered  shape  memory  scaffold  with  a  hierarchically
+changeable micropatterned surface for efficient vascularization.
+ACS Appl. Mater. Interfaces 2017, 9, 19725−19735.
+10
+Gong, T.; Zhao, K.; Liu, X.; Lu, L.; Liu, D.; Zhou, S. A dynamically
+tunable,  bioinspired  micropatterned  surface  regulates  vascular
+endothelial and smooth muscle cells growth at vascularization.
+Small 2016, 12, 5769−5778.
+11
+Gong, T.; Zhao, K.; Yang, G.; Li, J.; Chen, H.; Chen, Y.; Zhou, S. The
+control  of  mesenchymal  stem  cell  differentiation  using
+dynamically  tunable  surface  microgrooves. Adv.  Healthc.  Mater.
+2014, 3, 1608−1619.
+12
+Shao,  Y.;  Fu,  J. Integrated  micro/nanoengineered  functional
+biomaterials for cell mechanics and mechanobiology: a materials
+perspective. Adv. Mater. 2014, 26, 1494−1533.
+13
+Mak, M.; Spill, F.; Kamm, R. D.; Zaman, M. H. Single-cell migration
+in  complex  microenvironments:  mechanics  and  signaling
+dynamics. J. Biomech. Eng. 2016, 138, 021004.
+14
+Baker, B. M.; Trappmann, B.; Wang, W. Y.; Sakar, M. S.; Kim, I. L.;
+Shenoy,  V.  B.;  Burdick,  J.  A.;  Chen,  C.  S. Cell-mediated  fibre
+recruitment  drives  extracellular  matrix  mechanosensing  in
+engineered  fibrillar  microenvironments. Nat.  Mater. 2015, 14,
+1262−1268.
+15
+Chen, H. M.; Wang, L.; Zhou, S. Recent progress in shape memory
+polymers for biomedical applications. Chinese J. Polym. Sci. 2018,
+36, 905−917.
+16
+Ying, H.; Zhang, Y.; Cheng, J. Dynamic urea bond for the design
+of  reversible  and  self-healing  polymers. Nat.  Commun. 2014, 5,
+3218.
+17
+Cordier,  P.;  Tournilhac,  F.;  Soulie-Ziakovic,  C.;  Leibler,  L. Self-
+healing  and  thermoreversible  rubber  from  supramolecular
+assembly. Nature 2008, 451, 977−980.
+18
+Nakahata,  M.;  Takashima,  Y.;  Yamaguchi,  H.;  Harada,  A. Redox-
+responsive  self-healing  materials  formed  from  host-guest
+polymers. Nat. Commun. 2011, 2, 511.
+19
+Luo,  X.  F.;  Mather,  P.  T. Shape  memory  assisted  self-healing
+coating. ACS Macro Lett. 2013, 2, 152−156.
+20
+Park,  J.  H.;  Braun,  P.  V. Coaxial  electrospinning  of  self-healing
+coatings. Adv. Mater. 2010, 22, 496−499.
+21
+Liu,  C.  C.;  Zhang,  A.  Y.;  Ye,  L.;  Feng,  Z.  G. Self-healing
+biodegradable
+ poly(urea-urethane)
+ elastomers
+ based
+ on
+hydrogen  bonding  interactions. Chinese  J.  Polym.  Sci. 2012, 30,
+251−262.
+22
+ 
+Liu, S. S. et al. / Chinese J. Polym. Sci.
+7
+ 
+https://doi.org/10.1007/s10118-020-2382-1
+ 
+
+===== PAGE 8 =====
+Hager, M. D.; Greil, P.; Leyens, C.; van, der Zwaag S.; Schubert, U.
+S. Self-healing materials. Adv. Mater. 2010, 22, 5424−5430.
+23
+Gao,  Y.;  Luo,  Q.;  Qiao,  S.;  Wang,  L.;  Dong,  Z.;  Xu,  J.;  Liu,  J.
+Enzymetically  regulating  the  self-healing  of  protein  hydrogels
+with  high  healing  efficiency. Angew.  Chem.  Int.  Ed. 2014, 53,
+9343−9346.
+24
+Deng, G.; Li, F.; Yu, H.; Liu, F.; Liu, C.; Sun, W.; Jiang, H.; Chen, Y.
+Dynamic hydrogels with an environmental adaptive self-healing
+ability  and  dual  responsive  sol-gel  transitions. ACS  Macro  Lett.
+2012, 1, 275−279.
+25
+Herbst,  F.;  Dohler,  D.;  Michael,  P.;  Binder,  W.  H. Self-healing
+polymers via supramolecular  forces. Macromol.  Rapid  Commun.
+2013, 34, 203−220.
+26
+Jia, H.; Chang, K.; Gu, S. Y. Synthesis and properties of reversible
+disulfide bond-based self-healing polyurethane with triple shape
+memory properties. Chinese J. Polym. Sci. 2019, 37, 1119−1129.
+27
+Sun, Y.; Ren, Y. Y.; Li, Q.; Shi, R. W.; Hu, Y.; Guo, J. N.; Sun, Z.; Yan, F.
+Conductive,  stretchable,  and  self-healing  ionic  gel  based  on
+dynamic covalent bonds and electrostatic interaction. Chinese J.
+Polymr. Sci. 2019, 37, 1053−1059.
+28
+Nandi,  M.;  Pan,  S.;  Ghosh,  D.;  De,  P. Effects  of  main-chain  and
+chain-ends on the organogelation of stearoyl appended pendant
+valine based polymers. Chinese J. Polym. Sci. 2019, 37, 903−911.
+29
+Blaiszik,  B.  J.;  Sottos,  N.  R.;  White,  S.  R. Nanocapsules  for  self-
+healing materials. Compos. Sci. Technol. 2008, 68, 978−986.
+30
+Krogsgaard, M.; Behrens, M. A.; Pedersen, J. S.; Birkedal, H. Self-
+healing
+ mussel-inspired
+ multi-pH-responsive
+ hydrogels.
+Biomacromolecules 2013, 14, 297−301.
+31
+Chen,  J.;  Dong,  Q.  C.;  Ma,  X.;  Fan,  T.  H.;  Lei,  Y. Repetitive
+biomimetic self-healing of Ca2+-induced nanocomposite protein
+hydrogels. Sci. Rep. 2016, 6, 30804.
+32
+Urban,  M.  W.;  Davydovich,  D.;  Yang,  Y.;  Demir,  T.;  Zhang,  Y.;
+Casabianca, L. Key-and-lock commodity self-healing copolymers.
+Science 2018, 362, 220−225.
+33
+Latxague,  L.;  Ramin,  M.  A.;  Appavoo,  A.;  Berto,  P.;  Maisani,  M.;
+Ehret,  C.;  Chassande,  O.;  Barthelemy,  P. Control  of  stem-cell
+behavior  by  fine  tuning  the  supramolecular  assemblies  of  low-
+34
+molecular-weight  gelators. Angew.  Chem.  Int.  Ed. 2015, 54,
+4517−4521.
+Lu, S.; Gao, C.; Xu, X.; Bai, X.; Duan, H.; Gao, N.; Feng, C.; Xiong, Y.;
+Liu, M. Injectable and self-healing carbohydrate-based hydrogel
+for  cell  encapsulation. ACS  Appl.  Mater.  Interfaces 2015, 7,
+13029−13037.
+35
+Han, L.; Lu, X.; Wang, M.; Gan, D.; Deng, W.; Wang, K.; Fang, L.; Liu,
+K.; Chan, C. W.; Tang, Y.; Weng, L. T.; Yuan, H. A mussel-inspired
+conductive,  self-adhesive,  and  self-healable  tough  hydrogel  as
+cell stimulators and implantable bioelectronics. Small 2017, 13,
+1601916.
+36
+Zhao,  X.;  Wu,  H.;  Guo,  B.  L.;  Dong,  R.  N.;  Qiu,  Y.  S.;  Ma,  P.  X.
+Antibacterial  anti-oxidant  electroactive  injectable  hydrogel  as
+self-healing wound dressing with hemostasis and adhesiveness
+for cutaneous wound healing. Biomaterials 2017, 122, 34−47.
+37
+Zheng, F. Y.; Wang, S. G.; Hou, W. X.; Xiao, Y. C.; Liu, P. C.; Shi, X. Y.;
+Shen, M. W. Comparative study of resazurin reduction and MTT
+assays for cytocompatibility evaluation of nanofibrous materials.
+Anal. Methods. 2019, 11, 483−489.
+38
+Wang,  N.;  Li,  Y.;  Zhang,  Y.;  Liao,  Y.;  Liu,  W. High-strength
+photoresponsive  hydrogels  enable  surface-mediated  gene
+delivery and light-induced reversible cell adhesion/detachment.
+Langmuir 2014, 30, 11823−11832.
+39
+Jana,  S.;  Leung,  M.;  Chang,  J.;  Zhang,  M. Effect  of  nano-  and
+micro-scale  topological  features  on  alignment  of  muscle  cells
+and  commitment  of  myogenic  differentiation. Biofabrication
+2014, 6, 035012.
+40
+Misra,  A.;  Urban,  M.  W. Acorn-shape  polymeric  nano-colloids:
+synthesis  and  self-assembled  films. Macromol.  Rapid  Commun.
+2010, 31, 119−127.
+41
+Hou,  J.;  Shi,  Q.;  Ye,  W.;  Stagnaro,  P.;  Yin,  J. Micropatterning  of
+hydrophilic  polyacrylamide  brushes  to  resist  cell  adhesion  but
+promote
+ protein
+ retention. 
+Chem.
+ Commun. 
+2014, 
+50,
+14975−14978.
+42
+Pace, R. T.; Burg, K. J. Toxic effects of resazurin on cell cultures.
+Cytotechnology 2015, 67, 13−17.
+43
+8
+Liu, S. S. et al. / Chinese J. Polym. Sci.
+ 
+ 
+https://doi.org/10.1007/s10118-020-2382-1
+ 

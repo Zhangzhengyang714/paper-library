@@ -1,0 +1,506 @@
+
+===== PAGE 1 =====
+2000206  (1 of 7)
+© 2020 WILEY-VCH Verlag GmbH & Co. KGaA, Weinheim
+www.mrc-journal.de
+Communication
+Thermal and Reactive Oxygen Species Dual-Responsive 
+OEGylated Polysulfides with Oxidation-Tunable Lower 
+Critical Solution Temperatures
+Runhai Chen, Zehong Xiang, Yu Xia, Zhifang Ma, Qiang Shi,* Shing-Chung Wong, 
+and Jinghua Yin
+Dr. R. Chen, Dr. Z. Xiang, Y. Xia, Prof. Z. Ma, Prof. Q. Shi, Prof. J. Yin
+State Key Laboratory of Polymer Physics and Chemistry
+Changchun Institute of Applied Chemistry
+Chinese Academy of Sciences
+Changchun, Jilin 130022, P. R. China
+E-mail: shiqiang@ciac.ac.cn
+Dr. R. Chen
+University of Chinese Academy of Sciences
+Beijing 100049, P. R. China
+Dr. Z. Xiang, Y. Xia
+University of Science and Technology of China
+Hefei, Anhui 230027, P. R. China
+Prof. S.-C. Wong
+Department of Mechanical Engineering
+University of Akron
+Akron, OH 44325-3903, USA
+The ORCID identification number(s) for the author(s) of this article 
+can be found under https://doi.org/10.1002/marc.202000206.
+DOI: 10.1002/marc.202000206
+moieties into one monomer to produce 
+multistimuli homopolymers is highly 
+desired.
+Reactive oxygen species (ROS) and 
+temperature are two specific stimuli in 
+biological systems, and thermally associ-
+ating materials with oxidation responsive 
+capability is attractive.[5–8] ROS play an 
+essential role in cellular proliferation, host 
+defense of pathogen invasion, and modu-
+late a number of signaling pathways.[9,10] 
+However, the overproduction of ROS 
+causes various biological damage, such as 
+oxidation and degradation of nucleic acids, 
+lipids, and proteins.[11] Poly(propylene 
+sulfide) (PPS) is a widely used ROS-
+responsive polymer due to its simple syn-
+thetic and processing techniques.[12] The 
+hydrophobic PPS is readily oxidized into 
+hydrophilic poly(sulfoxides and sulfones) by various ROS such 
+as superoxide, hypochlorite, hydroxyl radical, and hydrogen per-
+oxide.[13] A variety of PPS-based micelles, nanoparticles, micro-
+spheres, polymersomes, and hydrogels have been prepared for 
+on-demand drug delivery and antioxidation treatment.[5,10,14–16] 
+In addition, the inherent redox activity of sulfur (II) enable PPS 
+as a promising ROS scavenger.[17] For example, Rajkovic et al. 
+proved ROS-scavenged ability of PEGylated PPS nanoparti-
+cles for ischemic stroke treatment both in vivo and in vitro.[18] 
+Although PPS is a promising candidate for ROS-responsive 
+polymer to treat ROS-related diseases, side-chain modification 
+for PPS is highly needed to further integrate the function and 
+widen its application.[19,20]
+Temperature-responsive polymers are extensively explored in 
+modern medicine.[21] They can undergo a temperature induced 
+reversible phase transition from soluble state to insoluble 
+state.[22] Up to now, various thermoresponsive polymers such 
+as poly[oligo(ethylene glycol) (meth)acrylate]s (POEGMAs) 
+and poly(N-isopropylacrylamide) (PNIPAM) are used to con-
+struct smart drug delivery system, thermoresponsive hydro-
+gels, smart surfaces, etc.[5,23,24] OEG moiety attaching to hydro-
+phobic polymer back bone is reported to be a convenient way to 
+build temperature-sensitive polymers.[22] The hydrogen bonds 
+between OEG moieties and water molecules make the polymer 
+soluble under their lower critical solution temperature (LCST) 
+in water while the hydrophobic interactions of backbone lead 
+In this work, two monomethoxy oligo(ethylene glycol) (OEG)-substituted 
+episulfides are prepared and a series of polysulfides are synthesized with 
+subsequent ring-opening polymerization. The OEGylated polysulfides exhibit 
+thermal and reactive oxygen species (ROS) dual-responsive behavior. Their 
+lower critical solution temperatures (LCSTs) are close to human body temper-
+ature and depend on the degree of polymerization and OEG length. Notably, 
+the LCST of the polysulfide increases linearly with the oxidation degree by 
+H2O2, showing a highly tunable change regulated by the ratio between hydro-
+phobic sulfide and hydrophilic sulfoxide/sulfone in the backbone. Further, the 
+OEGylated polysulfide can act as a ROS scavenger to protect red blood cells 
+(RBCs) from oxidative damage in an RBCs aging model in vitro. This work 
+paves a facile way to synthesize LCST-tunable polysulfides, which hold great 
+promise in biological applications.
+Multistimuli responsive polymers have gained growing atten-
+tion in recent years because of the variation in property control 
+and the multifaceted talent for sophisticated applications.[1,2] 
+However, most of them are copolymers consisting of more than 
+two monomer units, involving complex synthesis, inaccurate 
+distribution of the responsive units in polymer chain and com-
+promised responsiveness.[3,4] Combination of several functional 
+Macromol. Rapid Commun. 2020, 2000206
+
+===== PAGE 2 =====
+© 2020 WILEY-VCH Verlag GmbH & Co. KGaA, Weinheim
+2000206  (2 of 7)
+www.advancedsciencenews.com
+www.mrc-journal.de
+to aggregation of the polymer chains with increasing tempera-
+ture.[25–27] Besides, PEG-like polymers possess high biocompat-
+ibility and solubility in physiological media.[25,28] As a result, 
+combining OEG moieties as thermoresponsive component with 
+other responsive unit to fabricate dual or multiresponsive poly-
+mers is a hot topic.[22,29–38] In spite of the large amount of ther-
+moresponsive block and random copolymers currently avail-
+able, the synthesis of homopolymers with OEG side chains to 
+precisely modulate LCST remains a challenge.[35] Furthermore, 
+LCST modulation by varying the polymer backbone chemistry 
+but not that of end or side groups is still to be explored.[29–31]
+Herein, we take the advantages of OEG moieties and 
+PPS backbone to build the dual-responsive homopolymer 
+(Scheme  1). The OEGylation endowed thermoresponsive 
+behavior and the inherent ROS responsiveness of these poly-
+sulfides are demonstrated. The ROS-induced LCST change is 
+investigated in detail and the antioxidative activity is evaluated.
+To fabricate OEG functionalized polysulfides, anionic ring 
+opening living polymerization of episulfides is employed.[39] As 
+the LCST depend on the number of EG units in side chains 
+of the OEG functioned polymers,[26] two episulfides with dif-
+ferent EG length are designed. The episulfide monomers are 
+synthesized from the corresponding epoxides 2-((2-(2-methoxy-
+ethoxy)ethoxy) methyl)oxirane (ME2MO) and 2-((2-(2-(2-meth-
+oxyethoxy)ethoxy)ethoxy) 
+methyl)oxirane 
+(ME3MO). 
+The 
+epoxides react with ammonium thiocyanate in the presence 
+of cyanuric chloride as catalyst,[40] and isopropanol is added 
+as solvent to slow down the reaction, forming the monomer 
+2-((2-(2-methoxyethoxy)ethoxy)methyl) thiirane (ME2MT) and 
+2-((2-(2-(2-methoxyethoxy)ethoxy)ethoxy)methyl) thiirane (ME3MT) 
+with about 50% yield. The epoxides and episulfides are fully 
+analyzed by 1H NMR, 13C NMR, and electrospray ioniza-
+tion mass spectrometry (ESI-MS) (Figures S1–S4, Supporting 
+Information), confirming the successful preparation of the 
+monomer. Next, polymerization is performed with benzyl thi-
+olate as initiator in degassed tetrahydrofuran, then terminated 
+by ethyl bromoacetate. Thanks to the fast and living character 
+of the anion ring-opening polymerization of episulfides, the 
+degree of polymerization (DP) can be tailored precisely. Four 
+polymers P1, P2, P3, and P4 are synthesized and characterized 
+by 1H NMR and Fourier transform infrared (FTIR) (Figures S5–
+S9, Supporting Information), with varying DP and the number 
+of EG units. As shown in Table 1, Mn,NMR determined by com-
+paring the aryl signal and the signal of polysulfide backbone 
+of polymers from the 1H NMR spectrum is in good agreement 
+with that obtained by gel permeation chromatography (GPC) 
+measurement. All the resulting polymers show narrow molec-
+ular-weight distributions ranging from 1.09 to 1.13 (Figure S10, 
+Supporting Information), indicating a controlled polymeriza-
+tion of episulfides. Slight bimodal distributions of the GPC 
+profile of P3 appears, similar to other’s reports of episulfides 
+polymerization.[19,41] In episulfide polymerization, the active 
+thiolate species are sensitive to oxidants and thus readily form 
+disulfides.[38,42] Although the polymerizations are carefully con-
+ducted under inert atmosphere, small amounts of oxygen are 
+inevitably introduced during sequential addition of compounds 
+via syringe-through-septum. In addition, the disulfides may be 
+present already in mercaptan initiator. It has been shown that 
+Scheme 1.  A,B) Synthetic route of the dual-responsive polymers and the responsive mechanism. Reagents and conditions: i) 2-(2-Methoxyethoxy)
+ethanol or 2-(2-(2-methoxyethoxy) ethoxy) ethanol, 0–25 °C, NaOH, 48 h. ii) Ammonium thiocyanate, cyanuric chloride, iPrOH, 0–25 °C, 2.5 h. iii) 
+Benzyl mercaptan was deprotonated by sodium methoxide to form thiolate initiator, THF, Ar2, 10 min. iv) Polymerization in THF, Ar2, 60 min. v) Ter-
+minated with ethyl bromoacetate, Ar2, overnight.
+Macromol. Rapid Commun. 2020, 2000206
+
+===== PAGE 3 =====
+© 2020 WILEY-VCH Verlag GmbH & Co. KGaA, Weinheim
+2000206  (3 of 7)
+www.advancedsciencenews.com
+www.mrc-journal.de
+the use of in situ deprotected thioacetates and of phosphines as 
+bystanders of the polymerization helps reducing these compli-
+cations out.[43]
+The LCSTs of the polysulfides are measured by monitoring 
+the optical transmittance of the polymer aqueous solution, 
+at 550  nm, upon heating the aqueous solution. The tem-
+perature at which the optical transmittance decreases 50% 
+is defined as the LCST. In all cases, the transmittance of the 
+solutions decreases sharply upon heating, indicating an 
+expected thermal-induced phase transition (Figure  1A). For 
+the polysulfides with same OEG length (P1, P2, and P3), the 
+cloud point temperature (CP) increases with molecular weight 
+from 32.1, 37.0 to 37.7  °C (Table  1, LCSTH). This can be pre-
+sumably explained by the reduction of hydrophilicity in the 
+presence of hydrophobic benzyl group. LCST of the polymer 
+with lower molecular weight is influenced more easily by the 
+end group than that with higher molecular weight.[30,44] As the 
+DP decreases, PME2MT tends to be hydrophobic due to the 
+hydrophobic benzyl end group, resulting in the LCST shifts to 
+low temperature. In general, longer OEG side chains increase 
+the polymer solubility in water as well as its CP, as shown by 
+the distinctly high CP of P4 (62.6 °C, 2 mg mL−1 in deionized 
+water).[22,45] Figure 1B shows that the LCSTs of the polysulfides 
+are dependent on concentration, LCSTs increase upon dilution 
+because intermolecular association becomes increasingly diffi-
+cult at lower concentration.[46] A reversible phase transition is 
+observed in heating–cooling cycle test, and the CP of P3 deter-
+mined from the cooling ramp is about 5  °C lower than that 
+Table 1.  Molecule weight and LCSTs data of polysulfides.
+Polymers
+Monomer
+M/Ia)
+DPb)
+Mn,NMRb) [Da]
+Mn,GPCc) [Da]
+Ðc)
+LCSTHd) [°C]
+LCSTPe) [°C]
+P1
+ME2MT
+10
+9.7
+2075
+2209
+1.10
+32.1
+28.2
+P2
+ME2MT
+20
+20.3
+4113
+4182
+1.09
+37.0
+33.1
+P3
+ME2MT
+30
+30.7
+6113
+6103
+1.10
+37.7
+34.3
+P4
+ME3MT
+20
+18.4
+4559
+4328
+1.13
+62.6
+57.3
+a)Molar ratio of monomers to benzyl mercaptane; b)Calculated from 1H NMR results; c)Determined by GPC using THF as the eluent; d)LCSTH is the LCST of P1–P4 in 
+deionized water solution (2.0 mg mL−1) measured at a heating rate of 1 K min−1; e)LCSTP is that of in phosphate buffer solution (PBS, pH 7.4, 10 × 10−3 m).
+Figure 1.  Thermoresponsive behavior of the polysulfides. A,C) Plots of transmittance as a function of temperature for P1–P4 in deionized water and PBS 
+solution at the concentrations of 2.0 mg mL−1. B) Temperature-dependent transmittance of P3 solution in deionized water at different concentrations. 
+D) LCSTs of P3 and P4 with different concentrations in deionized water or PBS solution.
+Macromol. Rapid Commun. 2020, 2000206
+
+===== PAGE 4 =====
+© 2020 WILEY-VCH Verlag GmbH & Co. KGaA, Weinheim
+2000206  (4 of 7)
+www.advancedsciencenews.com
+www.mrc-journal.de
+from the heating ramp (Figures S11 and S12, Supporting Infor-
+mation). The hysteresis is probably attributed to the energy bar-
+riers in the rehydration of the collapsed OEG units.[34] For bio-
+application, the temperature-dependent transmittance of these 
+polysulfides in phosphate buffer solution (PBS, pH 7.4) is tested. 
+The transmittance profiles show similar trend comparing with 
+their deionized water solution (Figure 1C,D), but the LCSTs in 
+PBS (LCSTP) are roughly 3–5 °C lower than that of in deionized 
+water (LCSPH). It can be attributed to the salting-out effect, the 
+partial dehydration of the polysulfides in the presence of phos-
+phate results in a decrease of LCST.[47]
+To verify the oxidation sensitivity of the polysulfides, 2  mg 
+mL−1 of P1–P3 in PBS is added in the cuvette and incubated for 
+8 min at 37.5 °C (above LCSTs) to induce full phase transition. 
+H2O2 is added in quickly and the turbidity is monitored imme-
+diately. As shown in Figure 2A, after a certain time of oxidation, 
+all the turbid solutions become transparent gradually. When 
+thioethers are oxidized to sulfoxides or sulfones by H2O2, 
+the collapsed polymer chains will be redissolved due to the 
+enhanced solubility at 37.5  °C. Higher concentration of H2O2 
+induces faster transmittance change of P3 solution (Figure 2A). 
+When oxidized by 2% H2O2, the P1 solution becomes clear fast, 
+and P3 seems more stable against oxidation by H2O2 than the 
+other two. To get insight into this phenomenon, the dynamic 
+light scattering (DLS) profiles of the P1–P3 solution at 37.5 °C 
+after 8 min preincubation are recorded, and the results reveal 
+that the particles size of dehydrated P3 is larger than those of 
+P1 and P2 (Figure S13, Supporting Information). The bigger 
+size possesses lower surface/volume ratio which allows a 
+slower equilibration of the H2O2 concentration in the collapsed 
+polymers, thus may result in the stable turbid duration of P3 in 
+the presence of H2O2.[48]
+It is reported that oxidation of sulfur (II) elevates the polarity 
+of thioethers group in the thermoresponsive polymer, which 
+can affect the LCSTs.[6,31] To study the LCST change of the 
+polysulfide upon oxidation, 2 mg mL−1 of P3 is homogeneous 
+reacted with 0.3% or 1% H2O2 in PBS at 25 °C (below LCST) for 
+a certain time, then the LCST measurement is performed. The 
+results reveal that the LCST increases with the oxidation time 
+at the early stage of oxidation (Figure  2B,C). However, when 
+the polymers are quantitatively oxidized, the thermorespon-
+sive properties have disappeared. Moreover, LCSTs are strongly 
+dependent on the duration of oxidation and on the concentra-
+tion of H2O2 (Figure  2D), demonstrating that the LCSTs of 
+the polysulfide can be modulated accurately via changing the 
+polarity of the backbone.
+The oxidation behavior of P3 is further investigated by 1H 
+NMR measurements. Figure  3A shows the time-dependent 
+1H NMR spectra of P3 in the presence of 1% H2O2 in D2O 
+containing 10  × 10−3 m of PBS. Upon oxidation, the peak at 
+2.92–3.02  ppm (a′) ascribed to methylene next to sulfur (II) 
+gradually broadens and eventually disappeared, verifying the 
+Figure 2.  A) Time-dependent transmittance change of P1–P3 (2.0 mg mL−1 in PBS) in the presence of 1%, 2%, and 3% H2O2 at 37 °C. B,C) The trans-
+mittance profile of P3 (2.0 mg mL−1 in PBS) after homogeneous oxidation by 0.3% H2O2 or 1% H2O2 for a certain time. D) LCSTs change of P3 along 
+with time of oxidation by H2O2, plotted from (B) and (C).
+Macromol. Rapid Commun. 2020, 2000206
+
+===== PAGE 5 =====
+© 2020 WILEY-VCH Verlag GmbH & Co. KGaA, Weinheim
+2000206  (5 of 7)
+www.advancedsciencenews.com
+www.mrc-journal.de
+Figure 3.  A) In situ 1H NMR spectra of P3 in the presence of 1% H2O2 in D2O (10 × 10−3 m PBS) at 25 °C. B) Molecular change of polysulfides after 
+oxidation. C) The remaining sulfur(II) content as functions of time is estimated by plotting the integral change of methylene proton a′ (2.92–3.02 ppm), 
+the peak of aryl group (7.35–7.60 ppm) is set as the reference.
+Figure 4.  The antioxidation protection of the P3. A) H2O2 scavenging activity of P3, measured by Amplex Red assay. B,C) Hemolysis and mechanical 
+fragility index of the RBCs solution incubated with 0.125 mg mL−1 of PEG or P3 for 2, 4, and 6 d at 10 °C. D) Representative SEM images of the RBCs 
+incubated with or without P3 for 6 d, scale bar = 10 µm.
+Macromol. Rapid Commun. 2020, 2000206
+
+===== PAGE 6 =====
+© 2020 WILEY-VCH Verlag GmbH & Co. KGaA, Weinheim
+2000206  (6 of 7)
+www.advancedsciencenews.com
+www.mrc-journal.de
+oxidation of sulfur atoms. The remained sulfur (II) ratio is then 
+quantitatively estimated by plotting the integral change of a′ 
+(Figure 3B,C). A nearly linear relationship between the sulfur 
+(II) content and oxidation time can be observed, the speed of 
+oxidation by 1% H2O2 is about three times faster than that by 
+0.3% H2O2. The uniform decrease of sulfur (II) and increase 
+of high dipole moment sulfoxides or sulfone in the main chain 
+may result in the homogeneous change of the LCST upon 
+oxidation.
+Then the antioxidative activity of P3 is tested using a RBCs 
+aging model. RBCs play key roles in transportation of oxygen 
+and blood-based detection.[49–51] Normally, RBCs have a complex 
+antioxidant system to neutralize ROS and minimize oxidative 
+damage. However, the loss of erythrocyte antioxidant activity 
+occurs during RBCs storage, and the accumulation of ROS in pre-
+served RBCs leads to pathological changes including increased 
+hemolysis, irreversible shape changes, membrane vesiculation, 
+etc.[52] Several studies have verified that antioxidants such as 
+ascorbic acid and tocopheryl can scavenge the excessive ROS 
+and minimize RBCs oxidative injury.[52–54] The H2O2-scavenging 
+activity of the synthesized polysulfide is verified using Amplex 
+Red. After incubation with P3 for 2 h, the Amplex Red fluo-
+rescence is significantly reduced in a dose-dependent manner 
+compared with PEG control (Figure 4A). Then fresh RBCs sus-
+pended in PBS solution are divided into three groups and added 
+with different formulas, followed by incubation at 10  °C for 
+aging. The results show that the hemolysis and mechanical fra-
+gility index are significantly reduced by P3 (Figure 4B,C), while 
+PEG has the negligible effect. The alleviative oxidative injury 
+is then demonstrated by the morphology observation of RBCs. 
+After 6 d of storage with P3, RBCs exhibit tendency to maintain 
+regular biconcave disk (Figure 4D), however, RBCs without treat-
+ment show more altered shape like acanthocyte. These results 
+indicate that the ROS scavenging polysulfide possesses antioxi-
+dation activity with improved membrane elasticity and decreased 
+hemolysis of RBCs. In addition, cytotoxicity of P3 and P4 toward 
+L929 cells is tested, and both of them exhibit negligible cell cyto-
+toxicity up to 0.25  mg mL−1 (Figure S14, Supporting Informa-
+tion), showing a good biocompatibility.
+In summary, we developed a novel thermal and ROS dual-
+responsive polysulfides through controlled ring-opening 
+polymerization of OEGylated episulfides monomer. The poly-
+sulfides possessed sharp LCSTs and the LCSTs were finely tun-
+able with the oxidation degree of backbone. Furthermore, the 
+OEGylated polysulfides protected RBCs from oxidative injury 
+with the inherent ROS scavenging ability. These synthesized 
+dual-responsive polysulfides may be promising candidates to 
+construct new intelligent biomaterials.
+Supporting Information
+Supporting Information is available from the Wiley Online Library or 
+from the author.
+Acknowledgements
+This work was supported by the financial support of the National Key 
+Research and Development Program of China (2016YFC1100402), the 
+National Natural Science Foundation of China (51973222, 21807097), 
+Natural Science Foundation, Science and Technology Development 
+Plan of Jilin Province of China (20180101178JC, 20180201076GX and 
+20180201075GX), and Open Research Fund of State Key Laboratory of 
+Polymer Physics and Chemistry, CIAC, CAS (2018-26).
+Conflict of Interest
+The authors declare no conflict of interest.
+Keywords
+antioxidation, polysulfides, reactive oxygen species, ring-opening 
+polymerization, stimuli-responsive polymers
+Received: April 16, 2020
+Revised: May 10, 2020
+Published online: 
+[1]	 P. Schattling, F. D. Jochum, P. Theato, Polym. Chem. 2014, 5, 25.
+[2]	 E. Sato, Y. Masuda, J. Kadota, T. Nishiyama, H. Horibe, Eur. Polym. 
+J. 2015, 69, 605.
+[3]	 C. Luo, W. Fu, Z. Li, B. Zhao, Polymer 2016, 101, 319.
+[4]	 Z.  Li, B.  Hao, Y.  Tang, H.  Li, T. C.  Lee, A.  Feng, L.  Zhang, 
+S. H. Thang, Eur. Polym. J. 2020, 132, 109704.
+[5]	 M. K.  Gupta, J. R.  Martin, T. A.  Werfel, T.  Shen, J. M.  Page, 
+C. L. Duvall, J. Am. Chem. Soc. 2014, 136, 14896.
+[6]	 C. Xiao, J. Ding, L. Ma, C. Yang, X. Zhuang, X. Chen, Polym. Chem. 
+2015, 6, 738.
+[7]	 Y. Zhang, Y. Xu, C. Wei, Y. Zhang, L. Yang, Z. Song, M. Lang, Mater. 
+Today Chem. 2017, 4, 172.
+[8]	 S. Yu, C. Wang, J. Yu, J. Wang, Y. Lu, Y. Zhang, X. Zhang, Q. Hu, 
+W. Sun, C. He, X. Chen, Z. Gu, Adv. Mater. 2018, 30, 1801527.
+[9]	 C. Tapeinos, A. Pandit, Adv. Mater. 2016, 28, 5553.
+[10]	 K. P.  O’Grady, T. E.  Kavanaugh, H.  Cho, H.  Ye, M. K.  Gupta, 
+M. C.  Madonna, J.  Lee, C. M.  O’Brien, M. C.  Skala, K. A.  Hasty, 
+C. L. Duvall, ACS Biomater. Sci. Eng. 2018, 4, 1251.
+[11]	 S. Joshi-Barr, C. D. Lux, E. Mahmoud, A. Almutairi, Antioxid. Redox 
+Signaling 2014, 21, 730.
+[12]	 A.  Napoli, M.  Valentini, N.  Tirelli, M.  Muller, J. A.  Hubbell, Nat. 
+Mater. 2004, 3, 183.
+[13]	 P.  Carampin, E.  Lallana, J.  Laliturai, S. C.  Carroccio, C.  Puglisi, 
+N. Tirelli, Macromol. Chem. Phys. 2012, 213, 2052.
+[14]	 M. J. Uddin, T. A. Werfel, B. C. Crews, M. K. Gupta, T. E. Kavanaugh, 
+P. J. Kingsley, K. Boyd, L. J. Marnett, C. L. Duvall, Biomaterials 2016, 
+92, 71.
+[15]	 S.  Allen, O.  Osorio, Y. G.  Liu, E.  Scott, J. Controlled Release 2017, 
+262, 91.
+[16]	 F. Du, S. Bobbala, S. Yi, E. A. Scott, J. Controlled Release 2018, 282, 
+90.
+[17]	 P. Hu, N. Tirelli, Bioconjugate Chem. 2012, 23, 438.
+[18]	 O. Rajkovic, C. Gourmel, R. d’Arcy, R. Wong, I. Rajkovic, N. Tirelli, 
+E. Pinteaux, Adv. Ther. 2019, 2, 1900038.
+[19]	 M. Kuhlmann, S. Singh, J. Groll, Macromol. Rapid Commun. 2012, 
+33, 1482.
+[20]	 A.  Kameyama, M.  Kiyota, T.  Nishikubo, Tetrahedron Lett. 1994, 
+35, 4571.
+[21]	 P.  Zarrintaj, M.  Jouyandeh, M. R.  Ganjali, B. S.  Hadavand, 
+M.  Mozafari, S. S.  Sheiko, M.  Vatankhah-Varnoosfaderani, 
+T. J. Gutierrez, M. R. Saeb, Eur. Polym. J. 2019, 117, 402.
+[22]	 X. Fu, Y. Shen, W. Fu, Z. Li, Macromolecules 2013, 46, 3753.
+Macromol. Rapid Commun. 2020, 2000206
+
+===== PAGE 7 =====
+© 2020 WILEY-VCH Verlag GmbH & Co. KGaA, Weinheim
+2000206  (7 of 7)
+www.advancedsciencenews.com
+www.mrc-journal.de
+[23]	 F. J.  Xu, Y.  Zhu, F. S.  Liu, J.  Nie, J.  Ma, W. T.  Yang, Bioconjugate 
+Chem. 2010, 21, 456.
+[24]	 F. J. Xu, S. P. Zhong, L. Y. Yung, E. T. Kang, K. G. Neoh, Biomacro-
+molecules 2004, 5, 2392.
+[25]	 J. F. Lutz, O. Akdemir, A. Hoth, J. Am. Chem. Soc. 2006, 128, 13046.
+[26]	 J. F. Lutz, A. Hoth, Macromolecules 2006, 39, 893.
+[27]	 A. M. Jonas, K. Glinel, R. Oren, B. Nysten, W. T. S. Huck, Macromol-
+ecules 2007, 40, 4403.
+[28]	 P.  Gasteier, A.  Reska, P.  Schulte, J.  Salber, A.  Offenhausser, 
+M. Moeller, J. Groll, Macromol. Biosci. 2007, 7, 1010.
+[29]	 K.  Rahimian-Bajgiran, N.  Chan, Q.  Zhang, S. M.  Noh, H. I.  Lee, 
+J. K. Oh, Chem. Commun. 2013, 49, 807.
+[30]	 M. J. Summers, D. J. Phillips, M. I. Gibson, Chem. Commun. 2013, 
+49, 4223.
+[31]	 X. Fu, Y. Ma, Y. Shen, W. Fu, Z. Li, Biomacromolecules 2014, 15, 1055.
+[32]	 Y. Ma, X. Fu, Y. Shen, W. Fu, Z. Li, Macromolecules 2014, 47, 4684.
+[33]	 P. Wei, T. R. Cook, X. Yan, F. Huang, P. J. Stang, J. Am. Chem. Soc. 
+2014, 136, 15497.
+[34]	 X. Fu, Y. Ma, J. Sun, Z. Li, Chin. J. Polym. Sci. 2016, 34, 1436.
+[35]	 K. Wang, S. Chen, W. Zhang, Macromolecules 2017, 50, 4686.
+[36]	 L. P. Yang, H. Liu, S. B. Lu, F. Jia, W. Jiang, Org. Lett. 2017, 19, 1212.
+[37]	 M.  Li, Z.  Zheng, L.  Sun, Y.  Ling, S.  Luan, H.  Tang, Eur. Polym. J. 
+2018, 109, 523.
+[38]	 H. Qin, X. Chen, D. Luo, B. Wang, Q. Tan, H. Liang, J. Lu, J. Huang, 
+Macromol. Rapid Commun. 2019, 40, 1900342.
+[39]	 A.  Napoli, N.  Tirelli, G.  Kilcher, A.  Hubbell, Macromolecules 2001, 
+34, 8913.
+[40]	 B. P. Bandgar, N. S. Joshi, V. T. Kamble, Tetrahedron Lett. 2006, 47, 
+4775.
+[41]	 C. D. Vo, C. J. Cadman, R. Donno, J. A. Goos, N. Tirelli, Macromol. 
+Rapid Commun. 2013, 34, 156.
+[42]	 G. Kilcher, L. Wang, N. Tirelli, J. Polym. Sci., Part A: Polym. Chem. 
+2008, 46, 2233.
+[43]	 L. Wang, G. Kilcher, N. Tirelli, Macromol. Chem. Phys. 2009, 210, 447.
+[44]	 S. Furyk, Y. Zhang, D. Ortiz-Acosta, P. S. Cremer, D. E. Bergbreiter, 
+J. Polym. Sci., Part A: Polym. Chem. 2006, 44, 1492.
+[45]	 S. Zhang, C. Chen, Z. Li, Chin. J. Polym. Sci. 2013, 31, 201.
+[46]	 L. Song, B. Zhang, E. Jin, C. Xiao, G. Li, X. Chen, Eur. Polym. J. 2018, 
+101, 183.
+[47]	 N. Badi, J. F. Lutz, J. Controlled Release 2009, 140, 224.
+[48]	 D.  Jeanmaire, J.  Laliturai, A.  Almalik, P.  Carampin, d. A.  Richard, 
+E.  Lallana, R.  Evans, R. E. P.  Winpenny, N.  Tirelli, Polym. Chem. 
+2014, 5, 1393.
+[49]	 G. L.  Salvagno, F.  Sanchis-Gomar, A.  Picanza, G.  Lippi, Crit. Rev. 
+Clin. Lab. Sci. 2015, 52, 86.
+[50]	 A. V. Buys, M. J. Van Rooy, P. Soma, D. Van Papendorp, B. Lipinski, 
+E. Pretorius, Cardiovasc. Diabetol. 2013, 12, 25.
+[51]	 T. Gordon-Smith, Medicine 2009, 37, 119.
+[52]	 J. S.  Raval, J.  Fontes, U.  Banerjee, M. H.  Yazer, E.  Mank, 
+A. F. Palmer, Transfus. Med. 2013, 23, 87.
+[53]	 H.  Wang, X.  Xu, R.  Chen, J.  Zhao, L.  Cui, G.  Sheng, Q.  Shi, 
+S. C. Wong, J. Yin, ACS Appl. Mater. Interfaces 2017, 9, 38313.
+[54]	 Q. Shi, X. Xu, Q. Fan, J. Hou, W. Ye, J. Yin, J. Mater. Chem. B 2015, 
+3, 2119.
+Macromol. Rapid Commun. 2020, 2000206

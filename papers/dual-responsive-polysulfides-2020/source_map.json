@@ -1,0 +1,762 @@
+{
+  "paper": {
+    "title": "Thermal and Reactive Oxygen Species Dual-Responsive OEGylated Polysulfides with Oxidation-Tunable Lower Critical Solution Temperatures",
+    "venue": "Macromolecular Rapid Communications (Wiley), 2020, 2000206",
+    "source_type": "pdf",
+    "language": "en",
+    "source_path": "C:\\Users\\15363\\Desktop\\高分子研究\\papers\\官网下载\\10_Dual_Responsive_Polysulfides_2020.pdf"
+  },
+  "blocks": [
+    {
+      "id": "S001",
+      "page": 1,
+      "type": "paragraph",
+      "order": 1,
+      "original_text": "In this work, two monomethoxy oligo(ethylene glycol) (OEG)-substituted episulfides are prepared and a series of polysulfides are synthesized with subsequent ring-opening polymerization. The OEGylated polysulfides exhibit thermal and reactive oxygen species (ROS) dual-responsive behavior. Their lower critical solution temperatures (LCSTs) are close to human body temperature and depend on the degree of polymerization and OEG length. Notably, the LCST of the polysulfide increases linearly with the oxidation degree by H₂O₂, showing a highly tunable change regulated by the ratio between hydrophobic sulfide and hydrophilic sulfoxide/sulfone in the backbone. Further, the OEGylated polysulfide can act as a ROS scavenger to protect red blood cells (RBCs) from oxidative damage in an RBCs aging model in vitro. This work paves a facile way to synthesize LCST-tunable polysulfides, which hold great promise in biological applications.",
+      "translation": "在本工作中，我们制备了两种单甲氧基低聚乙二醇（OEG）取代的环硫化物（episulfide），并通过随后的开环聚合合成了一系列聚硫醚。这些 OEG 化的聚硫醚表现出温度和活性氧（ROS）双响应行为。其低临界溶解温度（LCST）接近人体体温，并取决于聚合度和 OEG 链长。值得注意的是，该聚硫醚的 LCST 随 H₂O₂ 氧化程度的升高而线性增加，展现出由主链中疏水性硫醚与亲水性亚砜/砜之间的比例所调控的高度可调变化。此外，OEG 化的聚硫醚可作为 ROS 清除剂，在体外红细胞（RBCs）老化模型中保护红细胞免受氧化损伤。本工作为合成 LCST 可调的聚硫醚提供了一条简便途径，该类材料在生物应用中具有广阔前景。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S002",
+      "page": 1,
+      "type": "paragraph",
+      "order": 2,
+      "original_text": "Multistimuli responsive polymers have gained growing attention in recent years because of the variation in property control and the multifaceted talent for sophisticated applications.[1,2] However, most of them are copolymers consisting of more than two monomer units, involving complex synthesis, inaccurate distribution of the responsive units in polymer chain and compromised responsiveness.[3,4] Combination of several functional moieties into one monomer to produce multistimuli homopolymers is highly desired.",
+      "translation": "近年来，多刺激响应性聚合物因其性能调控的多样性以及在复杂应用中的多功能特性而受到越来越多的关注。[1,2] 然而，其中大多数是由两种以上单体单元组成的共聚物，这涉及复杂的合成、响应单元在聚合物链中分布不精确以及响应性受损等问题。[3,4] 将多种功能基元组合到同一单体中以制备多刺激响应性均聚物，是亟待实现的目标。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S003",
+      "page": 1,
+      "type": "paragraph",
+      "order": 3,
+      "original_text": "Reactive oxygen species (ROS) and temperature are two specific stimuli in biological systems, and thermally associating materials with oxidation responsive capability is attractive.[5–8] ROS play an essential role in cellular proliferation, host defense of pathogen invasion, and modulate a number of signaling pathways.[9,10] However, the overproduction of ROS causes various biological damage, such as oxidation and degradation of nucleic acids, lipids, and proteins.[11] Poly(propylene sulfide) (PPS) is a widely used ROS-responsive polymer due to its simple synthetic and processing techniques.[12] The hydrophobic PPS is readily oxidized into hydrophilic poly(sulfoxides and sulfones) by various ROS such as superoxide, hypochlorite, hydroxyl radical, and hydrogen peroxide.[13] A variety of PPS-based micelles, nanoparticles, microspheres, polymersomes, and hydrogels have been prepared for on-demand drug delivery and antioxidation treatment.[5,10,14–16] In addition, the inherent redox activity of sulfur (II) enable PPS as a promising ROS scavenger.[17] For example, Rajkovic et al. proved ROS-scavenged ability of PEGylated PPS nanoparticles for ischemic stroke treatment both in vivo and in vitro.[18] Although PPS is a promising candidate for ROS-responsive polymer to treat ROS-related diseases, side-chain modification for PPS is highly needed to further integrate the function and widen its application.[19,20]",
+      "translation": "活性氧（ROS）和温度是生物体系中两种特定的刺激，兼具温度缔合行为与氧化响应能力的材料颇具吸引力。[5–8] ROS 在细胞增殖、宿主抵御病原体入侵等方面发挥重要作用，并调节多种信号通路。[9,10] 然而，ROS 的过度产生会造成多种生物学损伤，例如核酸、脂质和蛋白质的氧化与降解。[11] 聚（丙烯硫醚）（PPS）因其合成与加工工艺简单，是一种被广泛使用的 ROS 响应性聚合物。[12] 疏水性的 PPS 可被超氧阴离子、次氯酸盐、羟基自由基、过氧化氢等多种 ROS 轻易氧化为亲水性的聚（亚砜和砜）。[13] 目前已制备出多种基于 PPS 的胶束、纳米颗粒、微球、聚合物囊泡和水凝胶，用于按需药物递送和抗氧化处理。[5,10,14–16] 此外，硫（II）固有的氧化还原活性使 PPS 成为一种有前景的 ROS 清除剂。[17] 例如，Rajkovic 等人证明，PEG 化的 PPS 纳米颗粒在体内和体外均具有清除 ROS 的能力，可用于缺血性卒中治疗。[18] 尽管 PPS 是治疗 ROS 相关疾病的理想 ROS 响应性聚合物候选材料，但仍亟需对 PPS 进行侧链修饰，以进一步整合其功能并拓宽其应用。[19,20]",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S004",
+      "page": 1,
+      "type": "paragraph",
+      "order": 4,
+      "original_text": "Temperature-responsive polymers are extensively explored in modern medicine.[21] They can undergo a temperature induced reversible phase transition from soluble state to insoluble state.[22] Up to now, various thermoresponsive polymers such as poly[oligo(ethylene glycol) (meth)acrylate]s (POEGMAs) and poly(N-isopropylacrylamide) (PNIPAM) are used to construct smart drug delivery system, thermoresponsive hydrogels, smart surfaces, etc.[5,23,24] OEG moiety attaching to hydrophobic polymer back bone is reported to be a convenient way to build temperature-sensitive polymers.[22] The hydrogen bonds between OEG moieties and water molecules make the polymer soluble under their lower critical solution temperature (LCST) in water while the hydrophobic interactions of backbone lead",
+      "translation": "温度响应性聚合物在现代医学中受到广泛探索。[21] 它们能够在可溶态与不可溶态之间发生温度诱导的可逆相变。[22] 迄今为止，聚[低聚（乙二醇）（甲基）丙烯酸酯]（POEGMAs）和聚（N-异丙基丙烯酰胺）（PNIPAM）等多种热响应聚合物已被用于构建智能药物递送系统、热响应水凝胶、智能表面等。[5,23,24] 据报道，将 OEG 基元连接到疏水性聚合物主链上，是构建温度敏感聚合物的便捷途径。[22] OEG 基元与水分子之间的氢键使聚合物在其水溶液低临界溶解温度（LCST）以下可溶，而主链的疏水相互作用则导致",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S005",
+      "page": 2,
+      "type": "paragraph",
+      "order": 5,
+      "original_text": "to aggregation of the polymer chains with increasing temperature.[25–27] Besides, PEG-like polymers possess high biocompatibility and solubility in physiological media.[25,28] As a result, combining OEG moieties as thermoresponsive component with other responsive unit to fabricate dual or multiresponsive polymers is a hot topic.[22,29–38] In spite of the large amount of thermoresponsive block and random copolymers currently available, the synthesis of homopolymers with OEG side chains to precisely modulate LCST remains a challenge.[35] Furthermore, LCST modulation by varying the polymer backbone chemistry but not that of end or side groups is still to be explored.[29–31]",
+      "translation": "随着温度升高，聚合物链发生聚集。[25–27] 此外，类 PEG 聚合物具有高生物相容性，且在生理介质中具有良好溶解性。[25,28] 因此，将 OEG 基元作为热响应组分与其他响应单元结合，以制备双重或多重响应聚合物，是一个研究热点。[22,29–38] 尽管目前已有大量热响应的嵌段共聚物和无规共聚物，但合成带 OEG 侧链、可精确调控 LCST 的均聚物仍是一大挑战。[35] 此外，通过改变聚合物主链化学结构（而非端基或侧基）来调控 LCST 仍有待探索。[29–31]",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S006",
+      "page": 2,
+      "type": "paragraph",
+      "order": 6,
+      "original_text": "Herein, we take the advantages of OEG moieties and PPS backbone to build the dual-responsive homopolymer (Scheme 1). The OEGylation endowed thermoresponsive behavior and the inherent ROS responsiveness of these polysulfides are demonstrated. The ROS-induced LCST change is investigated in detail and the antioxidative activity is evaluated.",
+      "translation": "在此，我们利用 OEG 基元和 PPS 主链的优势构建了双响应均聚物（Scheme 1）。我们证明了 OEG 化赋予这些聚硫醚热响应行为，以及其固有的 ROS 响应性。文中详细研究了 ROS 诱导的 LCST 变化，并评估了其抗氧化活性。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "C001",
+      "page": 2,
+      "type": "caption",
+      "order": 7,
+      "original_text": "Scheme 1. A,B) Synthetic route of the dual-responsive polymers and the responsive mechanism. Reagents and conditions: i) 2-(2-Methoxyethoxy)ethanol or 2-(2-(2-methoxyethoxy)ethoxy)ethanol, 0–25 °C, NaOH, 48 h. ii) Ammonium thiocyanate, cyanuric chloride, iPrOH, 0–25 °C, 2.5 h. iii) Benzyl mercaptan was deprotonated by sodium methoxide to form thiolate initiator, THF, Ar₂, 10 min. iv) Polymerization in THF, Ar₂, 60 min. v) Terminated with ethyl bromoacetate, Ar₂, overnight.",
+      "translation": "Scheme 1. A、B) 双响应聚合物的合成路线及响应机理。试剂与条件：i) 2-(2-甲氧基乙氧基)乙醇或 2-(2-(2-甲氧基乙氧基)乙氧基)乙醇，0–25 °C，NaOH，48 h。ii) 硫氰酸铵、三聚氯氰、异丙醇，0–25 °C，2.5 h。iii) 苄基硫醇被甲醇钠去质子化形成硫醇盐引发剂，THF，Ar₂，10 min。iv) 在 THF 中聚合，Ar₂，60 min。v) 用溴乙酸乙酯终止，Ar₂，过夜。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S007",
+      "page": 2,
+      "type": "paragraph",
+      "order": 8,
+      "original_text": "To fabricate OEG functionalized polysulfides, anionic ring opening living polymerization of episulfides is employed.[39] As the LCST depend on the number of EG units in side chains of the OEG functioned polymers,[26] two episulfides with different EG length are designed. The episulfide monomers are synthesized from the corresponding epoxides 2-((2-(2-methoxyethoxy)ethoxy)methyl)oxirane (ME2MO) and 2-((2-(2-(2-methoxyethoxy)ethoxy)ethoxy)methyl)oxirane (ME3MO). The epoxides react with ammonium thiocyanate in the presence of cyanuric chloride as catalyst,[40] and isopropanol is added as solvent to slow down the reaction, forming the monomer 2-((2-(2-methoxyethoxy)ethoxy)methyl)thiirane (ME2MT) and 2-((2-(2-(2-methoxyethoxy)ethoxy)ethoxy)methyl)thiirane (ME3MT) with about 50% yield. The epoxides and episulfides are fully analyzed by ¹H NMR, ¹³C NMR, and electrospray ionization mass spectrometry (ESI-MS) (Figures S1–S4, Supporting Information), confirming the successful preparation of the monomer. Next, polymerization is performed with benzyl thiolate as initiator in degassed tetrahydrofuran, then terminated by ethyl bromoacetate. Thanks to the fast and living character of the anion ring-opening polymerization of episulfides, the degree of polymerization (DP) can be tailored precisely. Four polymers P1, P2, P3, and P4 are synthesized and characterized by ¹H NMR and Fourier transform infrared (FTIR) (Figures S5–S9, Supporting Information), with varying DP and the number of EG units. As shown in Table 1, Mn,NMR determined by comparing the aryl signal and the signal of polysulfide backbone of polymers from the ¹H NMR spectrum is in good agreement with that obtained by gel permeation chromatography (GPC) measurement. All the resulting polymers show narrow molecular-weight distributions ranging from 1.09 to 1.13 (Figure S10, Supporting Information), indicating a controlled polymerization of episulfides. Slight bimodal distributions of the GPC profile of P3 appears, similar to other's reports of episulfides polymerization.[19,41] In episulfide polymerization, the active thiolate species are sensitive to oxidants and thus readily form disulfides.[38,42] Although the polymerizations are carefully conducted under inert atmosphere, small amounts of oxygen are inevitably introduced during sequential addition of compounds via syringe-through-septum. In addition, the disulfides may be present already in mercaptan initiator. It has been shown that",
+      "translation": "为制备 OEG 功能化的聚硫醚，我们采用了环硫化物的阴离子活性开环聚合。[39] 由于 OEG 功能化聚合物的 LCST 取决于侧链中 EG 单元的数量，[26] 我们设计了两种不同 EG 链长的环硫化物。环硫化物单体由相应的环氧化物 2-((2-(2-甲氧基乙氧基)乙氧基)甲基)环氧乙烷（ME2MO）和 2-((2-(2-(2-甲氧基乙氧基)乙氧基)乙氧基)甲基)环氧乙烷（ME3MO）合成。这些环氧化物在三聚氯氰（cyanuric chloride）作催化剂的存在下与硫氰酸铵反应，[40] 并加入异丙醇作溶剂以减缓反应速率，生成单体 2-((2-(2-甲氧基乙氧基)乙氧基)甲基)硫杂环丙烷（ME2MT）和 2-((2-(2-(2-甲氧基乙氧基)乙氧基)乙氧基)甲基)硫杂环丙烷（ME3MT），产率约 50%。通过 ¹H NMR、¹³C NMR 和电喷雾电离质谱（ESI-MS）对环氧化物和环硫化物进行了充分表征（Supporting Information，图 S1–S4），确认单体成功制备。随后，以苄硫醇盐为引发剂，在脱气的四氢呋喃中进行聚合，并用溴乙酸乙酯终止。得益于环硫化物阴离子开环聚合快速且具有活性的特点，聚合度（DP）可以精确调控。我们合成了四种聚合物 P1、P2、P3 和 P4，其 DP 和 EG 单元数目各不相同，并通过 ¹H NMR 和傅里叶变换红外光谱（FTIR）进行了表征（Supporting Information，图 S5–S9）。如表 1 所示，通过比较 ¹H NMR 谱中芳基信号与聚硫醚主链信号测得的 Mn,NMR，与凝胶渗透色谱（GPC）测定结果吻合良好。所有聚合物的分子量分布都很窄，分散度在 1.09 至 1.13 之间（Supporting Information，图 S10），表明环硫化物聚合是可控的。P3 的 GPC 曲线出现轻微双峰分布，与其他研究者报道的环硫化物聚合结果类似。[19,41] 在环硫化物聚合中，活性硫醇盐物种对氧化剂敏感，容易形成二硫键。[38,42] 尽管聚合在惰性气氛下谨慎进行，但在通过隔膜注射器依次添加化合物的过程中仍不可避免地引入少量氧气。此外，巯基引发剂中可能已存在二硫化物。已有研究表明",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "C002",
+      "page": 3,
+      "type": "caption",
+      "order": 9,
+      "original_text": "Table 1. Molecule weight and LCSTs data of polysulfides.",
+      "translation": "表 1. 聚硫醚的分子量与 LCST 数据。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [
+        "T001"
+      ],
+      "insert_after": "S007"
+    },
+    {
+      "id": "T001",
+      "page": 3,
+      "type": "table",
+      "order": 10,
+      "original_text": "Polymers | Monomer | M/I | DP | Mn,NMR [Da] | Mn,GPC [Da] | Dispersity | LCST_H [C] | LCST_P [C]",
+      "translation": "表 1. 聚硫醚的分子量与 LCST 数据（表头 + 表注见 paper.md）",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [
+        "C002"
+      ],
+      "insert_after": "S007"
+    },
+    {
+      "id": "T001R1",
+      "page": 3,
+      "type": "table_row",
+      "order": 11,
+      "original_text": "P1 | ME2MT | 10 | 9.7 | 2075 | 2209 | 1.10 | 32.1 | 28.2",
+      "translation": "",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [
+        "T001"
+      ],
+      "insert_after": "T001"
+    },
+    {
+      "id": "T001R2",
+      "page": 3,
+      "type": "table_row",
+      "order": 12,
+      "original_text": "P2 | ME2MT | 20 | 20.3 | 4113 | 4182 | 1.09 | 37.0 | 33.1",
+      "translation": "",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [
+        "T001"
+      ],
+      "insert_after": "T001"
+    },
+    {
+      "id": "T001R3",
+      "page": 3,
+      "type": "table_row",
+      "order": 13,
+      "original_text": "P3 | ME2MT | 30 | 30.7 | 6113 | 6103 | 1.10 | 37.7 | 34.3",
+      "translation": "",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [
+        "T001"
+      ],
+      "insert_after": "T001"
+    },
+    {
+      "id": "T001R4",
+      "page": 3,
+      "type": "table_row",
+      "order": 14,
+      "original_text": "P4 | ME3MT | 20 | 18.4 | 4559 | 4328 | 1.13 | 62.6 | 57.3",
+      "translation": "",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [
+        "T001"
+      ],
+      "insert_after": "T001"
+    },
+    {
+      "id": "S008",
+      "page": 3,
+      "type": "paragraph",
+      "order": 15,
+      "original_text": "the use of in situ deprotected thioacetates and of phosphines as bystanders of the polymerization helps reducing these complications out.[43]",
+      "translation": "原位脱保护的硫代乙酸酯以及作为聚合旁观试剂的膦类化合物的使用，有助于消除这些不利因素。[43]\n\n### LCST 行为 / LCST Behavior",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S009",
+      "page": 3,
+      "type": "paragraph",
+      "order": 16,
+      "original_text": "The LCSTs of the polysulfides are measured by monitoring the optical transmittance of the polymer aqueous solution, at 550 nm, upon heating the aqueous solution. The temperature at which the optical transmittance decreases 50% is defined as the LCST. In all cases, the transmittance of the solutions decreases sharply upon heating, indicating an expected thermal-induced phase transition (Figure 1A). For the polysulfides with same OEG length (P1, P2, and P3), the cloud point temperature (CP) increases with molecular weight from 32.1, 37.0 to 37.7 °C (Table 1, LCSTH). This can be presumably explained by the reduction of hydrophilicity in the presence of hydrophobic benzyl group. LCST of the polymer with lower molecular weight is influenced more easily by the end group than that with higher molecular weight.[30,44] As the DP decreases, PME2MT tends to be hydrophobic due to the hydrophobic benzyl end group, resulting in the LCST shifts to low temperature. In general, longer OEG side chains increase the polymer solubility in water as well as its CP, as shown by the distinctly high CP of P4 (62.6 °C, 2 mg mL⁻¹ in deionized water).[22,45] Figure 1B shows that the LCSTs of the polysulfides are dependent on concentration, LCSTs increase upon dilution because intermolecular association becomes increasingly difficult at lower concentration.[46] A reversible phase transition is observed in heating–cooling cycle test, and the CP of P3 determined from the cooling ramp is about 5 °C lower than that",
+      "translation": "通过在加热聚合物水溶液的过程中监测其在 550 nm 处的光学透过率，测量聚硫醚的 LCST。将光学透过率下降 50% 时的温度定义为 LCST。在所有情况下，溶液透过率在加热时均急剧下降，表明发生了预期的热诱导相变（Figure 1A）。对于具有相同 OEG 链长的聚硫醚（P1、P2 和 P3），浊点温度（CP）随分子量增加而从 32.1、37.0 升至 37.7 °C（Table 1，LCSTH）。这大概可以解释为疏水性苄基的存在降低了亲水性。分子量较低的聚合物，其 LCST 比分子量较高的聚合物更容易受端基影响。[30,44] 随着 DP 降低，PME2MT 因疏水性苄基端基而趋向疏水，导致 LCST 向低温偏移。一般来说，较长的 OEG 侧链会提高聚合物在水中的溶解度及其 CP，如 P4 明显偏高的 CP 所示（去离子水中 62.6 °C，2 mg mL⁻¹）。[22,45] Figure 1B 显示聚硫醚的 LCST 依赖于浓度，稀释时 LCST 升高，这是因为在较低浓度下分子间缔合越来越困难。[46] 在加热-冷却循环测试中观察到可逆相变，P3 在冷却过程中测得的 CP 比加热过程中的约低 5 °C",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "C003",
+      "page": 3,
+      "type": "caption",
+      "order": 17,
+      "original_text": "Figure 1. Thermoresponsive behavior of the polysulfides. A,C) Plots of transmittance as a function of temperature for P1–P4 in deionized water and PBS solution at the concentrations of 2.0 mg mL⁻¹. B) Temperature-dependent transmittance of P3 solution in deionized water at different concentrations. D) LCSTs of P3 and P4 with different concentrations in deionized water or PBS solution.",
+      "translation": "图 1. 聚硫醚的热响应行为。A、C) P1–P4 在去离子水和 PBS 溶液中（浓度 2.0 mg mL⁻¹）透过率随温度变化的曲线。B) P3 溶液在去离子水中不同浓度下的随温度变化的透过率。D) P3 和 P4 在不同浓度下于去离子水或 PBS 溶液中的 LCST。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S010",
+      "page": 4,
+      "type": "paragraph",
+      "order": 18,
+      "original_text": "from the heating ramp (Figures S11 and S12, Supporting Information). The hysteresis is probably attributed to the energy barriers in the rehydration of the collapsed OEG units.[34] For bioapplication, the temperature-dependent transmittance of these polysulfides in phosphate buffer solution (PBS, pH 7.4) is tested. The transmittance profiles show similar trend comparing with their deionized water solution (Figure 1C,D), but the LCSTs in PBS (LCSTP) are roughly 3–5 °C lower than that of in deionized water (LCSPH). It can be attributed to the salting-out effect, the partial dehydration of the polysulfides in the presence of phosphate results in a decrease of LCST.[47]",
+      "translation": "（Supporting Information，图 S11 和 S12）。这种滞后现象可能归因于塌缩的 OEG 单元再水合过程中的能垒。[34] 出于生物应用考虑，还测试了这些聚硫醚在磷酸盐缓冲溶液（PBS，pH 7.4）中随温度变化的透过率。其透过率曲线与去离子水溶液中的趋势相似（Figure 1C,D），但 PBS 中的 LCST（LCSTP）比去离子水中的（LCSPH）约低 3–5 °C。这可以归因于盐析效应，即在磷酸盐存在下聚硫醚发生部分脱水，导致 LCST 降低。[47]\n\n> **译注：** 正文中 \"LCSPH\" 与表注中的 \"LCSTH\"（去离子水中的 LCST）所指相同，疑为作者笔误，译文保留原文写法。\n\n### 氧化响应 / Oxidation Responsiveness",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S011",
+      "page": 4,
+      "type": "paragraph",
+      "order": 19,
+      "original_text": "To verify the oxidation sensitivity of the polysulfides, 2 mg mL⁻¹ of P1–P3 in PBS is added in the cuvette and incubated for 8 min at 37.5 °C (above LCSTs) to induce full phase transition. H₂O₂ is added in quickly and the turbidity is monitored immediately. As shown in Figure 2A, after a certain time of oxidation, all the turbid solutions become transparent gradually. When thioethers are oxidized to sulfoxides or sulfones by H₂O₂, the collapsed polymer chains will be redissolved due to the enhanced solubility at 37.5 °C. Higher concentration of H₂O₂ induces faster transmittance change of P3 solution (Figure 2A). When oxidized by 2% H₂O₂, the P1 solution becomes clear fast, and P3 seems more stable against oxidation by H₂O₂ than the other two. To get insight into this phenomenon, the dynamic light scattering (DLS) profiles of the P1–P3 solution at 37.5 °C after 8 min preincubation are recorded, and the results reveal that the particles size of dehydrated P3 is larger than those of P1 and P2 (Figure S13, Supporting Information). The bigger size possesses lower surface/volume ratio which allows a slower equilibration of the H₂O₂ concentration in the collapsed polymers, thus may result in the stable turbid duration of P3 in the presence of H₂O₂.[48]",
+      "translation": "为验证聚硫醚的氧化敏感性，将 2 mg mL⁻¹ 的 P1–P3 PBS 溶液加入比色皿中，在 37.5 °C（高于 LCST）下孵育 8 min 以诱导完全相变。随后迅速加入 H₂O₂ 并立即监测浊度。如 Figure 2A 所示，经过一定时间的氧化后，所有浑浊溶液都逐渐变得透明。当硫醚基团被 H₂O₂ 氧化为亚砜或砜时，由于 37.5 °C 下溶解性增强，塌缩的聚合物链将重新溶解。较高的 H₂O₂ 浓度会诱导 P3 溶液更快地发生透过率变化（Figure 2A）。用 2% H₂O₂ 氧化时，P1 溶液迅速变清，而 P3 似乎比其他两种对 H₂O₂ 氧化更稳定。为深入了解这一现象，我们记录了 P1–P3 溶液在 37.5 °C 下预孵育 8 min 后的动态光散射（DLS）曲线，结果表明脱水态 P3 的颗粒尺寸大于 P1 和 P2（Supporting Information，图 S13）。尺寸较大的颗粒具有较低的表面/体积比，使得 H₂O₂ 浓度在塌缩聚合物中达到平衡更慢，因此可能导致 P3 在 H₂O₂ 存在下保持浑浊的时间更稳定。[48]",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "C004",
+      "page": 4,
+      "type": "caption",
+      "order": 20,
+      "original_text": "Figure 2. A) Time-dependent transmittance change of P1–P3 (2.0 mg mL⁻¹ in PBS) in the presence of 1%, 2%, and 3% H₂O₂ at 37 °C. B,C) The transmittance profile of P3 (2.0 mg mL⁻¹ in PBS) after homogeneous oxidation by 0.3% H₂O₂ or 1% H₂O₂ for a certain time. D) LCSTs change of P3 along with time of oxidation by H₂O₂, plotted from (B) and (C).",
+      "translation": "图 2. A) P1–P3（PBS 中 2.0 mg mL⁻¹）在 37 °C、存在 1%、2% 和 3% H₂O₂ 时透过率随时间的变化。B、C) P3（PBS 中 2.0 mg mL⁻¹）经 0.3% H₂O₂ 或 1% H₂O₂ 均相氧化一定时间后的透过率曲线。D) 根据 (B) 和 (C) 绘制的 P3 的 LCST 随 H₂O₂ 氧化时间的变化。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S012",
+      "page": 4,
+      "type": "paragraph",
+      "order": 21,
+      "original_text": "It is reported that oxidation of sulfur (II) elevates the polarity of thioethers group in the thermoresponsive polymer, which can affect the LCSTs.[6,31] To study the LCST change of the polysulfide upon oxidation, 2 mg mL⁻¹ of P3 is homogeneous reacted with 0.3% or 1% H₂O₂ in PBS at 25 °C (below LCST) for a certain time, then the LCST measurement is performed. The results reveal that the LCST increases with the oxidation time at the early stage of oxidation (Figure 2B,C). However, when the polymers are quantitatively oxidized, the thermoresponsive properties have disappeared. Moreover, LCSTs are strongly dependent on the duration of oxidation and on the concentration of H₂O₂ (Figure 2D), demonstrating that the LCSTs of the polysulfide can be modulated accurately via changing the polarity of the backbone.",
+      "translation": "据报道，硫（II）的氧化会提高热响应聚合物中硫醚基团的极性，从而影响其 LCST。[6,31] 为研究聚硫醚氧化时的 LCST 变化，将 2 mg mL⁻¹ 的 P3 在 25 °C（低于 LCST）下于 PBS 中与 0.3% 或 1% 的 H₂O₂ 均相反应一定时间，然后进行 LCST 测量。结果表明，在氧化初期，LCST 随氧化时间的增加而升高（Figure 2B,C）。然而，当聚合物被定量氧化后，其热响应特性已消失。此外，LCST 强烈依赖于氧化持续时间和 H₂O₂ 浓度（Figure 2D），证明可以通过改变主链极性来精确调控聚硫醚的 LCST。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S013",
+      "page": 4,
+      "type": "paragraph",
+      "order": 22,
+      "original_text": "The oxidation behavior of P3 is further investigated by ¹H NMR measurements. Figure 3A shows the time-dependent ¹H NMR spectra of P3 in the presence of 1% H₂O₂ in D₂O containing 10 × 10⁻³ m of PBS. Upon oxidation, the peak at 2.92–3.02 ppm (a′) ascribed to methylene next to sulfur (II) gradually broadens and eventually disappeared, verifying the",
+      "translation": "通过 ¹H NMR 测量进一步研究了 P3 的氧化行为。Figure 3A 显示了 P3 在含 10 × 10⁻³ m PBS 的 D₂O 中、存在 1% H₂O₂ 时的随时间变化的 ¹H NMR 谱。氧化过程中，归属于硫（II）相邻亚甲基的 2.92–3.02 ppm 处峰（a′）逐渐变宽并最终消失，这证实了",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "C005",
+      "page": 5,
+      "type": "caption",
+      "order": 23,
+      "original_text": "Figure 3. A) In situ ¹H NMR spectra of P3 in the presence of 1% H₂O₂ in D₂O (10 × 10⁻³ m PBS) at 25 °C. B) Molecular change of polysulfides after oxidation. C) The remaining sulfur(II) content as functions of time is estimated by plotting the integral change of methylene proton a′ (2.92–3.02 ppm), the peak of aryl group (7.35–7.60 ppm) is set as the reference.",
+      "translation": "图 3. A) P3 在 D₂O（含 10 × 10⁻³ m PBS）中、25 °C 下存在 1% H₂O₂ 时的原位 ¹H NMR 谱。B) 聚硫醚氧化后的分子结构变化。C) 通过绘制亚甲基质子 a′（2.92–3.02 ppm）积分的变化来估算残留硫（II）含量随时间的变化，以芳基峰（7.35–7.60 ppm）作为参照。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "C006",
+      "page": 5,
+      "type": "caption",
+      "order": 24,
+      "original_text": "Figure 4. The antioxidation protection of the P3. A) H₂O₂ scavenging activity of P3, measured by Amplex Red assay. B,C) Hemolysis and mechanical fragility index of the RBCs solution incubated with 0.125 mg mL⁻¹ of PEG or P3 for 2, 4, and 6 d at 10 °C. D) Representative SEM images of the RBCs incubated with or without P3 for 6 d, scale bar = 10 µm.",
+      "translation": "图 4. P3 的抗氧化保护作用。A) 通过 Amplex Red 测定法测量的 P3 的 H₂O₂ 清除活性。B、C) 与 0.125 mg mL⁻¹ PEG 或 P3 在 10 °C 下孵育 2、4 和 6 天后的红细胞溶液的溶血率和机械脆性指数。D) 有无 P3 孵育 6 天的红细胞的代表性 SEM 图像，比例尺 = 10 µm。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S014",
+      "page": 6,
+      "type": "paragraph",
+      "order": 25,
+      "original_text": "oxidation of sulfur atoms. The remained sulfur (II) ratio is then quantitatively estimated by plotting the integral change of a′ (Figure 3B,C). A nearly linear relationship between the sulfur (II) content and oxidation time can be observed, the speed of oxidation by 1% H₂O₂ is about three times faster than that by 0.3% H₂O₂. The uniform decrease of sulfur (II) and increase of high dipole moment sulfoxides or sulfone in the main chain may result in the homogeneous change of the LCST upon oxidation.",
+      "translation": "硫原子发生了氧化。随后通过绘制 a′ 峰积分的变化定量估算残留的硫（II）比例（Figure 3B,C）。可以观察到硫（II）含量与氧化时间之间近似呈线性关系，1% H₂O₂ 的氧化速度约为 0.3% H₂O₂ 的三倍。主链中硫（II）的均匀减少以及高偶极矩的亚砜或砜的均匀增多，可能导致 LCST 随氧化而均匀变化。\n\n### 抗氧化活性与生物相容性 / Antioxidative Activity and Biocompatibility",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S015",
+      "page": 6,
+      "type": "paragraph",
+      "order": 26,
+      "original_text": "Then the antioxidative activity of P3 is tested using a RBCs aging model. RBCs play key roles in transportation of oxygen and blood-based detection.[49–51] Normally, RBCs have a complex antioxidant system to neutralize ROS and minimize oxidative damage. However, the loss of erythrocyte antioxidant activity occurs during RBCs storage, and the accumulation of ROS in preserved RBCs leads to pathological changes including increased hemolysis, irreversible shape changes, membrane vesiculation, etc.[52] Several studies have verified that antioxidants such as ascorbic acid and tocopheryl can scavenge the excessive ROS and minimize RBCs oxidative injury.[52–54] The H₂O₂-scavenging activity of the synthesized polysulfide is verified using Amplex Red. After incubation with P3 for 2 h, the Amplex Red fluorescence is significantly reduced in a dose-dependent manner compared with PEG control (Figure 4A). Then fresh RBCs suspended in PBS solution are divided into three groups and added with different formulas, followed by incubation at 10 °C for aging. The results show that the hemolysis and mechanical fragility index are significantly reduced by P3 (Figure 4B,C), while PEG has the negligible effect. The alleviative oxidative injury is then demonstrated by the morphology observation of RBCs. After 6 d of storage with P3, RBCs exhibit tendency to maintain regular biconcave disk (Figure 4D), however, RBCs without treatment show more altered shape like acanthocyte. These results indicate that the ROS scavenging polysulfide possesses antioxidation activity with improved membrane elasticity and decreased hemolysis of RBCs. In addition, cytotoxicity of P3 and P4 toward L929 cells is tested, and both of them exhibit negligible cell cytotoxicity up to 0.25 mg mL⁻¹ (Figure S14, Supporting Information), showing a good biocompatibility.",
+      "translation": "随后，利用红细胞老化模型测试了 P3 的抗氧化活性。红细胞在氧气运输和血液检测中发挥关键作用。[49–51] 正常情况下，红细胞具有复杂的抗氧化系统来中和 ROS 并尽量减少氧化损伤。然而，在红细胞储存过程中会发生红细胞抗氧化活性的丧失，而储存红细胞中 ROS 的积累会导致病理性变化，包括溶血增加、不可逆的形状改变、膜囊泡化等。[52] 多项研究已证实，抗坏血酸和生育酚等抗氧化剂可以清除过量 ROS 并尽量减少红细胞的氧化损伤。[52–54] 使用 Amplex Red 验证了所合成聚硫醚的 H₂O₂ 清除活性。与 P3 孵育 2 h 后，与 PEG 对照组相比，Amplex Red 荧光以剂量依赖性方式显著降低（Figure 4A）。随后，将悬浮在 PBS 溶液中的新鲜红细胞分为三组，加入不同配方，并在 10 °C 下孵育进行老化。结果表明，P3 显著降低了溶血率和机械脆性指数（Figure 4B,C），而 PEG 的效果可忽略不计。通过对红细胞形态的观察进一步证明了氧化损伤的缓解。与 P3 储存 6 d 后，红细胞表现出维持规则双凹圆盘形状的趋势（Figure 4D），而未处理的红细胞则表现出更多如棘红细胞（acanthocyte）等改变后的形状。这些结果表明，具有 ROS 清除能力的聚硫醚具有抗氧化活性，可改善红细胞膜弹性并降低溶血。此外，还测试了 P3 和 P4 对 L929 细胞的细胞毒性，两者在 0.25 mg mL⁻¹ 以下的浓度下均表现出可忽略的细胞毒性（Supporting Information，图 S14），显示出良好的生物相容性。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S016",
+      "page": 6,
+      "type": "paragraph",
+      "order": 27,
+      "original_text": "In summary, we developed a novel thermal and ROS dual-responsive polysulfides through controlled ring-opening polymerization of OEGylated episulfides monomer. The polysulfides possessed sharp LCSTs and the LCSTs were finely tunable with the oxidation degree of backbone. Furthermore, the OEGylated polysulfides protected RBCs from oxidative injury with the inherent ROS scavenging ability. These synthesized dual-responsive polysulfides may be promising candidates to construct new intelligent biomaterials.",
+      "translation": "总之，我们通过 OEG 化环硫化物单体的可控开环聚合，开发了一种新型的温度和 ROS 双响应聚硫醚。该聚硫醚具有尖锐的 LCST，且 LCST 可随主链氧化程度精细调节。此外，OEG 化的聚硫醚凭借其固有的 ROS 清除能力保护红细胞免受氧化损伤。这些合成的双响应聚硫醚可能是构建新型智能生物材料的有前景的候选材料。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S017",
+      "page": 6,
+      "type": "paragraph",
+      "order": 28,
+      "original_text": "Supporting Information is available from the Wiley Online Library or from the author.",
+      "translation": "补充信息（Supporting Information）可从 Wiley 在线图书馆或作者处获取。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S018",
+      "page": 6,
+      "type": "paragraph",
+      "order": 29,
+      "original_text": "Acknowledgements. This work was supported by the financial support of the National Key Research and Development Program of China (2016YFC1100402), the National Natural Science Foundation of China (51973222, 21807097), Natural Science Foundation, Science and Technology Development Plan of Jilin Province of China (20180101178JC, 20180201076GX and 20180201075GX), and Open Research Fund of State Key Laboratory of Polymer Physics and Chemistry, CIAC, CAS (2018-26).",
+      "translation": "致谢。本工作得到了国家重点研发计划（2016YFC1100402）、国家自然科学基金（51973222、21807097）、吉林省自然科学基金与科技发展计划（20180101178JC、20180201076GX 和 20180201075GX）以及中国科学院长春应用化学研究所高分子物理与化学国家重点实验室开放研究基金（2018-26）的资助。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S019",
+      "page": 6,
+      "type": "paragraph",
+      "order": 30,
+      "original_text": "Conflict of Interest. The authors declare no conflict of interest.",
+      "translation": "利益冲突。作者声明不存在利益冲突。",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    },
+    {
+      "id": "S020",
+      "page": 6,
+      "type": "paragraph",
+      "order": 31,
+      "original_text": "Keywords: antioxidation, polysulfides, reactive oxygen species, ring-opening polymerization, stimuli-responsive polymers",
+      "translation": "关键词：抗氧化、聚硫醚、活性氧、开环聚合、刺激响应性聚合物",
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "confidence": "high",
+      "refs": [],
+      "insert_after": null
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "S001",
+        "S002",
+        "S003",
+        "S004"
+      ]
+    },
+    {
+      "page": 2,
+      "block_ids": [
+        "S005",
+        "S006",
+        "C001",
+        "S007"
+      ]
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "C002",
+        "T001",
+        "T001R1",
+        "T001R2",
+        "T001R3",
+        "T001R4",
+        "S008",
+        "S009",
+        "C003"
+      ]
+    },
+    {
+      "page": 4,
+      "block_ids": [
+        "S010",
+        "S011",
+        "C004",
+        "S012",
+        "S013"
+      ]
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "C005",
+        "C006"
+      ]
+    },
+    {
+      "page": 6,
+      "block_ids": [
+        "S014",
+        "S015",
+        "S016",
+        "S017",
+        "S018",
+        "S019",
+        "S020"
+      ]
+    },
+    {
+      "page": 7,
+      "block_ids": []
+    }
+  ],
+  "figures": [
+    {
+      "id": "F005",
+      "page": 2,
+      "caption_id": "C001",
+      "image_path": "assets/scheme1.png",
+      "placement_hint": "near_first_mention",
+      "placed_after": "S006",
+      "alt_text": "Scheme 1. 双响应聚合物的合成路线与响应机理"
+    },
+    {
+      "id": "F001",
+      "page": 3,
+      "caption_id": "C003",
+      "image_path": "assets/fig1.png",
+      "placement_hint": "near_first_mention",
+      "placed_after": "S009",
+      "alt_text": "Fig. 1. 聚硫醚的热响应行为"
+    },
+    {
+      "id": "F002",
+      "page": 4,
+      "caption_id": "C004",
+      "image_path": "assets/fig2.png",
+      "placement_hint": "near_first_mention",
+      "placed_after": "S011",
+      "alt_text": "Fig. 2. 聚硫醚的氧化响应：浊度与 LCST 变化"
+    },
+    {
+      "id": "F003",
+      "page": 5,
+      "caption_id": "C005",
+      "image_path": "assets/fig3.png",
+      "placement_hint": "near_first_mention",
+      "placed_after": "S013",
+      "alt_text": "Fig. 3. 氧化过程的原位 ¹H NMR 研究"
+    },
+    {
+      "id": "F004",
+      "page": 5,
+      "caption_id": "C006",
+      "image_path": "assets/fig4.png",
+      "placement_hint": "near_first_mention",
+      "placed_after": "S015",
+      "alt_text": "Fig. 4. P3 对红细胞的抗氧化保护"
+    }
+  ],
+  "equations": [],
+  "glossary": [
+    {
+      "term": "LCST",
+      "translation": "低临界溶解温度",
+      "note": "lower critical solution temperature；LCST_H/LCST_P 分别为水中/PBS 中测得"
+    },
+    {
+      "term": "OEG",
+      "translation": "低聚乙二醇",
+      "note": "oligo(ethylene glycol)；OEGylated = OEG 化的"
+    },
+    {
+      "term": "polysulfide",
+      "translation": "聚硫醚",
+      "note": "主链含硫醚键；区别于无机多硫化物"
+    },
+    {
+      "term": "PPS",
+      "translation": "聚（丙烯硫醚）",
+      "note": "poly(propylene sulfide) 的缩写"
+    },
+    {
+      "term": "ROS",
+      "translation": "活性氧",
+      "note": "reactive oxygen species"
+    },
+    {
+      "term": "H2O2",
+      "translation": "过氧化氢",
+      "note": "paper.md 中写作 H₂O₂"
+    },
+    {
+      "term": "episulfide / thiirane",
+      "translation": "环硫化物 / 硫杂环丙烷",
+      "note": "三员环含硫单体"
+    },
+    {
+      "term": "sulfide / sulfoxide / sulfone",
+      "translation": "硫醚 / 亚砜 / 砜",
+      "note": "氧化程度递进"
+    },
+    {
+      "term": "ring-opening polymerization",
+      "translation": "开环聚合",
+      "note": "阴离子活性开环聚合"
+    },
+    {
+      "term": "DP",
+      "translation": "聚合度",
+      "note": "degree of polymerization"
+    },
+    {
+      "term": "cloud point (CP)",
+      "translation": "浊点",
+      "note": "本文以透过率降 50% 定义 LCST"
+    },
+    {
+      "term": "RBCs",
+      "translation": "红细胞",
+      "note": "red blood cells"
+    },
+    {
+      "term": "hemolysis",
+      "translation": "溶血（率）",
+      "note": ""
+    },
+    {
+      "term": "salting-out effect",
+      "translation": "盐析效应",
+      "note": "PBS 中 LCST 降低的原因"
+    },
+    {
+      "term": "ROS scavenger",
+      "translation": "活性氧清除剂",
+      "note": ""
+    },
+    {
+      "term": "Amplex Red assay",
+      "translation": "Amplex Red 测定法",
+      "note": "荧光探针测 H2O2/过氧化物酶活性"
+    },
+    {
+      "term": "DLS",
+      "translation": "动态光散射",
+      "note": "dynamic light scattering"
+    },
+    {
+      "term": "GPC",
+      "translation": "凝胶渗透色谱",
+      "note": "gel permeation chromatography"
+    },
+    {
+      "term": "L929 cells",
+      "translation": "L929 细胞",
+      "note": "小鼠成纤维细胞系"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "1": {
+    "file": "fig1.png",
+    "page": 15,
+    "bbox": [
+      48,
+      48,
+      547,
+      353
+    ],
+    "method": "images"
+  },
+  "2": {
+    "file": "fig2.png",
+    "page": 15,
+    "bbox": [
+      48,
+      396,
+      547,
+      731
+    ],
+    "method": "images"
+  },
+  "3": {
+    "file": "fig3.png",
+    "page": 16,
+    "bbox": [
+      48,
+      48,
+      547,
+      397
+    ],
+    "method": "images"
+  },
+  "4": {
+    "file": "fig4.png",
+    "page": 17,
+    "bbox": [
+      48,
+      48,
+      547,
+      433
+    ],
+    "method": "images"
+  },
+  "5": {
+    "file": "fig5.png",
+    "page": 18,
+    "bbox": [
+      48,
+      48,
+      547,
+      457
+    ],
+    "method": "images"
+  },
+  "6": {
+    "file": "fig6.png",
+    "page": 19,
+    "bbox": [
+      48,
+      48,
+      547,
+      286
+    ],
+    "method": "images"
+  },
+  "7": {
+    "file": "fig7.png",
+    "page": 19,
+    "bbox": [
+      48,
+      330,
+      547,
+      684
+    ],
+    "method": "images"
+  },
+  "8": {
+    "file": "fig8.png",
+    "page": 20,
+    "bbox": [
+      48,
+      48,
+      547,
+      403
+    ],
+    "method": "images"
+  }
+}

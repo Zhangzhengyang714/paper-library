@@ -1,0 +1,79 @@
+{
+  "1": {
+    "file": "fig1.png",
+    "page": 3,
+    "bbox": [
+      93,
+      517,
+      503,
+      712
+    ],
+    "method": "images"
+  },
+  "2": {
+    "file": "fig2.png",
+    "page": 4,
+    "bbox": [
+      46,
+      73,
+      468,
+      271
+    ],
+    "method": "vector"
+  },
+  "3": {
+    "file": "fig3.png",
+    "page": 4,
+    "bbox": [
+      48,
+      73,
+      549,
+      420
+    ],
+    "method": "images"
+  },
+  "4": {
+    "file": "fig4.png",
+    "page": 5,
+    "bbox": [
+      65,
+      73,
+      530,
+      314
+    ],
+    "method": "images"
+  },
+  "5": {
+    "file": "fig5.png",
+    "page": 5,
+    "bbox": [
+      64,
+      73,
+      531,
+      612
+    ],
+    "method": "images"
+  },
+  "6": {
+    "file": "fig6.png",
+    "page": 6,
+    "bbox": [
+      46,
+      73,
+      497,
+      442
+    ],
+    "method": "images"
+  },
+  "7": {
+    "file": "fig7.png",
+    "page": 6,
+    "bbox": [
+      48,
+      73,
+      549,
+      698
+    ],
+    "method": "images"
+  }
+}
