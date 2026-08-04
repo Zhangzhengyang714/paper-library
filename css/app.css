@@ -84,7 +84,8 @@ h1.page-title { font-size: 23px; margin: 4px 0 18px; font-weight: 600; }
 .jbadge.up { background: #fce7f3; color: #9d174d; }
 .pc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pc-badges { display: flex; gap: 4px; }
-.pc-actions { display: flex; gap: 8px; margin-top: 4px; }
+.pc-actions { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; align-items: center; }
+.card-folder { padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; background: #fff; max-width: 140px; }
 
 /* ---- 笔记页 ---- */
 .note-card { margin-bottom: 14px; }

@@ -1,4 +1,4 @@
-/* ===== 论文库 ===== */
+/* ===== 论文库（来源筛选 + 文件夹 + 上传删除） ===== */
 window.Papers = {
   render(view, param) {
     const papers = window.PAPERS || [];
@@ -8,6 +8,8 @@ window.Papers = {
     const params = new URLSearchParams(qs);
     const curDir = params.get("dir") || "";
     const curYear = params.get("year") || "";
+    const curFolder = params.get("folder") || "";
+    const folders = window.Lib ? window.Lib.folders() : [];
 
     view.innerHTML = "";
     view.appendChild(window.App.el("h1", { class: "page-title", text: "论文库 · " + papers.length + " 篇" }));
@@ -27,9 +29,23 @@ window.Papers = {
     selYear.appendChild(window.App.el("option", { value: "", text: "全部年份" }));
     for (const y of years) selYear.appendChild(window.App.el("option", { value: String(y), text: String(y) }));
     selYear.value = curYear;
+
+    // 文件夹筛选
+    const selFolder = window.App.el("select");
+    selFolder.appendChild(window.App.el("option", { value: "", text: "全部文件夹" }));
+    selFolder.appendChild(window.App.el("option", { value: "_none", text: "📁 未分类" }));
+    for (const f of folders) selFolder.appendChild(window.App.el("option", { value: f.id, text: "📁 " + f.name }));
+    if (curFolder === "_none") selFolder.value = "_none";
+    else if (curFolder) selFolder.value = curFolder;
+    const btnNew = window.App.el("button", { class: "btn sm", text: "＋ 新建文件夹" });
+    const btnMgr = window.App.el("button", { class: "btn sm", text: "🗂 管理" });
+
     bar.appendChild(selSrc);
     bar.appendChild(selDir);
     bar.appendChild(selYear);
+    bar.appendChild(selFolder);
+    bar.appendChild(btnNew);
+    bar.appendChild(btnMgr);
     view.appendChild(bar);
 
     let filtered = papers;
@@ -39,28 +55,51 @@ window.Papers = {
     if (src === "mine") filtered = filtered.filter(p => p.uploaded);
     else if (src === "pre") filtered = filtered.filter(p => !p.uploaded);
     else if (src) selSrc.value = src;
+    if (curFolder === "_none") filtered = filtered.filter(p => !(window.Lib && window.Lib.folderOf(p.id)));
+    else if (curFolder) filtered = filtered.filter(p => window.Lib && window.Lib.folderOf(p.id) === curFolder);
 
     const grid = window.App.el("div", { class: "paper-grid" });
-    for (const p of filtered) {
-      grid.appendChild(paperCard(p));
-    }
-    if (!filtered.length) {
-      grid.appendChild(window.App.el("p", { class: "sub", text: "没有符合条件的论文。" }));
-    }
+    for (const p of filtered) grid.appendChild(paperCard(p));
+    if (!filtered.length) grid.appendChild(window.App.el("p", { class: "sub", text: "没有符合条件的论文。" }));
     view.appendChild(grid);
 
-    // 筛选联动：更新 hash
-    selSrc.addEventListener("change", () => applyFilter(selSrc.value, selDir.value, selYear.value));
-    selDir.addEventListener("change", () => applyFilter(selSrc.value, selDir.value, selYear.value));
-    selYear.addEventListener("change", () => applyFilter(selSrc.value, selDir.value, selYear.value));
+    // 筛选联动
+    selSrc.addEventListener("change", () => applyFilter(selSrc.value, selDir.value, selYear.value, selFolder.value));
+    selDir.addEventListener("change", () => applyFilter(selSrc.value, selDir.value, selYear.value, selFolder.value));
+    selYear.addEventListener("change", () => applyFilter(selSrc.value, selDir.value, selYear.value, selFolder.value));
+    selFolder.addEventListener("change", () => applyFilter(selSrc.value, selDir.value, selYear.value, selFolder.value));
+
+    // 新建文件夹
+    btnNew.addEventListener("click", () => {
+      const name = prompt("文件夹名称：", "");
+      if (!name || !name.trim()) return;
+      window.Lib.createFolder(name);
+      location.hash = "#/papers";
+    });
+    // 管理文件夹（重命名 / 删除）
+    btnMgr.addEventListener("click", () => {
+      if (!folders.length) { Atoast("还没有文件夹，点「＋ 新建文件夹」创建。"); return; }
+      const opts = folders.map((f, i) => (i + 1) + "）" + f.name).join("\n");
+      const input = prompt("输入要删除的文件夹编号（删除后其中的论文回到「未分类」）：\n" + opts, "");
+      const idx = parseInt(input, 10) - 1;
+      if (idx >= 0 && idx < folders.length) {
+        if (confirm("删除文件夹「" + folders[idx].name + "」？")) {
+          window.Lib.deleteFolder(folders[idx].id);
+          location.hash = "#/papers";
+        }
+      }
+    });
   },
 };
 
-function applyFilter(src, dir, year) {
+function Atoast(m) { if (window.App && window.App.toast) window.App.toast(m); }
+
+function applyFilter(src, dir, year, folder) {
   const parts = [];
   if (src) parts.push("src=" + encodeURIComponent(src));
   if (dir) parts.push("dir=" + encodeURIComponent(dir));
   if (year) parts.push("year=" + year);
+  if (folder) parts.push("folder=" + encodeURIComponent(folder));
   location.hash = "#/papers" + (parts.length ? "?" + parts.join("&") : "");
 }
 
@@ -91,16 +130,48 @@ function paperCard(p) {
   for (const t of (p.tags || []).slice(0, 5)) tags.appendChild(A.el("span", { class: "tag", text: t }));
   card.appendChild(tags);
 
+  // 底部操作：进入精读 / 引用 / 放入文件夹 / 删除（仅上传）
   const foot = A.el("div", { class: "pc-actions" });
   const readBtn = A.el("button", { class: "btn sm primary", text: "进入精读" });
   readBtn.addEventListener("click", (e) => { e.stopPropagation(); location.hash = "#/paper/" + p.id; });
+  foot.appendChild(readBtn);
+
   const citeBtn = A.el("button", { class: "btn sm", text: "📋 引用" });
   citeBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     A.copyText(window.Cite.gbt7714(p)).then(ok => A.toast(ok ? "引用已复制" : "复制失败"));
   });
-  foot.appendChild(readBtn);
   foot.appendChild(citeBtn);
+
+  if (window.Lib) {
+    const fSel = A.el("select", { class: "card-folder", title: "放入文件夹" });
+    fSel.appendChild(A.el("option", { value: "", text: "📁 未分类" }));
+    for (const f of window.Lib.folders()) fSel.appendChild(A.el("option", { value: f.id, text: f.name }));
+    fSel.value = window.Lib.folderOf(p.id);
+    fSel.addEventListener("change", (e) => {
+      e.stopPropagation();
+      window.Lib.setPaperFolder(p.id, fSel.value);
+      A.toast(fSel.value ? "已放入文件夹" : "已移出文件夹");
+    });
+    foot.appendChild(fSel);
+  }
+
+  if (p.uploaded) {
+    const delBtn = A.el("button", { class: "btn sm", text: "🗑 删除" });
+    delBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      if (!confirm("确定删除这篇上传的论文吗？删除后不可恢复。")) return;
+      try {
+        await window.UpStore.removeByReaderId(p.id);
+        const idx = (window.PAPERS || []).findIndex(x => x.id === p.id);
+        if (idx >= 0) window.PAPERS.splice(idx, 1);
+        A.toast("已删除");
+        location.hash = "#/papers";
+      } catch (err) { A.toast("删除失败：" + err.message); }
+    });
+    foot.appendChild(delBtn);
+  }
+
   card.appendChild(foot);
   return card;
 }

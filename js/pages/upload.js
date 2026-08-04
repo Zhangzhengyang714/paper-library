@@ -15,6 +15,12 @@ window.UpStore = (function () {
     async add(item) { await open(); return new Promise((res, rej) => { const tx = db.transaction("uploads", "readwrite"); tx.objectStore("uploads").put(item); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); },
     async all() { await open(); return new Promise((res, rej) => { const rq = db.transaction("uploads").objectStore("uploads").getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => rej(rq.error); }); },
     async del(id) { await open(); return new Promise((res, rej) => { const tx = db.transaction("uploads", "readwrite"); tx.objectStore("uploads").delete(id); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); },
+    // 按已精读论文 id 删除对应上传项
+    async removeByReaderId(rid) {
+      const items = await this.all();
+      const it = items.find(x => x.reader && x.reader.id === rid);
+      if (it) await this.del(it.id);
+    },
   };
 })();
 

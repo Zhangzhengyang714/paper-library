@@ -61,8 +61,7 @@ window.Reader = (function () {
       A.el("button", { class: "btn primary", id: "btn-chat", text: "🤖 AI 答疑" }),
       A.el("button", { class: "btn primary", id: "btn-print", text: "📄 导出 PDF" }),
       A.el("button", { class: "btn", id: "btn-cite", text: "📋 复制引用" }),
-      A.el("button", { class: "btn", id: "btn-bibtex", text: "⬇ BibTeX" }),
-      A.el("button", { class: "btn", id: "btn-ris", text: "⬇ RIS" }),
+      A.el("button", { class: "btn", id: "btn-del", text: "🗑 删除这篇", style: paper.uploaded ? "" : "display:none;" }),
       A.el("button", { class: "btn", id: "btn-top", text: "↑ 回到顶部" }),
     ]);
     head.appendChild(actions);
@@ -382,10 +381,19 @@ window.Reader = (function () {
     if (printBtn) printBtn.addEventListener("click", () => { A.toast("在打印对话框中选择“另存为 PDF”"); setTimeout(() => window.print(), 300); });
     const citeBtn = document.getElementById("btn-cite");
     if (citeBtn) citeBtn.addEventListener("click", () => A.copyText(window.Cite.gbt7714(paper)).then(ok => A.toast(ok ? "GB/T 7714 引用已复制" : "复制失败")));
-    const bibBtn = document.getElementById("btn-bibtex");
-    if (bibBtn) bibBtn.addEventListener("click", () => { window.Cite.download(paper.id + ".bib", window.Cite.bibtex(paper), "application/x-bibtex"); A.toast("BibTeX 已下载"); });
-    const risBtn = document.getElementById("btn-ris");
-    if (risBtn) risBtn.addEventListener("click", () => { window.Cite.download(paper.id + ".ris", window.Cite.ris(paper), "application/x-research-info-systems"); A.toast("RIS 已下载"); });
+    const delBtn = document.getElementById("btn-del");
+    if (delBtn && paper.uploaded) {
+      delBtn.addEventListener("click", async () => {
+        if (!confirm("确定删除这篇上传的论文吗？删除后不可恢复。")) return;
+        try {
+          await window.UpStore.removeByReaderId(paper.id);
+          const idx = (window.PAPERS || []).findIndex(p => p.id === paper.id);
+          if (idx >= 0) window.PAPERS.splice(idx, 1);
+          A.toast("已删除");
+          location.hash = "#/papers";
+        } catch (e) { A.toast("删除失败：" + e.message); }
+      });
+    }
     const topBtn = document.getElementById("btn-top");
     if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
