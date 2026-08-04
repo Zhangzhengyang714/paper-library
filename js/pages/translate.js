@@ -72,7 +72,14 @@ window.Translator = (function () {
     return { text: out, source: "mymemory" };
   }
 
-  // 主翻译：自动检测语言；优先大模型，其次 MyMemory；本地缓存
+  // 语言一致性校验：目标为英文却输出中文（或目标为中文却输出英文）→ 判定为垃圾/失败结果
+  function langOk(out, langpair) {
+    const targetEn = langpair.endsWith("|en");
+    if (targetEn) return !isChinese(out);
+    return isChinese(out) || !/[A-Za-z]{3,}/.test(out);
+  }
+
+  // 主翻译：自动检测语言；优先大模型，其次 MyMemory；本地缓存（v2 作废旧缓存）
   async function translate(text, opts) {
     opts = opts || {};
     const lockTerms = opts.lockTerms !== false;
@@ -80,20 +87,22 @@ window.Translator = (function () {
     const src = String(text || "").trim();
     if (!src) return { text: "", source: "empty", locked: [] };
     const langpair = opts.langpair || langpairFor(src);
-    const target = opts.target || targetFor(src);
     const terms = lockTerms ? detectTerms(src) : [];
-    const key = "tl:" + langpair + ":" + hash(src + "|" + terms.map(t => t.term + t.zh).join(","));
+    const key = "tlv2:" + langpair + ":" + hash(src + "|" + terms.map(t => t.term + t.zh).join(","));
 
-    const cached = localStorage.getItem(key);
     let result = null;
-    if (cached) { try { result = JSON.parse(cached); } catch (e) { result = null; } }
+    const cached = localStorage.getItem(key);
+    if (cached) {
+      try { result = JSON.parse(cached); } catch (e) { result = null; }
+      if (result && result.text && !langOk(result.text, langpair)) result = null;   // 缓存里的垃圾也要丢弃
+    }
 
     if (!result) {
       const useLLM = window.LLM && window.LLM.hasConfig();
       if (useLLM) {
         try {
           const out = await viaLLM(src, opts, terms);
-          if (out && out.trim()) result = { text: out.trim(), source: "llm" };
+          if (out && out.trim() && langOk(out.trim(), langpair)) result = { text: out.trim(), source: "llm" };
         } catch (e) { result = null; }
       }
       if (!result) {
@@ -101,7 +110,7 @@ window.Translator = (function () {
       }
       if (result && result.text) localStorage.setItem(key, JSON.stringify(result));
     }
-    if (!result) result = { text: "", source: "failed", locked: [] };
+    if (!result || !result.text) result = { text: "", source: "failed", locked: [] };
     return { text: result.text, source: result.source, locked: terms };
   }
 
