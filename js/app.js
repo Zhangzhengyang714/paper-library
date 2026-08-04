@@ -84,7 +84,7 @@
   // ---- 路由 ----
   const ROUTES = {
     "home": "Home", "papers": "Papers", "paper": "Reader", "notes": "Notes",
-    "search": "Search", "translate": "Translate", "insights": "Insights", "settings": "Settings",
+    "insights": "Insights", "settings": "Settings",
     "terms": "Terms", "ideas": "Ideas",
   };
 
