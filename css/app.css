@@ -1,35 +1,44 @@
-/* ===== 高分子研究文献知识库 ===== */
+/* ===== 文献翻译 · 精读 · 知识库（学术风格） ===== */
 :root {
-  --bg: #f5f7fa;
+  --bg: #faf9f6;               /* 暖纸白 */
   --card: #ffffff;
-  --ink: #1f2937;
-  --ink-soft: #6b7280;
-  --accent: #0f766e;
-  --accent-2: #155e75;
-  --line: #e5e7eb;
-  --hl: #fef3c7;
-  --radius: 10px;
-  --shadow: 0 1px 3px rgba(15, 23, 42, .08), 0 1px 2px rgba(15, 23, 42, .04);
+  --ink: #22303c;              /* 深墨色 */
+  --ink-soft: #5f6c7a;
+  --accent: #1e4d6b;           /* 学院深蓝 */
+  --accent-2: #16344c;
+  --accent-soft: #e8eef3;
+  --line: #e3e0d8;             /* 暖灰细线 */
+  --hl: #f6e8b0;
+  --radius: 8px;
+  --shadow: 0 1px 2px rgba(34, 48, 60, .06);
+  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "SimSun", Georgia, "Times New Roman", serif;
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, "Segoe UI", sans-serif;
-  line-height: 1.7; font-size: 15px;
+  font-family: var(--font-sans);
+  line-height: 1.75; font-size: 15px;
+}
+/* 学术风格：标题用衬线体 */
+h1, h2, h3, h4, .brand, .paper-card h3, .qc-title, .reader-head h1,
+.fig-title, .note-label, .ai-head, .search-head a, .note-card-head a, .quick-card .qc-title {
+  font-family: var(--font-serif);
 }
 a { color: var(--accent-2); text-decoration: none; }
 a:hover { text-decoration: underline; }
+::selection { background: #cfe0ec; }
 
-/* ---- 顶栏 ---- */
-#topnav { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
-.nav-inner { max-width: 1080px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 18px; }
-.brand { font-weight: 700; color: var(--accent); font-size: 16px; white-space: nowrap; }
-#topnav nav { display: flex; gap: 4px; flex-wrap: wrap; }
-#topnav nav a { padding: 6px 10px; border-radius: 8px; color: var(--ink); font-size: 14px; }
-#topnav nav a:hover { background: #f0fdfa; text-decoration: none; color: var(--accent); }
-#topnav nav a.active { background: #ccfbf1; color: var(--accent); font-weight: 600; }
-.badge { margin-left: auto; font-size: 12px; padding: 3px 10px; border-radius: 20px; background: #d1fae5; color: #065f46; white-space: nowrap; }
+/* ---- 顶栏（学术式：细线 + 衬线题名） ---- */
+#topnav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.96); backdrop-filter: blur(4px); border-bottom: 1px solid var(--line); box-shadow: none; }
+.nav-inner { max-width: 1080px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 22px; }
+.brand { font-family: var(--font-serif); font-weight: 600; color: var(--accent-2); font-size: 17px; letter-spacing: .5px; white-space: nowrap; }
+#topnav nav { display: flex; gap: 2px; flex-wrap: wrap; }
+#topnav nav a { padding: 6px 11px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+#topnav nav a:hover { background: var(--accent-soft); text-decoration: none; color: var(--accent-2); }
+#topnav nav a.active { color: var(--accent-2); font-weight: 600; background: var(--accent-soft); }
+.badge { margin-left: auto; font-size: 12px; padding: 3px 10px; border-radius: 4px; background: #eef2ee; color: #3c5a3c; border: 1px solid #d7e0d7; white-space: nowrap; letter-spacing: .3px; }
 
 /* ---- 布局 ---- */
 main { max-width: 1080px; margin: 24px auto; padding: 0 16px; min-height: 60vh; }
@@ -38,24 +47,24 @@ footer { text-align: center; color: var(--ink-soft); font-size: 13px; padding: 2
 /* ---- 通用组件 ---- */
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
 .btn {
-  display: inline-flex; align-items: center; gap: 5px; cursor: pointer; border: 1px solid var(--line);
-  background: #fff; color: var(--ink); padding: 6px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4;
+  display: inline-flex; align-items: center; gap: 5px; cursor: pointer; border: 1px solid #d6d2c8;
+  background: #fff; color: var(--ink); padding: 6px 12px; border-radius: 6px; font-size: 13px; line-height: 1.4;
   transition: all .15s;
 }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn.primary:hover { background: #0d6a63; }
+.btn.primary { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+.btn.primary:hover { background: var(--accent); }
 .btn.ghost { border-color: transparent; background: transparent; color: var(--ink-soft); }
-.btn.ghost:hover { color: var(--accent); background: #f0fdfa; }
+.btn.ghost:hover { color: var(--accent-2); background: var(--accent-soft); }
 .btn.sm { padding: 3px 8px; font-size: 12px; }
 
-h1.page-title { font-size: 22px; margin: 4px 0 18px; }
+h1.page-title { font-size: 23px; margin: 4px 0 18px; font-weight: 600; }
 .sub { color: var(--ink-soft); font-size: 14px; }
 
-/* ---- 主页 ---- */
-.hero { background: linear-gradient(135deg, #0f766e, #155e75); color: #fff; border-radius: 14px; padding: 32px; margin-bottom: 24px; }
-.hero h1 { margin: 0 0 8px; font-size: 26px; }
-.hero p { margin: 0; opacity: .92; font-size: 15px; }
+/* ---- 主页（学术横幅） ---- */
+.hero { background: linear-gradient(135deg, #16344c, #1e4d6b); color: #f2f6f9; border-radius: 10px; padding: 34px 38px; margin-bottom: 24px; border: 1px solid rgba(255,255,255,.08); }
+.hero h1 { margin: 0 0 10px; font-size: 27px; font-weight: 600; letter-spacing: .5px; }
+.hero p { margin: 0; opacity: .85; font-size: 14.5px; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 18px 0 24px; }
 .stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; text-align: center; box-shadow: var(--shadow); }
 .stat b { display: block; font-size: 26px; color: var(--accent); }
@@ -173,9 +182,10 @@ h1.page-title { font-size: 22px; margin: 4px 0 18px; }
 .fig-card .cap-note { margin-top: 6px; background: #f0fdfa; border-radius: 8px; padding: 6px 10px; font-size: 13px; color: var(--accent-2); }
 .fig-card .fig-title { font-weight: 600; margin-bottom: 2px; }
 
-/* 术语/阅读提示区 */
-.zone { margin-top: 28px; }
-.zone h2 { font-size: 18px; border-bottom: 2px solid var(--accent); padding-bottom: 6px; }
+/* 术语/阅读提示区（学术式标题线） */
+.zone { margin-top: 30px; }
+.zone h2 { font-size: 18px; border-bottom: 1px solid var(--line); padding-bottom: 8px; position: relative; letter-spacing: .3px; }
+.zone h2::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 64px; height: 2px; background: var(--accent); }
 table.data { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
 table.data th, table.data td { border: 1px solid var(--line); padding: 8px 12px; font-size: 13.5px; text-align: left; vertical-align: top; }
 table.data th { background: #f8fafc; }
@@ -250,6 +260,14 @@ table.data th { background: #f8fafc; }
 .ingest-bar .ib-pct { font-size: 12px; min-width: 36px; text-align: right; }
 @media (max-width: 640px) { .ingest-bar { bottom: 74px; left: 12px; right: 12px; transform: none; max-width: none; } }
 
+/* ---- 思路启发页 ---- */
+.ideas-papers { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; margin-top: 10px; }
+.ideas-pick { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: 13px; cursor: pointer; }
+.ideas-pick:hover { border-color: var(--accent); background: #f8fafc; }
+.ideas-pick input { margin-top: 3px; }
+.idea-item { border-left: 3px solid var(--accent); }
+.idea-item .tag { margin-top: 6px; }
+
 /* ---- AI 分析结果 ---- */
 .ai-block { background: linear-gradient(180deg, #f8fafc, #fff); border: 1px solid #e0e7ff; border-radius: 10px; padding: 14px 18px; margin-top: 12px; }
 .ai-head { font-weight: 700; color: #4338ca; margin-bottom: 8px; }
@@ -297,6 +315,7 @@ table.data th { background: #f8fafc; }
   #topnav nav a[data-nav="search"]::before { content: "🔍"; }
   #topnav nav a[data-nav="papers"]::before { content: "📚"; }
   #topnav nav a[data-nav="insights"]::before { content: "💡"; }
+  #topnav nav a[data-nav="ideas"]::before { content: "🧭"; }
   #topnav nav a[data-nav="notes"]::before { content: "📝"; }
   #topnav nav a[data-nav="settings"]::before { content: "⚙️"; }
   #topnav nav a[data-nav="terms"], #topnav nav a[data-nav="advisor"] { display: none; }

@@ -85,7 +85,7 @@
   const ROUTES = {
     "home": "Home", "papers": "Papers", "paper": "Reader", "notes": "Notes",
     "search": "Search", "translate": "Translate", "insights": "Insights", "settings": "Settings",
-    "terms": null,
+    "terms": "Terms", "ideas": "Ideas",
   };
 
   function route() {
@@ -120,7 +120,7 @@
   }
 
   function placeholder(view, name) {
-    const labels = { terms: "术语库" };
+    const labels = {};
     view.innerHTML = "";
     view.appendChild(el("div", { class: "placeholder" }, [
       el("h2", { text: labels[name] || name }),
