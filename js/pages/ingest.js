@@ -106,11 +106,38 @@ window.Ingest = (function () {
 
   function checkCancel(job) { if (job && job.cancelled) throw new Error("已取消"); }
 
+  /* ================= LLM JSON 容错调用 ================= */
+  function jsonParse(content) {
+    if (!content) throw new Error("空响应");
+    let s = String(content).trim();
+    s = s.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
+    const a = s.indexOf("{"), b = s.lastIndexOf("}");
+    if (a >= 0 && b > a) s = s.slice(a, b + 1);
+    return JSON.parse(s);
+  }
+  // 调用并解析 JSON，失败自动重试（提示模型只输出 JSON）
+  async function apiJSON(api, messages, opts) {
+    const tries = 3;
+    let lastErr;
+    for (let i = 0; i < tries; i++) {
+      try {
+        const content = await api(messages, opts);
+        return jsonParse(content);
+      } catch (e) {
+        lastErr = e;
+        const retry = messages.map(m => Object.assign({}, m));
+        const last = retry[retry.length - 1];
+        last.content = last.content + "\n（上一条输出无法解析，请严格只输出合法 JSON 对象，不要任何多余文字或代码块。）";
+        messages = retry;
+      }
+    }
+    throw lastErr || new Error("JSON 解析失败");
+  }
+
   /* ================= 元信息提取（LLM） ================= */
   async function extractMeta(firstText, fallbackName, api) {
     const system = "你是一位文献元数据提取器。从论文首页文本中提取信息，只输出一个合法 JSON 对象，不要任何前后缀。字段：{\"title\":\"论文完整标题\",\"authors\":[\"作者全名1\",\"作者全名2\"],\"journal\":\"期刊规范英文名\",\"doi\":\"DOI或空字符串\",\"year\":2020,\"abstract\":\"英文摘要原文（没有则为空字符串）\",\"keywords\":[\"关键词\"]}。无法确定的字段填空或空数组。";
-    const content = await api([{ role: "system", content: system }, { role: "user", content: firstText }], { json: true, max_tokens: 900, temperature: 0.1 });
-    const d = JSON.parse(content);
+    const d = await apiJSON(api, [{ role: "system", content: system }, { role: "user", content: firstText }], { json: true, max_tokens: 900, temperature: 0.1 });
     const yearM = (itemYear => itemYear || (d.year && parseInt(d.year, 10)) || null)((firstText.match(/20\d\d/) || [null])[0]);
     return {
       title: (d.title || fallbackName).trim().slice(0, 200),
@@ -127,8 +154,7 @@ window.Ingest = (function () {
   async function extractJournalMeta(journal, api) {
     if (!journal) return {};
     const system = "你了解学术期刊的评价指标。请给出期刊《" + journal + "》近年的大致影响因子与分区，只输出 JSON：{\"if\":4.5,\"if_year\":\"近年(JCR)\",\"cas\":\"2区\",\"jcr\":\"Q1\"}。数值为参考近似值；若无法确定该期刊，输出 {}。";
-    const content = await api([{ role: "system", content: system }, { role: "user", content: journal }], { json: true, max_tokens: 300, temperature: 0.1 });
-    const d = JSON.parse(content);
+    const d = await apiJSON(api, [{ role: "system", content: system }, { role: "user", content: journal }], { json: true, max_tokens: 300, temperature: 0.1 });
     return { journal: journal, if: d.if, if_year: d.if_year, cas: d.cas, jcr: d.jcr };
   }
 
@@ -211,7 +237,9 @@ window.Ingest = (function () {
       const chunk = paras.slice(i, i + chunkSize);
       const pct = 32 + Math.round((i / paras.length) * 55);
       progress("翻译进度 " + Math.round((i / paras.length) * 100) + "%（" + i + "/" + paras.length + " 段）…", pct);
-      const translations = await translateChunk(chunk, api);
+      let translations = [];
+      try { translations = await translateChunk(chunk, api); }
+      catch (e) { translations = chunk.map(() => ""); }   // 单块失败不中断整个任务
       for (let k = 0; k < chunk.length; k++) {
         const p = chunk[k];
         const isHead = !!p.heading;
@@ -230,9 +258,8 @@ window.Ingest = (function () {
   async function translateChunk(chunk, api) {
     const numbered = chunk.map((p, i) => "【段" + (i + 1) + "】" + p.text).join("\n\n");
     const system = "你是一位学术翻译专家。将下面编号的段落逐段翻译成中文。要求：输出 JSON {\"translations\":[\"第1段译文\",\"第2段译文\",...]}，数量与输入段数完全一致，不得合并、省略或颠倒顺序；保留数字、单位、化学式、引文编号；只输出 JSON。";
-    const content = await api([{ role: "system", content: system }, { role: "user", content: numbered }],
+    const d = await apiJSON(api, [{ role: "system", content: system }, { role: "user", content: numbered }],
       { json: true, temperature: 0.2, max_tokens: Math.max(2000, Math.ceil(numbered.length * 3)) });
-    const d = JSON.parse(content);
     const arr = (d && d.translations) || [];
     return chunk.map((p, i) => (arr[i] != null ? String(arr[i]) : ""));
   }
@@ -242,8 +269,7 @@ window.Ingest = (function () {
     const text = blocks.slice(0, 18).map(b => b.original).join("\n").slice(0, 3200);
     if (!text) return [];
     const system = "从下面的学术文本中提取 8-18 个关键技术术语，只输出 JSON：{\"glossary\":[{\"term\":\"英文术语\",\"zh\":\"标准中文译名\"}]}";
-    const content = await api([{ role: "system", content: system }, { role: "user", content: text }], { json: true, max_tokens: 1000, temperature: 0.2 });
-    const d = JSON.parse(content);
+    const d = await apiJSON(api, [{ role: "system", content: system }, { role: "user", content: text }], { json: true, max_tokens: 1000, temperature: 0.2 });
     return (d.glossary || []).map(g => ({ term: g.term || "", zh: g.zh || "", note: "" })).filter(g => g.term);
   }
 
@@ -251,9 +277,8 @@ window.Ingest = (function () {
     const text = blocks.slice(0, 30).map(b => b.original).join("\n").slice(0, 4500);
     if (!text) return [];
     const system = "你是学术文献分析者。基于论文，给出 3-5 条批判性阅读批注：第1条 label 为「核心创新点」（概括本文最独特之处，引用具体方法/数据）；其余 label 为「值得推敲」或「方法要点」（指出局限、未量化之处、或方法学亮点）。只输出 JSON：{\"notes\":[{\"label\":\"核心创新点\",\"content\":\"...\"},{\"label\":\"值得推敲\",\"content\":\"...\"}]}";
-    const content = await api([{ role: "system", content: system }, { role: "user", content: "标题：" + (meta.title || "") + "\n\n正文：\n" + text }],
+    const d = await apiJSON(api, [{ role: "system", content: system }, { role: "user", content: "标题：" + (meta.title || "") + "\n\n正文：\n" + text }],
       { json: true, max_tokens: 1400, temperature: 0.4 });
-    const d = JSON.parse(content);
     return (d.notes || []).map((n, i) => ({ num: i + 1, label: n.label || "批注", content: n.content || "" })).filter(n => n.content);
   }
 
