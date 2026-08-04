@@ -206,6 +206,20 @@ table.data th { background: #f8fafc; }
 .sel-tip .st-zh { margin-bottom: 8px; }
 .sel-tip .btn { margin-right: 6px; }
 
+/* PDF 原文视图（整页图片 + 透明文字层，选中即翻译） */
+#pdf-view { display: none; }
+.reader.pdfview #blocks, .reader.pdfview #raw-doc { display: none; }
+.reader.pdfview #pdf-view { display: block; }
+.reader.rawdoc #pdf-view { display: none; }
+.pdf-view { padding: 6px 2px; }
+.pdf-page { position: relative; margin: 0 auto 18px; box-shadow: 0 2px 14px rgba(0,0,0,.12); background: #fff; }
+.pdf-page canvas { display: block; }
+.pdf-page .textLayer { position: absolute; top: 0; left: 0; overflow: hidden; opacity: .18; line-height: 1; }
+.pdf-page .textLayer span { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.pdf-page .textLayer span::selection { background: rgba(0, 100, 255, .35); }
+.pdf-page .textLayer ::selection { background: rgba(0, 100, 255, .35); }
+.pdf-page .no-tl { font-size: 12px; color: var(--ink-soft); padding: 4px 8px; }
+
 /* 连续原文视图（全文连续，选中即翻译） */
 #raw-doc { display: none; }
 .reader.rawdoc #blocks { display: none; }

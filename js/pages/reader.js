@@ -35,10 +35,12 @@ window.Reader = (function () {
     totalBlocks = blocks.filter(b => b.type === "paragraph").length;
 
     readerEl = A.el("div", { class: "reader" });
-    // 视图模式：上传论文默认"连续原文"；内置默认保存过的视图
-    const defaultView = paper.uploaded ? "rawdoc" : store.get("readerview", "stack");
+    // 视图模式：上传论文默认"PDF 原文"（选中即翻译，不分段）；内置默认保存过的视图
+    const hasPdf = !!paper.uploaded;
+    const defaultView = hasPdf ? "pdfview" : store.get("readerview", "stack");
     if (defaultView === "side") readerEl.classList.add("side");
     if (defaultView === "rawdoc") readerEl.classList.add("rawdoc");
+    if (defaultView === "pdfview") readerEl.classList.add("pdfview");
     if (store.get("readerviewraw")) readerEl.classList.add("raw");
 
     // ---- 头部 ----
@@ -73,7 +75,7 @@ window.Reader = (function () {
     // ---- 工具栏 ----
     const bar = A.el("div", { class: "reader-toolbar" }, [
       A.el("span", { text: "视图：" }),
-      viewToggle(defaultView),
+      viewToggle(defaultView, hasPdf),
       A.el("label", { class: "t-lock", style: "margin-left:8px;", title: "只看原文，选中文字可实时翻译" }, [
         (function(){ const c = A.el("input", { type: "checkbox", id: "btn-raw" }); c.addEventListener("change", () => {
           readerEl.classList.toggle("raw", c.checked);
@@ -106,6 +108,9 @@ window.Reader = (function () {
       else rawDoc.appendChild(A.el("p", { class: "raw-p", text: b.original }));
     }
     readerEl.appendChild(rawDoc);
+
+    // ---- PDF 原文视图（上传论文默认：整页图片 + 文字层，选中即翻译）----
+    if (hasPdf) buildPdfView(paper);
 
     const figByAfter = {};
     for (const f of (paper.figures || [])) figByAfter[f.placed_after] = (figByAfter[f.placed_after] || []).concat(f);
@@ -170,9 +175,10 @@ window.Reader = (function () {
   function th(t) { return A.el("th", { text: t }); }
   function td(t) { return A.el("td", { text: t }); }
 
-  // 视图切换（连续原文 / 上下对照 / 左右对照）
-  function viewToggle(defaultView) {
+  // 视图切换（PDF原文 / 连续原文 / 上下对照 / 左右对照）
+  function viewToggle(defaultView, hasPdf) {
     const sel = A.el("select", { style: "margin-right:6px;" });
+    if (hasPdf) sel.appendChild(A.el("option", { value: "pdfview", text: "PDF 原文(选中即翻译)" }));
     sel.appendChild(A.el("option", { value: "rawdoc", text: "连续原文(选中即翻译)" }));
     sel.appendChild(A.el("option", { value: "stack", text: "上下对照" }));
     sel.appendChild(A.el("option", { value: "side", text: "左右对照" }));
@@ -182,7 +188,8 @@ window.Reader = (function () {
       store.set("readerview", v);
       readerEl.classList.toggle("side", v === "side");
       readerEl.classList.toggle("rawdoc", v === "rawdoc");
-      A.toast(v === "rawdoc" ? "已切换为连续原文（选中文字即可实时翻译）" : v === "side" ? "已切换为左右对照" : "已切换为上下对照");
+      readerEl.classList.toggle("pdfview", v === "pdfview");
+      A.toast(v === "pdfview" ? "已切换为 PDF 原文（选中文字即可实时翻译）" : v === "rawdoc" ? "已切换为连续原文" : v === "side" ? "已切换为左右对照" : "已切换为上下对照");
     });
     return sel;
   }
@@ -310,7 +317,7 @@ window.Reader = (function () {
       const sel = window.getSelection();
       const txt = sel ? sel.toString().trim() : "";
       if (!txt || txt.length > 500) return;
-      if (!e.target.closest(".bp-orig, .block-orig, .raw-doc, .raw-p")) return;   // 只在原文区触发
+      if (!e.target.closest(".bp-orig, .block-orig, .raw-doc, .raw-p, .pdf-view, .textLayer")) return;   // 只在原文区触发
       if (txt === lastTxt) return;
       lastTxt = txt;
       // 等 60ms 让鼠标松开的 selection 稳定，避免与按钮点击冲突
@@ -430,6 +437,54 @@ window.Reader = (function () {
     }
     const topBtn = document.getElementById("btn-top");
     if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+
+  /* ---------- PDF 原文视图（上传论文：整页图片 + 透明文字层，选中即翻译） ---------- */
+  function buildPdfView(paper) {
+    const holder = A.el("div", { class: "pdf-view", id: "pdf-view" });
+    holder.appendChild(A.el("div", { class: "raw-doc-hint no-print", text: "📄 PDF 原文 · 选中任意文字即可实时翻译" }));
+    readerEl.appendChild(holder);
+    holder.appendChild(A.el("p", { class: "sub", text: "正在渲染 PDF 页面…" }));
+    (async () => {
+      try {
+        if (!window.pdfjsLib || !window.UpStore) { holder.innerHTML = "（当前环境不支持 PDF 渲染）"; return; }
+        const ups = await window.UpStore.all();
+        const item = ups.find(u => u.reader && u.reader.id === paper.id);
+        if (!item || !item.blob) { holder.innerHTML = '<p class="sub">（未找到原 PDF，可能是旧版本上传，请删除后重新上传）</p>'; return; }
+        const buf = await item.blob.arrayBuffer();
+        const doc = await pdfjsLib.getDocument({ data: buf }).promise;
+        holder.innerHTML = "";
+        for (let i = 1; i <= doc.numPages; i++) {
+          const page = await doc.getPage(i);
+          const vp = page.getViewport({ scale: 1.4 });
+          const wrap = A.el("div", { class: "pdf-page", "data-page": i });
+          const canvas = A.el("canvas");
+          canvas.width = vp.width; canvas.height = vp.height;
+          canvas.style.width = vp.width + "px"; canvas.style.height = vp.height + "px";
+          canvas.style.maxWidth = "100%";
+          const ctx = canvas.getContext("2d");
+          await page.render({ canvasContext: ctx, viewport: vp }).promise;
+          wrap.appendChild(canvas);
+          // 透明文字层：可选中文字（知云式）
+          const tl = A.el("div", { class: "textLayer" });
+          tl.style.width = vp.width + "px"; tl.style.height = vp.height + "px";
+          try {
+            await pdfjsLib.renderTextLayer({
+              textContentSource: await page.streamTextContent(),
+              container: tl, viewport: vp, textDivs: [],
+            }).promise;
+          } catch (e) { /* 无文字层（扫描件） */ }
+          wrap.appendChild(tl);
+          holder.appendChild(wrap);
+        }
+        // 无文字层的页提示
+        holder.querySelectorAll(".pdf-page").forEach(p => {
+          if (!p.querySelector(".textLayer span")) p.appendChild(A.el("div", { class: "no-tl", text: "（本页无文字层，无法选中翻译）" }));
+        });
+      } catch (e) {
+        holder.innerHTML = '<p class="sub">PDF 渲染失败：' + A.escapeHtml(e.message) + "</p>";
+      }
+    })();
   }
 
   /* ---------- AI 思考解读 ---------- */
