@@ -230,13 +230,23 @@ window.Ingest = (function () {
   /* ================= 编号对齐逐段翻译 ================= */
   async function translateAll(paras, progress, job, api) {
     const blocks = [];
-    const chunkSize = Math.min(6, Math.max(2, Math.floor(2800 / 80)));
     let curSection = "";
-    for (let i = 0; i < paras.length; i += chunkSize) {
+    // 按字符数分块，避免单次翻译输出过长被截断（→ JSON 不完整）
+    const chunks = [];
+    let cur = [], curLen = 0;
+    for (const p of paras) {
+      if (cur.length && curLen + p.text.length > 1600) { chunks.push(cur); cur = []; curLen = 0; }
+      cur.push(p); curLen += p.text.length;
+    }
+    if (cur.length) chunks.push(cur);
+
+    let done = 0;
+    for (let i = 0; i < chunks.length; i++) {
       checkCancel(job);
-      const chunk = paras.slice(i, i + chunkSize);
-      const pct = 32 + Math.round((i / paras.length) * 55);
-      progress("翻译进度 " + Math.round((i / paras.length) * 100) + "%（" + i + "/" + paras.length + " 段）…", pct);
+      const chunk = chunks[i];
+      done += chunk.length;
+      const pct = 32 + Math.round((done / paras.length) * 55);
+      progress("翻译进度 " + Math.round((done / paras.length) * 100) + "%（" + done + "/" + paras.length + " 段）…", pct);
       let translations = [];
       try { translations = await translateChunk(chunk, api); }
       catch (e) { translations = chunk.map(() => ""); }   // 单块失败不中断整个任务
@@ -257,9 +267,9 @@ window.Ingest = (function () {
   }
   async function translateChunk(chunk, api) {
     const numbered = chunk.map((p, i) => "【段" + (i + 1) + "】" + p.text).join("\n\n");
-    const system = "你是一位学术翻译专家。将下面编号的段落逐段翻译成中文。要求：输出 JSON {\"translations\":[\"第1段译文\",\"第2段译文\",...]}，数量与输入段数完全一致，不得合并、省略或颠倒顺序；保留数字、单位、化学式、引文编号；只输出 JSON。";
+    const system = "你是一位学术翻译专家。将下面编号的段落逐段翻译成中文。要求：输出 JSON {\"translations\":[\"第1段译文\",\"第2段译文\",...]}，数量与输入段数完全一致，不得合并、省略或颠倒顺序；保留数字、单位、化学式、引文编号；只输出 JSON。译文要完整、不缩写。";
     const d = await apiJSON(api, [{ role: "system", content: system }, { role: "user", content: numbered }],
-      { json: true, temperature: 0.2, max_tokens: Math.max(2000, Math.ceil(numbered.length * 3)) });
+      { json: true, temperature: 0.2, max_tokens: Math.min(8000, Math.max(3000, Math.ceil(numbered.length * 4))) });
     const arr = (d && d.translations) || [];
     return chunk.map((p, i) => (arr[i] != null ? String(arr[i]) : ""));
   }
@@ -278,7 +288,7 @@ window.Ingest = (function () {
     if (!text) return [];
     const system = "你是学术文献分析者。基于论文，给出 3-5 条批判性阅读批注：第1条 label 为「核心创新点」（概括本文最独特之处，引用具体方法/数据）；其余 label 为「值得推敲」或「方法要点」（指出局限、未量化之处、或方法学亮点）。只输出 JSON：{\"notes\":[{\"label\":\"核心创新点\",\"content\":\"...\"},{\"label\":\"值得推敲\",\"content\":\"...\"}]}";
     const d = await apiJSON(api, [{ role: "system", content: system }, { role: "user", content: "标题：" + (meta.title || "") + "\n\n正文：\n" + text }],
-      { json: true, max_tokens: 1400, temperature: 0.4 });
+      { json: true, max_tokens: 2500, temperature: 0.4 });
     return (d.notes || []).map((n, i) => ({ num: i + 1, label: n.label || "批注", content: n.content || "" })).filter(n => n.content);
   }
 
