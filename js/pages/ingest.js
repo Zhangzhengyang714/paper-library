@@ -74,6 +74,8 @@ window.Ingest = (function () {
     checkCancel(job);
     const firstText = paras.slice(0, 14).map(p => p.text).join("\n").slice(0, 6500);
 
+    const isCN = detectChinese(paras);
+
     progress("识别元信息（标题/作者/期刊/DOI/摘要）…", 20);
     let meta = {};
     try { meta = await extractMeta(firstText, item.name, api); } catch (e) { meta = { title: item.name.replace(/\.pdf$/i, "") }; }
@@ -83,8 +85,15 @@ window.Ingest = (function () {
     let jm = {};
     try { jm = await extractJournalMeta(meta.journal || "", api); } catch (e) { jm = {}; }
 
-    progress("逐段双语翻译（可能需几分钟）…", 32);
-    const blocks = await translateAll(paras, progress, job, api);
+    let blocks;
+    if (isCN) {
+      // 中文论文：不翻译，中文原文即对照（节省调用、避免翻译中文出错）
+      progress("整理中文原文段落…", 32);
+      blocks = buildCNBlocks(paras);
+    } else {
+      progress("逐段双语翻译（可能需几分钟）…", 32);
+      blocks = await translateAll(paras, progress, job, api);
+    }
 
     progress("提取关键术语…", 90);
     let glossary = [];
@@ -136,7 +145,7 @@ window.Ingest = (function () {
 
   /* ================= 元信息提取（LLM） ================= */
   async function extractMeta(firstText, fallbackName, api) {
-    const system = "你是一位文献元数据提取器。从论文首页文本中提取信息，只输出一个合法 JSON 对象，不要任何前后缀。字段：{\"title\":\"论文完整标题\",\"authors\":[\"作者全名1\",\"作者全名2\"],\"journal\":\"期刊规范英文名\",\"doi\":\"DOI或空字符串\",\"year\":2020,\"abstract\":\"英文摘要原文（没有则为空字符串）\",\"keywords\":[\"关键词\"]}。要求：authors 是**完整的作者姓名列表**（尽量提取全部作者，只留姓名、去掉上标数字和单位标注）；title 用原文完整标题。无法确定的字段填空或空数组。";
+    const system = "你是一位文献元数据提取器。从论文首页文本中提取信息，只输出一个合法 JSON 对象，不要任何前后缀。字段：{\"title\":\"论文完整标题\",\"authors\":[\"作者全名1\",\"作者全名2\"],\"journal\":\"期刊规范名\",\"doi\":\"DOI或空字符串\",\"year\":2020,\"abstract\":\"摘要原文（没有则为空字符串）\",\"keywords\":[\"关键词\"]}。要求：title 用原文完整标题（中文论文就用中文标题）；journal 用期刊名（中文期刊用中文名）；authors 是**完整的作者姓名列表**（尽量提取全部作者，只留姓名、去掉上标数字和单位标注）；abstract 保留原文语言。无法确定的字段填空或空数组。";
     const d = await apiJSON(api, [{ role: "system", content: system }, { role: "user", content: firstText }], { json: true, max_tokens: 900, temperature: 0.1 });
     const yearM = (itemYear => itemYear || (d.year && parseInt(d.year, 10)) || null)((firstText.match(/20\d\d/) || [null])[0]);
     return {
@@ -240,14 +249,39 @@ window.Ingest = (function () {
     if (text.length > 15) paras.push({ page, text });
   }
 
-  // 章节/标题启发式
+  // 中文论文检测
+  function detectChinese(paras) {
+    const sample = paras.slice(0, 10).map(p => p.text).join("").slice(0, 2000);
+    const cjk = (sample.match(/[一-鿿]/g) || []).length;
+    return cjk / Math.max(1, sample.length) > 0.2;
+  }
+
+  // 章节/标题启发式（中英文）
   function isHeading(text) {
     const t = text.trim();
     if (t.length > 80) return false;
     if (/^\d+(\.\d+)*\.?\s+[A-Z]/.test(t)) return true;                       // 2.1 Materials
     if (/^(abstract|introduction|experimental|materials and methods|results|results and discussion|discussion|conclusion|conclusions|acknowledg(e)?ments|references|supporting information)$/i.test(t)) return true;
+    // 中文章节标题
+    if (/^(摘要|引言|前言|材料与方法|实验部分|实验|结果与讨论|结果|讨论|结论|总结|致谢|参考文献|补充材料)$/.test(t)) return true;
     if (/^[A-Z][A-Za-z ,&()\-]{3,70}$/.test(t) && !/[.!?]$/.test(t)) return true;  // 短英文标题行
     return false;
+  }
+
+  // 中文论文：直接按段落生成块（zh = 原文，即对照）
+  function buildCNBlocks(paras) {
+    const blocks = [];
+    let curSection = "";
+    for (const p of paras) {
+      const isHead = !!p.heading;
+      if (isHead) curSection = p.text.slice(0, 60);
+      blocks.push({
+        id: "S" + String(blocksSeq++).padStart(3, "0"),
+        type: isHead ? "heading" : "paragraph",
+        page: p.page, original: p.text, zh: p.text, section: curSection,
+      });
+    }
+    return blocks;
   }
 
   /* ================= 编号对齐逐段翻译 ================= */

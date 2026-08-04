@@ -60,6 +60,7 @@ window.Reader = (function () {
     head.appendChild(meta);
     const actions = A.el("div", { class: "reader-actions" }, [
       A.el("button", { class: "btn primary", id: "btn-chat", text: "🤖 AI 答疑" }),
+      A.el("button", { class: "btn", id: "btn-deep", text: "🧠 AI 思考解读" }),
       A.el("button", { class: "btn primary", id: "btn-print", text: "📄 导出 PDF" }),
       A.el("button", { class: "btn", id: "btn-cite", text: "📋 复制引用" }),
       A.el("button", { class: "btn", id: "btn-del", text: paper.uploaded ? "🗑 删除这篇" : "🗑 隐藏这篇" }),
@@ -391,6 +392,9 @@ window.Reader = (function () {
     if (printBtn) printBtn.addEventListener("click", () => { A.toast("在打印对话框中选择“另存为 PDF”"); setTimeout(() => window.print(), 300); });
     const citeBtn = document.getElementById("btn-cite");
     if (citeBtn) citeBtn.addEventListener("click", () => A.copyText(window.Cite.gbt7714(paper)).then(ok => A.toast(ok ? "GB/T 7714 引用已复制" : "复制失败")));
+    const deepBtn = document.getElementById("btn-deep");
+    if (deepBtn) deepBtn.addEventListener("click", () => deepAnalyze(paper));
+
     const delBtn = document.getElementById("btn-del");
     if (delBtn) {
       delBtn.addEventListener("click", async () => {
@@ -413,6 +417,38 @@ window.Reader = (function () {
     }
     const topBtn = document.getElementById("btn-top");
     if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+
+  /* ---------- AI 思考解读 ---------- */
+  function deepAnalyze(paper) {
+    if (!window.LLM || !window.LLM.hasConfig()) {
+      A.toast("请先到「设置」配置大模型 API");
+      alert("请先到「设置」页配置大模型 API（如 DeepSeek），再使用 AI 思考解读。");
+      return;
+    }
+    let panel = document.getElementById("deep-panel");
+    if (!panel) {
+      panel = A.el("div", { class: "card ai-block", id: "deep-panel" });
+      readerEl.insertBefore(panel, readerEl.querySelector("#blocks"));
+    }
+    panel.innerHTML = '<div class="ai-head">🧠 AI 思考解读中…</div>';
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    const context = [
+      "标题：" + paper.title,
+      "期刊：" + (paper.venue || "") + " / " + (paper.year || ""),
+      "作者：" + (paper.authors || ""),
+      "摘要：" + (paper.abstract || "").slice(0, 800),
+      "正文要点：" + (paper.blocks || []).filter(b => b.type === "paragraph").slice(0, 20).map(b => b.original).join("\n").slice(0, 5000),
+    ].join("\n\n");
+    const system = "你是一位学术阅读导师。请对下面这篇论文做一份**深入的思考解读**（全中文），用 Markdown 小标题组织，覆盖：这篇论文讲了什么（核心问题与思路）、它是怎么做的（方法路线）、创新点在哪（对比常规做法）、结果说明了什么、局限与未解决之处、以及如果你是研究者会怎么接着做。要有理有据，结合论文内容。";
+    window.LLM.chat([{ role: "system", content: system }, { role: "user", content: context }], { max_tokens: 2200, temperature: 0.4 })
+      .then(answer => {
+        panel.innerHTML = '<div class="ai-head">🧠 AI 思考解读</div>' + A.mdToHtml(answer || "");
+      })
+      .catch(e => {
+        panel.innerHTML = '<div class="ai-head">🧠 AI 思考解读</div><div class="t-err">AI 调用失败：' + A.escapeHtml(e.message) + "</div>";
+      });
   }
 
   function debounce(fn, ms) {

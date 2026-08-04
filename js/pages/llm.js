@@ -20,6 +20,13 @@ window.LLM = (function () {
     opts = opts || {};
     const cfg = config();
     if (!cfg.base_url || !cfg.api_key) throw new Error("未配置大模型 API，请先到「设置」填写");
+    // 深度思考：对开放式回答生效（结构化 JSON 提取不额外思考，保持稳定）
+    if (cfg.deep && !opts.json) {
+      const sysIdx = messages.findIndex(m => m.role === "system");
+      const extra = "请深度思考：先分步推理，再给出完整、有条理的回答；不要只给结论，要说明推导过程。";
+      if (sysIdx >= 0) messages = messages.map((m, i) => i === sysIdx ? Object.assign({}, m, { content: m.content + "\n" + extra }) : m);
+      else messages = [{ role: "system", content: extra }].concat(messages);
+    }
     const url = cfg.base_url.replace(/\/+$/, "") + "/chat/completions";
     const body = {
       model: cfg.model || "deepseek-chat",

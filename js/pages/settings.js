@@ -23,6 +23,15 @@ window.Settings = (function () {
     card.appendChild(fKey.row);
     card.appendChild(fModel.row);
 
+    // 深度思考开关
+    const deepCb = A.el("input", { type: "checkbox" });
+    deepCb.checked = !!cfg.deep;
+    const deepRow = A.el("label", { class: "t-lock", style: "margin-bottom:14px;display:flex;align-items:center;" }, [
+      deepCb,
+      A.el("span", { text: "深度思考（AI 答疑 / 思路启发 / 精读批注更深入，回答更慢）" }),
+    ]);
+    card.appendChild(deepRow);
+
     const btns = A.el("div", { style: "display:flex;gap:10px;margin-top:14px;" });
     const saveBtn = A.el("button", { class: "btn primary", text: "保存配置" });
     const testBtn = A.el("button", { class: "btn", text: "测试连接" });
@@ -40,7 +49,10 @@ window.Settings = (function () {
     updateStatus();
 
     function saveNow() {
-      window.LLM.save({ base_url: fBase.input.value.trim(), api_key: fKey.input.value.trim(), model: fModel.input.value.trim() });
+      window.LLM.save({
+        base_url: fBase.input.value.trim(), api_key: fKey.input.value.trim(), model: fModel.input.value.trim(),
+        deep: !!deepCb.checked,
+      });
       updateStatus();
       A.toast("配置已保存");
     }
