@@ -35,6 +35,7 @@ window.Ingest = (function () {
   }
   function updateIndicator() {
     const el = ensureIndicator();
+    if (!el) return;
     const running = Object.values(jobs).filter(j => j.status === "running");
     if (!running.length) { el.style.display = "none"; return; }
     el.style.display = "flex";
@@ -190,24 +191,39 @@ window.Ingest = (function () {
     return fb;
   }
 
-  // 页眉页脚/元信息/杂项过滤（跨页重复检测之外的单页残留）
+  // 页眉页脚/元信息/杂项过滤（通用：覆盖各类期刊的潜在干扰项）
   function isExtraNoise(text) {
     const t = text.trim();
     if (!t) return true;
-    // 卷期页码：Molecules 2025, 30, 2901 / Vol. 30 / 4/23 / 第4页/共23页
-    if (/\b20\d{2}\s*[,;．]\s*\d+\s*[,;．]\s*\d+/.test(t)) return true;
+    if (t.length < 2) return true;
+    // —— 页码/卷期/DOI/网址 ——
+    if (/\b20\d{2}\s*[,;．]\s*\d+\s*[,;．]\s*\d+/.test(t)) return true;   // Molecules 2025, 30, 2901
     if (/vol\.?\s*\d+/i.test(t) && /\b(no|issue|pp|page)\b/i.test(t)) return true;
     if (/第\s*\d+\s*页/.test(t)) return true;
     if (/^page\s*\d+(\s+of\s+\d+)?$/i.test(t)) return true;
     if (/^\d+\s*\/\s*\d+$/.test(t)) return true;
     if (/^\d+\s+of\s+\d+$/i.test(t)) return true;
-    if (/^doi[: ]/i.test(t)) return true;
-    // 编辑 / 收稿修改接收发表日期 / 引用信息 / 版权许可
-    if (/学术编辑|客座编辑|guest editor|academic editor|handle editor|section editor/i.test(t)) return true;
-    if (/收稿日期|修改日期|接收日期|发表日期|提交日期|投稿日期|received|revised|accepted|published|submitted|available online|first published/i.test(t)) return true;
-    if (/引用信息|引用方式|citation|how to cite/i.test(t)) return true;
-    if (/版权|著作权|©|creative commons|license|licence|cc by|开放获取|open access|mdpi|巴塞尔|瑞士/i.test(t)) return true;
+    if (/^doi[: ]/i.test(t) || /\bdoi:\s*10\.\d+/i.test(t)) return true;
+    if (/\bhttps?:\/\/\S+|www\.\S+/i.test(t) && /cite|mdpi|creativecommons|doi/i.test(t)) return true;
+    // —— 编辑 / 审稿 / 日期 ——
+    if (/学术编辑|客座编辑|责任编辑|guest editor|academic editor|handle editor|section editor|associate editor|editor-in-chief|invited editor/i.test(t)) return true;
+    if (/收稿日期|修改日期|接收日期|发表日期|提交日期|投稿日期|received|revised|accepted|published|submitted|first published|available online|date of submission/i.test(t)) return true;
+    if (/审稿|同行评审|peer.review|reviewer|referee/i.test(t) && t.length < 60) return true;
+    // —— 引用 / 版权 / 许可 ——
+    if (/引用信息|引用方式|如何引用|citation|how to cite|cite this/i.test(t)) return true;
+    if (/版权|著作权|©|creative commons|license|licence|cc by|开放获取|open access|mdpi|elsivier|springer|wiley|巴塞尔|瑞士|permissions/i.test(t)) return true;
+    // —— 邮箱 ——
+    if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(t) && t.length < 60) return true;
+    // —— 通讯/作者标注 ——
+    if (/correspondence|通讯作者|these authors contributed equally|equally contributed|^[*†‡§#]/i.test(t) && t.length < 70) return true;
     return false;
+  }
+
+  // 声明/元信息章节标题：遇到就截断（后面的基金/利益冲突/作者贡献/参考文献等都不翻译）
+  function isDeclHeading(text) {
+    const t = text.trim();
+    return /^(author contributions|authors' contributions|conflict(s)? of interest|funding|data availability|abbreviations|supplementary materials?|acknowledg(e)?ments|references|bibliography|ethical|institutional review|sample availability|patents)$/i.test(t)
+      || /^(作者贡献|利益冲突|基金资助|数据可用性|缩写|补充材料|致谢|参考文献|伦理声明)$/.test(t);
   }
 
   // 归一化后再比对跨页重复（去掉页码，使"页眉+页码"的不同页变同一 key）
@@ -221,21 +237,26 @@ window.Ingest = (function () {
 
   /* ================= 文本提取（跨页页眉过滤 + 分段 + 章节） ================= */
   async function extractParagraphs(doc) {
-    // Phase 1：收集所有页的行 + 各页宽度
-    const all = [], widths = {};
+    // Phase 1：收集所有页的行 + 各页宽度/高度
+    const all = [], widths = {}, heights = {};
     for (let p = 1; p <= doc.numPages; p++) {
       const page = await doc.getPage(p);
-      widths[p] = page.getViewport({ scale: 1 }).width;
+      const vp = page.getViewport({ scale: 1 });
+      widths[p] = vp.width; heights[p] = vp.height;
       const tc = await page.getTextContent();
       for (const ln of toLines(tc.items)) all.push({ page: p, x: ln.x, y: ln.y, text: ln.text });
     }
-    // Phase 2：跨页重复的行 = 页眉页脚 → 删除（先去页码归一化再比对）；再加单页杂项过滤
+    // Phase 2：分层过滤 —— ① 顶部/底部条带（页眉页脚位置） ② 跨页重复 ③ 内容杂项
     const freq = {};
     for (const l of all) { const k = normKey(l.text); freq[k] = (freq[k] || 0) + 1; }
     const minRepeat = Math.max(2, Math.ceil(doc.numPages * 0.3));
     const keep = all.filter(l => {
-      const k = normKey(l.text);
-      if (freq[k] >= minRepeat) return false;
+      // ① 位置：页眉页脚条带（顶部 5%、底部 5%）
+      const h = heights[l.page] || 800;
+      if (l.y < h * 0.05 || l.y > h * 0.96) return false;
+      // ② 跨页重复
+      if (freq[normKey(l.text)] >= minRepeat) return false;
+      // ③ 内容杂项
       if (isExtraNoise(l.text)) return false;
       return true;
     });
@@ -270,9 +291,9 @@ window.Ingest = (function () {
         if (buf.length) pushPara(paras, buf, p);
       }
     }
-    // 遇到 References/Bibliography 标题后截断，不再翻译参考文献
+    // 遇到 声明/元信息 章节（基金/利益冲突/作者贡献/参考文献 等）后截断，不再翻译
     for (let i = 0; i < paras.length; i++) {
-      if (/^(references|bibliography|references and notes)$/i.test(paras[i].text.trim())) {
+      if (isDeclHeading(paras[i].text)) {
         paras.length = i;
         break;
       }
