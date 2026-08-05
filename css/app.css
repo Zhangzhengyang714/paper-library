@@ -164,8 +164,8 @@ h1.page-title { font-size: 23px; margin: 4px 0 18px; font-weight: 600; }
 .block-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .block-src { font-size: 12px; color: var(--ink-soft); background: #f8fafc; border: 1px solid var(--line); padding: 2px 8px; border-radius: 20px; }
 .block-actions { display: flex; gap: 4px; flex-wrap: wrap; }
-.block-orig { font-size: 14.5px; margin: 4px 0 8px; }
-.block-zh { font-size: 14.5px; color: #334155; border-left: 3px solid var(--accent); padding-left: 10px; margin: 4px 0; }
+.block-orig { font-size: 16px; margin: 4px 0 8px; line-height: 1.85; }
+.block-zh { font-size: 16px; color: #334155; border-left: 3px solid var(--accent); padding-left: 10px; margin: 4px 0; line-height: 1.85; }
 .block-note { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
 .block-note textarea { width: 100%; min-height: 70px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; font-size: 14px; font-family: inherit; }
 .block-note .saved-note { background: #f0fdfa; border-radius: 8px; padding: 8px 12px; font-size: 14px; }
@@ -243,7 +243,8 @@ table.data th { background: #f8fafc; }
 .reader.raw .bp-zh { display: none; }
 .reader.raw .bp-label { display: block; }
 
-.reader.side .block-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.reader.side .block-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+.reader.side .block-pair .bp-orig, .reader.side .block-pair .bp-zh { align-self: stretch; }
 .reader.side .block-pair .block-bar,
 .reader.side .block-pair .block-note,
 .reader.side .block-pair .sub-heading { grid-column: 1 / -1; }

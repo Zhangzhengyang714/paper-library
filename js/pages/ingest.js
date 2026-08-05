@@ -169,15 +169,46 @@ window.Ingest = (function () {
     return { journal: journal, if: d.if, if_year: d.if_year, cas: d.cas, jcr: d.jcr };
   }
 
-  /* ================= 文本提取（分段 + 章节） ================= */
+  // 页眉页脚/杂项附加过滤（跨页重复检测之外的单页残留）
+  function isExtraNoise(text) {
+    const t = text.trim();
+    if (!t) return true;
+    if (/\b20\d{2}\s*[,;．]\s*\d+\s*[,;．]\s*\d+/.test(t)) return true;   // Molecules 2025, 30, 2901
+    if (/vol\.?\s*\d+/i.test(t) && /\b(no|issue|pp|page)\b/i.test(t)) return true;
+    if (/第\s*\d+\s*页/.test(t)) return true;
+    if (/^page\s*\d+(\s+of\s+\d+)?$/i.test(t)) return true;
+    if (/^\d+\s*\/\s*\d+$/.test(t)) return true;                          // 4/23
+    if (/^\d+\s+of\s+\d+$/i.test(t)) return true;
+    if (/^doi[: ]/i.test(t)) return true;
+    return false;
+  }
+
+  /* ================= 文本提取（跨页页眉过滤 + 分段 + 章节） ================= */
   async function extractParagraphs(doc) {
-    const paras = [];
+    // Phase 1：收集所有页的行 + 各页宽度
+    const all = [], widths = {};
     for (let p = 1; p <= doc.numPages; p++) {
       const page = await doc.getPage(p);
-      const w = page.getViewport({ scale: 1 }).width;
+      widths[p] = page.getViewport({ scale: 1 }).width;
       const tc = await page.getTextContent();
-      const lines = toLines(tc.items);
+      for (const ln of toLines(tc.items)) all.push({ page: p, x: ln.x, y: ln.y, text: ln.text });
+    }
+    // Phase 2：跨页重复的行 = 页眉页脚 → 删除；再加单页杂项过滤
+    const freq = {};
+    for (const l of all) { const k = l.text.trim(); freq[k] = (freq[k] || 0) + 1; }
+    const minRepeat = Math.max(2, Math.ceil(doc.numPages * 0.3));
+    const keep = all.filter(l => {
+      const k = l.text.trim();
+      if (freq[k] >= minRepeat) return false;
+      if (isExtraNoise(l.text)) return false;
+      return true;
+    });
+    // Phase 3：按页分组为段落
+    const paras = [];
+    for (let p = 1; p <= doc.numPages; p++) {
+      const lines = keep.filter(l => l.page === p);
       if (!lines.length) continue;
+      const w = widths[p];
       const left = lines.filter(l => l.x < w * 0.55);
       const right = lines.filter(l => l.x >= w * 0.55);
       const cols = (left.length >= 3 && right.length >= 3) ? [left, right] : [lines];
@@ -190,7 +221,6 @@ window.Ingest = (function () {
         const threshold = Math.max(10, lineH * 1.5);
         let buf = [], prev = null;
         for (const ln of col) {
-          // 章节/标题行：独立成段，作为硬断点
           if (isHeading(ln.text)) {
             if (buf.length) { pushPara(paras, buf, p); buf = []; }
             paras.push({ page: p, text: ln.text.trim(), heading: true });
