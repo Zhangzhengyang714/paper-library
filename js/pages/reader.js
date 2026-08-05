@@ -439,10 +439,10 @@ window.Reader = (function () {
     if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 
-  /* ---------- PDF 原文视图（上传论文：整页图片 + 透明文字层，选中即翻译） ---------- */
+  /* ---------- PDF 原文视图（上传论文：左=原 PDF 页，右=中文译文，选中即翻译） ---------- */
   function buildPdfView(paper) {
     const holder = A.el("div", { class: "pdf-view", id: "pdf-view" });
-    holder.appendChild(A.el("div", { class: "raw-doc-hint no-print", text: "📄 PDF 原文 · 选中任意文字即可实时翻译" }));
+    holder.appendChild(A.el("div", { class: "raw-doc-hint no-print", text: "📄 左：PDF 原页　右：中文译文　｜　选中左侧文字可即时翻译" }));
     readerEl.appendChild(holder);
     holder.appendChild(A.el("p", { class: "sub", text: "正在渲染 PDF 页面…" }));
     (async () => {
@@ -456,8 +456,10 @@ window.Reader = (function () {
         holder.innerHTML = "";
         for (let i = 1; i <= doc.numPages; i++) {
           const page = await doc.getPage(i);
-          const vp = page.getViewport({ scale: 1.4 });
-          const wrap = A.el("div", { class: "pdf-page", "data-page": i });
+          const vp = page.getViewport({ scale: 1.3 });
+          const row = A.el("div", { class: "pdf-page-row", "data-page": i });
+          // 左：原 PDF 页面
+          const wrap = A.el("div", { class: "pdf-page" });
           const canvas = A.el("canvas");
           canvas.width = vp.width; canvas.height = vp.height;
           canvas.style.width = vp.width + "px"; canvas.style.height = vp.height + "px";
@@ -465,26 +467,56 @@ window.Reader = (function () {
           const ctx = canvas.getContext("2d");
           await page.render({ canvasContext: ctx, viewport: vp }).promise;
           wrap.appendChild(canvas);
-          // 透明文字层：可选中文字（知云式）
           const tl = A.el("div", { class: "textLayer" });
           tl.style.width = vp.width + "px"; tl.style.height = vp.height + "px";
           try {
-            await pdfjsLib.renderTextLayer({
-              textContentSource: await page.streamTextContent(),
-              container: tl, viewport: vp, textDivs: [],
-            }).promise;
-          } catch (e) { /* 无文字层（扫描件） */ }
+            await pdfjsLib.renderTextLayer({ textContentSource: await page.streamTextContent(), container: tl, viewport: vp, textDivs: [] }).promise;
+          } catch (e) { /* 无文字层 */ }
           wrap.appendChild(tl);
-          holder.appendChild(wrap);
+          if (!tl.querySelector("span")) wrap.appendChild(A.el("div", { class: "no-tl", text: "（本页无文字层，无法选中翻译）" }));
+          row.appendChild(wrap);
+          // 右：中文译文（滚动到本页时懒加载并缓存）
+          const trans = A.el("div", { class: "page-trans" });
+          trans.appendChild(A.el("div", { class: "pt-head", text: "第 " + i + " 页 · 中文译文" }));
+          const wait = A.el("p", { class: "sub pt-wait", text: "滚动到此处自动翻译…" });
+          trans.appendChild(wait);
+          row.appendChild(trans);
+          holder.appendChild(row);
+          const pn = i;
+          const obs = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) { obs.disconnect(); translatePage(paper.id, page, pn, wait, trans); }
+          }, { rootMargin: "300px 0px" });
+          obs.observe(row);
         }
-        // 无文字层的页提示
-        holder.querySelectorAll(".pdf-page").forEach(p => {
-          if (!p.querySelector(".textLayer span")) p.appendChild(A.el("div", { class: "no-tl", text: "（本页无文字层，无法选中翻译）" }));
-        });
       } catch (e) {
         holder.innerHTML = '<p class="sub">PDF 渲染失败：' + A.escapeHtml(e.message) + "</p>";
       }
     })();
+  }
+
+  // 翻译 PDF 某一页的全文（缓存到 localStorage）
+  async function translatePage(paperId, page, pageNum, wait, trans) {
+    const key = "pgtr:" + paperId + ":" + pageNum;
+    let cached = null;
+    try { cached = localStorage.getItem(key); } catch (e) { }
+    if (cached) { wait.textContent = ""; trans.appendChild(document.createTextNode(cached)); return; }
+    if (!window.LLM || !window.LLM.hasConfig()) {
+      wait.textContent = "配置大模型 API 后可查看整页译文；也可直接选中左侧原文即时翻译。";
+      return;
+    }
+    wait.textContent = "正在翻译本页…";
+    try {
+      const tc = await page.getTextContent();
+      const text = tc.items.map(it => it.str).join(" ").replace(/\s+/g, " ").slice(0, 4500);
+      if (!text.trim()) { wait.textContent = "本页无文字，无需翻译。"; return; }
+      const system = "你是专业学术翻译。把下面的英文翻译成通顺自然的中文，保留专业术语、数字、单位、化学式。只输出译文，不要任何解释。";
+      const answer = await window.LLM.chat([{ role: "system", content: system }, { role: "user", content: text }], { max_tokens: 3200, temperature: 0.3 });
+      wait.textContent = "";
+      trans.appendChild(document.createTextNode(answer || "（无结果）"));
+      try { localStorage.setItem(key, answer); } catch (e) { }
+    } catch (e) {
+      wait.textContent = "翻译失败：" + e.message;
+    }
   }
 
   /* ---------- AI 思考解读 ---------- */
