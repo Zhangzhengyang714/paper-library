@@ -14,7 +14,7 @@ window.PAPERS = [
   "venue": "Macromolecular Rapid Communications (Wiley), 2020, 2000206",
   "doi": "10.1002/marc.202000206",
   "year": 2020,
-  "authors": "Runhai Chen（陈润海）, Zehong Xiang（向泽红）, Yu Xia（夏雨）, Zhifang Ma（马志芳）, Qiang Shi*（石强）, Shing-Chung Wong, Jinghua Yin（殷敬华）",
+  "authors": "Runhai Chen（陈润海）, Zehong Xiang（向泽红）, Yu Xia（夏雨）, Zhifang Ma（马志芳）, Qiang Shi（石强）, Shing-Chung Wong, Jinghua Yin（殷敬华）",
   "corresponding": "Qiang Shi（石强）— 中国科学院长春应用化学研究所（CIAC），E-mail: shiqiang@ciac.ac.cn",
   "direction": "刺激响应性聚合物",
   "tags": [
@@ -431,7 +431,7 @@ window.PAPERS = [
   "venue": "Chinese Journal of Polymer Science",
   "doi": "10.1007/s10118-020-2382-1",
   "year": 2020,
-  "authors": "Su-Su Liu; Ze-Hong Xiang; Zhi-Fang Ma; Xue-Wen Wu\\*; Qiang Shi\\*; Shing-Chung Wong; Jing-Hua Yin",
+  "authors": "Su-Su Liu; Ze-Hong Xiang; Zhi-Fang Ma; Xue-Wen Wu\\; Qiang Shi\\; Shing-Chung Wong; Jing-Hua Yin",
   "corresponding": "Xue-Wen Wu (wxw@xtu.edu.cn); Qiang Shi (shiqiang@ciac.ac.cn)",
   "direction": "自适应生物医用表面与界面",
   "tags": [
@@ -2261,7 +2261,7 @@ window.PAPERS = [
   "venue": "ACS Applied Materials & Interfaces, 2014, 6, 9808-9814",
   "doi": "10.1021/am502241v",
   "year": 2014,
-  "authors": "Qiang Shi,*,† Qunfu Fan,‡ Wei Ye,† Jianwen Hou,† Shing-Chung Wong,§ Xiaodong Xu,‡ Jinghua Yin*,†",
+  "authors": "Qiang Shi,,† Qunfu Fan,‡ Wei Ye,† Jianwen Hou,† Shing-Chung Wong,§ Xiaodong Xu,‡ Jinghua Yin,†",
   "corresponding": "Qiang Shi（石强，shiqiang@ciac.ac.cn）; Jinghua Yin（尹静华，yinjh@ciac.ac.cn）",
   "direction": "抗溶血高分子材料",
   "tags": [
@@ -2892,15 +2892,21 @@ window.PAPERS = [
   "source_map": "papers/controlled-lecithin-release-2014/source_map.json"
  },
  {
-  "journal_meta": {},
+  "journal_meta": {
+   "journal": "Molecules (MDPI)",
+   "if": 4.6,
+   "if_year": "2025 (JCR)",
+   "cas": "3区",
+   "jcr": "Q2"
+  },
   "id": "molecules-2025-30-2901",
   "folder": "Molecules_2025_30_2901",
   "title": "Structural and Functional Profiling of Water-Extracted Polypeptides from Periplaneta americana: A Multifunctional Cosmetic Bioactive Agent with Antioxidative and Anti-Inflammatory Properties",
   "venue": "Molecules (MDPI) 2025, 30, 2901",
-  "doi": "",
+  "doi": "10.3390/molecules30142901",
   "year": 2025,
-  "authors": "",
-  "corresponding": "",
+  "authors": "Xinyu Sun, Zhengyang Zhang, Jingyao Qu, Deyun Yao, Zeyuan Sun, Jingyi Zhou, Jiayuan Xie, Mingyang Zhou, Xiaodeng Yang, Ling Wang",
+  "corresponding": "Ling Wang（齐鲁工业大学，School of Chemistry and Chemical Engineering, Qilu University of Technology (Shandong Academy of Sciences), Jinan 250353, China; Correspondence: wwwlllnh@126.com）",
   "direction": "其他",
   "tags": [],
   "pages": 23,
