@@ -161,26 +161,62 @@ window.Ingest = (function () {
     };
   }
 
-  // 期刊水平：让大模型给出参考 IF / 分区
+  // 常见期刊参考 IF / 分区兜底（大模型查不到时用）
+  const KNOWN_JOURNALS = [
+    { key: "molecules", data: { journal: "Molecules (MDPI)", if: 4.6, if_year: "近年(JCR)", cas: "3区", jcr: "Q2" } },
+    { key: "polymer", data: { journal: "Polymers (MDPI)", if: 4.7, if_year: "近年(JCR)", cas: "3区", jcr: "Q1" } },
+    { key: "nanomaterials", data: { journal: "Nanomaterials (MDPI)", if: 4.4, if_year: "近年(JCR)", cas: "3区", jcr: "Q1" } },
+    { key: "ijms", data: { journal: "IJMS (MDPI)", if: 4.9, if_year: "近年(JCR)", cas: "2区", jcr: "Q1" } },
+    { key: "pharmaceutics", data: { journal: "Pharmaceutics (MDPI)", if: 4.9, if_year: "近年(JCR)", cas: "2区", jcr: "Q1" } },
+    { key: "acs applied materials", data: { journal: "ACS Appl. Mater. Interfaces", if: 8.3, if_year: "近年(JCR)", cas: "1区", jcr: "Q1" } },
+    { key: "nanoscale", data: { journal: "Nanoscale (RSC)", if: 5.8, if_year: "近年(JCR)", cas: "2区", jcr: "Q1" } },
+    { key: "macromolecular", data: { journal: "Macromol. Rapid Commun.", if: 4.2, if_year: "近年(JCR)", cas: "2区", jcr: "Q2" } },
+  ];
+  function fallbackJournal(journal) {
+    if (!journal) return {};
+    const j = journal.toLowerCase();
+    const hit = KNOWN_JOURNALS.find(k => j.indexOf(k.key) >= 0);
+    return hit ? Object.assign({}, hit.data, { journal: journal }) : {};
+  }
+  // 期刊水平：让大模型给出参考 IF / 分区，查不到则用已知库兜底
   async function extractJournalMeta(journal, api) {
     if (!journal) return {};
-    const system = "你了解学术期刊的评价指标。请给出期刊《" + journal + "》近年的大致影响因子与分区，只输出 JSON：{\"if\":4.5,\"if_year\":\"近年(JCR)\",\"cas\":\"2区\",\"jcr\":\"Q1\"}。数值为参考近似值；若无法确定该期刊，输出 {}。";
-    const d = await apiJSON(api, [{ role: "system", content: system }, { role: "user", content: journal }], { json: true, max_tokens: 300, temperature: 0.1 });
-    return { journal: journal, if: d.if, if_year: d.if_year, cas: d.cas, jcr: d.jcr };
+    try {
+      const system = "你了解学术期刊的评价指标。请给出期刊《" + journal + "》近年的大致影响因子与分区，只输出 JSON：{\"if\":4.5,\"if_year\":\"近年(JCR)\",\"cas\":\"2区\",\"jcr\":\"Q1\"}。数值为参考近似值；若无法确定该期刊，输出 {}。";
+      const d = await apiJSON(api, [{ role: "system", content: system }, { role: "user", content: journal }], { json: true, max_tokens: 300, temperature: 0.1 });
+      if (d && (d.if || d.cas)) return { journal: journal, if: d.if, if_year: d.if_year, cas: d.cas, jcr: d.jcr };
+    } catch (e) { /* 落到兜底 */ }
+    const fb = fallbackJournal(journal);
+    return fb;
   }
 
-  // 页眉页脚/杂项附加过滤（跨页重复检测之外的单页残留）
+  // 页眉页脚/元信息/杂项过滤（跨页重复检测之外的单页残留）
   function isExtraNoise(text) {
     const t = text.trim();
     if (!t) return true;
-    if (/\b20\d{2}\s*[,;．]\s*\d+\s*[,;．]\s*\d+/.test(t)) return true;   // Molecules 2025, 30, 2901
+    // 卷期页码：Molecules 2025, 30, 2901 / Vol. 30 / 4/23 / 第4页/共23页
+    if (/\b20\d{2}\s*[,;．]\s*\d+\s*[,;．]\s*\d+/.test(t)) return true;
     if (/vol\.?\s*\d+/i.test(t) && /\b(no|issue|pp|page)\b/i.test(t)) return true;
     if (/第\s*\d+\s*页/.test(t)) return true;
     if (/^page\s*\d+(\s+of\s+\d+)?$/i.test(t)) return true;
-    if (/^\d+\s*\/\s*\d+$/.test(t)) return true;                          // 4/23
+    if (/^\d+\s*\/\s*\d+$/.test(t)) return true;
     if (/^\d+\s+of\s+\d+$/i.test(t)) return true;
     if (/^doi[: ]/i.test(t)) return true;
+    // 编辑 / 收稿修改接收发表日期 / 引用信息 / 版权许可
+    if (/学术编辑|客座编辑|guest editor|academic editor|handle editor|section editor/i.test(t)) return true;
+    if (/收稿日期|修改日期|接收日期|发表日期|提交日期|投稿日期|received|revised|accepted|published|submitted|available online|first published/i.test(t)) return true;
+    if (/引用信息|引用方式|citation|how to cite/i.test(t)) return true;
+    if (/版权|著作权|©|creative commons|license|licence|cc by|开放获取|open access|mdpi|巴塞尔|瑞士/i.test(t)) return true;
     return false;
+  }
+
+  // 归一化后再比对跨页重复（去掉页码，使"页眉+页码"的不同页变同一 key）
+  function normKey(text) {
+    return String(text || "").trim()
+      .replace(/第\s*\d+\s*页[^一-龥A-Za-z0-9]*/g, "#P#")
+      .replace(/\b\d+\s*\/\s*\d+\b/g, "#P#")
+      .replace(/\b\d+\s+of\s+\d+\b/i, "#P#")
+      .replace(/^page\s+\d+.*$/i, "PAGEHEADER");
   }
 
   /* ================= 文本提取（跨页页眉过滤 + 分段 + 章节） ================= */
@@ -193,12 +229,12 @@ window.Ingest = (function () {
       const tc = await page.getTextContent();
       for (const ln of toLines(tc.items)) all.push({ page: p, x: ln.x, y: ln.y, text: ln.text });
     }
-    // Phase 2：跨页重复的行 = 页眉页脚 → 删除；再加单页杂项过滤
+    // Phase 2：跨页重复的行 = 页眉页脚 → 删除（先去页码归一化再比对）；再加单页杂项过滤
     const freq = {};
-    for (const l of all) { const k = l.text.trim(); freq[k] = (freq[k] || 0) + 1; }
+    for (const l of all) { const k = normKey(l.text); freq[k] = (freq[k] || 0) + 1; }
     const minRepeat = Math.max(2, Math.ceil(doc.numPages * 0.3));
     const keep = all.filter(l => {
-      const k = l.text.trim();
+      const k = normKey(l.text);
       if (freq[k] >= minRepeat) return false;
       if (isExtraNoise(l.text)) return false;
       return true;
