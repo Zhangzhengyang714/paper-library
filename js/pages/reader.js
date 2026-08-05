@@ -485,10 +485,16 @@ window.Reader = (function () {
         const buf = await item.blob.arrayBuffer();
         const doc = await pdfjsLib.getDocument({ data: buf }).promise;
         holder.innerHTML = "";
+        // 自适应：测量容器宽度，决定页面渲染大小（左栏≈右栏）
+        const holderW = holder.clientWidth || 900;
+        const isNarrow = holderW < 700;
+        const targetW = isNarrow ? holderW : Math.floor(holderW / 2);
         for (let i = 1; i <= doc.numPages; i++) {
           const page = await doc.getPage(i);
-          const vp = page.getViewport({ scale: 1.3 });
-          const row = A.el("div", { class: "pdf-page-row", "data-page": i });
+          const base = page.getViewport({ scale: 1 });
+          const scale = Math.max(1.0, Math.min(2.4, targetW / base.width));
+          const vp = page.getViewport({ scale });
+          const row = A.el("div", { class: "pdf-page-row" + (isNarrow ? " narrow" : ""), "data-page": i });
           // 左：原 PDF 页面
           const wrap = A.el("div", { class: "pdf-page" });
           const canvas = A.el("canvas");
