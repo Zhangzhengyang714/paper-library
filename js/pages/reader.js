@@ -35,9 +35,9 @@ window.Reader = (function () {
     totalBlocks = blocks.filter(b => b.type === "paragraph").length;
 
     readerEl = A.el("div", { class: "reader" });
-    // 视图模式：上传论文默认"PDF 原文"（选中即翻译，不分段）；内置默认保存过的视图
+    // 视图模式：上传论文默认"左右对照"（左英右中，整页撑满）；内置默认保存过的视图
     const hasPdf = !!paper.uploaded;
-    const defaultView = hasPdf ? "pdfview" : store.get("readerview", "stack");
+    const defaultView = hasPdf ? "side" : store.get("readerview", "stack");
     if (defaultView === "side") readerEl.classList.add("side");
     if (defaultView === "rawdoc") readerEl.classList.add("rawdoc");
     if (defaultView === "pdfview") readerEl.classList.add("pdfview");

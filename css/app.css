@@ -41,7 +41,7 @@ a:hover { text-decoration: underline; }
 .badge { margin-left: auto; font-size: 12px; padding: 3px 10px; border-radius: 4px; background: #eef2ee; color: #3c5a3c; border: 1px solid #d7e0d7; white-space: nowrap; letter-spacing: .3px; }
 
 /* ---- 布局 ---- */
-main { max-width: 1080px; margin: 24px auto; padding: 0 16px; min-height: 60vh; }
+main { max-width: 1400px; margin: 24px auto; padding: 0 20px; min-height: 60vh; }
 footer { text-align: center; color: var(--ink-soft); font-size: 13px; padding: 28px 16px 40px; }
 
 /* ---- 通用组件 ---- */
@@ -146,7 +146,7 @@ h1.page-title { font-size: 23px; margin: 4px 0 18px; font-weight: 600; }
 .paper-card:hover { border-color: var(--accent); transform: translateY(-1px); }
 
 /* ---- 阅读器 ---- */
-.reader { max-width: 920px; margin: 0 auto; }
+.reader { max-width: 1360px; margin: 0 auto; }
 .reader-head { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); margin-bottom: 18px; }
 .reader-head h1 { margin: 0 0 10px; font-size: 22px; line-height: 1.4; }
 .reader-meta { color: var(--ink-soft); font-size: 14px; display: grid; gap: 2px; }
