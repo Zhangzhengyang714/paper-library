@@ -96,7 +96,11 @@ window.Ingest = (function () {
     try { reading_notes = await extractReadingNotes(meta, blocks, api); } catch (e) { reading_notes = []; }
     const insight = buildInsight(meta, reading_notes);
 
-    const reader = buildPaper(meta, jm, blocks, glossary, reading_notes, insight, doc.numPages);
+    progress("生成中文速览…", 98);
+    let summary = "";
+    try { summary = await extractSummary(meta, blocks, api); } catch (e) { summary = ""; }
+
+    const reader = buildPaper(meta, jm, blocks, glossary, reading_notes, insight, doc.numPages, summary);
     await UpStore.add({
       id: item.id, name: item.name, size: item.size, pages: item.pages,
       thumb: item.thumb, blob: item.blob, ts: item.ts, status: "已精读", reader: reader,
@@ -297,8 +301,17 @@ window.Ingest = (function () {
     return { innovation: innovation.slice(0, 3), directions: directions.slice(0, 3), critical: critical.slice(0, 6) };
   }
 
+  // 中文速览：这篇论文讲了什么 / 怎么做 / 结论
+  async function extractSummary(meta, blocks, api) {
+    const text = blocks.slice(0, 16).map(b => b.original).join("\n").slice(0, 3000);
+    if (!text) return "";
+    const system = "请用一段通顺的中文（150-250字）概括这篇论文：讲了什么（研究问题与思路）、怎么做（方法与材料）、主要结论。语言通俗，非专业读者也能看懂。只输出概括正文，不要标题。";
+    const content = await api([{ role: "system", content: system }, { role: "user", content: "标题：" + (meta.title || "") + "\n摘要：" + (meta.abstract || "") + "\n正文要点：\n" + text }], { max_tokens: 700, temperature: 0.4 });
+    return (content || "").trim().slice(0, 500);
+  }
+
   /* ================= 组装 ================= */
-  function buildPaper(meta, jm, blocks, glossary, reading_notes, insight, pages) {
+  function buildPaper(meta, jm, blocks, glossary, reading_notes, insight, pages, summary) {
     const authors = (meta.authors || []).join(", ");
     return {
       id: "upload-" + Date.now(),
@@ -309,6 +322,7 @@ window.Ingest = (function () {
       keywords: meta.keywords || [],
       direction: "我的上传", tags: ["本地上传"],
       pages: pages, abstract: meta.abstract || (blocks[0] && blocks[0].original) || "",
+      summary: summary || "",
       blocks: blocks, figures: [], glossary: glossary || [], reading_notes: reading_notes || [],
       insight: insight || { innovation: [], directions: [], critical: [] },
       journal_meta: jm || {}, markdown: "", uploaded: true,

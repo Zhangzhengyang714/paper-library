@@ -72,6 +72,37 @@ window.Reader = (function () {
     head.appendChild(actions);
     readerEl.appendChild(head);
 
+    // ---- 精读概览（上传论文：速览/摘要/关键词/阅读提示/创新点）----
+    if (paper.uploaded && (paper.summary || paper.abstract || (paper.keywords && paper.keywords.length) || (paper.reading_notes && paper.reading_notes.length) || (paper.insight && ((paper.insight.innovation || []).length || (paper.insight.critical || []).length)))) {
+      const ov = A.el("div", { class: "card overview", id: "overview" });
+      ov.appendChild(A.el("div", { class: "ov-head", text: "📖 精读概览" }));
+      if (paper.summary) {
+        ov.appendChild(A.el("div", { class: "ov-label", text: "论文速览" }));
+        ov.appendChild(A.el("p", { class: "ov-text", text: paper.summary }));
+      }
+      if (paper.abstract) {
+        ov.appendChild(A.el("div", { class: "ov-label", text: "摘要（Abstract）" }));
+        ov.appendChild(A.el("p", { class: "ov-text", text: paper.abstract }));
+      }
+      if (paper.keywords && paper.keywords.length) {
+        const kw = A.el("div", { class: "tags", style: "margin:6px 0;" });
+        for (const k of paper.keywords) kw.appendChild(A.el("span", { class: "tag", text: k }));
+        ov.appendChild(A.el("div", { class: "ov-label", text: "关键词" }));
+        ov.appendChild(kw);
+      }
+      if (paper.reading_notes && paper.reading_notes.length) {
+        ov.appendChild(A.el("div", { class: "ov-label", text: "阅读提示" }));
+        for (const n of paper.reading_notes) {
+          ov.appendChild(A.el("p", { class: "ov-text", style: "margin:4px 0;", text: "· " + (n.label || "") + "：" + n.content }));
+        }
+      }
+      if (paper.insight && (paper.insight.innovation || []).length) {
+        ov.appendChild(A.el("div", { class: "ov-label", text: "核心创新点" }));
+        for (const it of paper.insight.innovation) ov.appendChild(A.el("p", { class: "ov-text", style: "margin:4px 0;", text: "· " + it }));
+      }
+      readerEl.insertBefore(ov, readerEl.querySelector(".reader-toolbar"));
+    }
+
     // ---- 工具栏 ----
     const bar = A.el("div", { class: "reader-toolbar" }, [
       A.el("span", { text: "视图：" }),
