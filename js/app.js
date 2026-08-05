@@ -140,10 +140,11 @@
   function detectMode() {
     const b = document.getElementById("mode-badge");
     if (!b) return;
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     fetch("api/health", { method: "GET" })
       .then(r => r.ok ? r.json() : Promise.reject())
-      .then(() => { b.textContent = "本地版 · Flask"; })
-      .catch(() => { b.textContent = "离线静态版"; });
+      .then(() => { b.textContent = "本地版 · 后端正常"; })
+      .catch(() => { b.textContent = local ? "本地版 · 后端未启动" : "线上站点"; });
   }
 
   window.App = {
